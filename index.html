@@ -162,7 +162,6 @@ header{
 .logout-btn{background:#fff1f3;color:#e11d48;border:1px solid #fecdd3;width:100%;margin-top:12px}
 .logout-btn:hover{background:#ffe4e8}
 
-/* Hərəkətli CarVex Loqo Zolağı */
 .live-logo-strip{
   max-width:1250px;margin:14px auto 0;padding:0 20px;
 }
@@ -199,7 +198,6 @@ header{
   background-size:250% 250%;animation:rainbowShift 3s ease infinite;
 }
 
-/* Elana basanda açılan Kreativ Loqo Banneri */
 .creative-listing-logo-card{
   position:relative;overflow:hidden;
   background:linear-gradient(125deg,#090d16 0%,#15223b 55%,#2b1429 100%);
@@ -688,7 +686,6 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
         <button type="button" class="filter-toggle-btn" id="filterToggleBtn" onclick="toggleFiltersPanel()">☷ Filtrlər ▾</button>
       </div>
 
-      <!-- Maşın zapçası bölməsi üzrə filtr zolağı -->
       <div class="parts-filter-bar" id="partsFilterBar">
         <div class="parts-filter-title">
           <span>🔧 Maşın zapçası filtrleri</span>
@@ -757,7 +754,6 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
   </div>
 </section>
 
-<!-- Saytda çoxlu hərəkətli CarVex loqo zolağı -->
 <div class="live-logo-strip" aria-label="Hərəkətli CarVex loqoları">
   <div class="live-logo-marquee">
     <div class="live-logo-track" id="liveLogoTrack"></div>
@@ -777,7 +773,7 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
       </select>
     </div>
   </div>
-  <div class="count" id="resultCount">Yüklənir...</div><br>
+  <div class="count" id="resultCount">Elanlar hazırlanır...</div><br>
   <div class="cars" id="carList"></div>
 </main>
 
@@ -1094,13 +1090,14 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
 const SUPABASE_URL = "https://nphqvfipdveztdlpkzsh.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_LpXC4J8L9cO15fXwt8cTyQ_huxZ8HLq";
 const FALLBACK_CAR_IMG = "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800";
+const CACHE_KEY = "carvexCarsCache_v2";
+const LIST_COLUMNS = "id,user_id,owner,title,listingKind,partCategory,partTitle,partCondition,listingNo,brand,model,price,currency,priceHistory,barter,credit,creditRate,year,mileage,mileage_km,city,color,gear,transmission,drive,engine,fuel,fuel_type,horsepower,seats,condition,country,phone,seller_type,sellerType,description,status,vip,premium,is_premium,photos,image_urls,video,video_url,equipment,date,created_at,views,likes";
 
 let supabaseClient = null;
 if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) {
   supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 }
 
-/* Görsəldəki kırmızı/mercan araba loqosu — CarVex yazısının önündə */
 function getCarBadgeSVG(badgeSize = 38, iconSize = 20){
   const radius = Math.max(8, Math.round(badgeSize * 0.28));
   return `
@@ -1118,7 +1115,6 @@ function getCarBadgeSVG(badgeSize = 38, iconSize = 20){
   `;
 }
 
-/* Yaşıl yolka SVG — "x" hərfinin tam üstündə dayanır */
 const PINE_TREE_SVG = `
 <svg class="cv-x-tree" viewBox="0 0 32 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <rect x="13.5" y="30" width="5" height="6" rx="1.5" fill="#854d0e"/>
@@ -1501,51 +1497,86 @@ function updatePromoStats(){
   el.textContent = `VIP (2 AZN): ${vipCount} · Premium (5 AZN): ${premCount}`;
 }
 
-async function loadData(){
+function saveCarsCache(list){
+  try {
+    // Cache yalnız ilk 24 elanı və hər elanın maksimum 2 şəklini saxlayır ki, sürətli olsun və yaddaş dolmasın
+    const slim = list.slice(0, 24).map(c => ({
+      ...c,
+      photos: Array.isArray(c.photos) ? c.photos.slice(0, 2) : [],
+      image_urls: Array.isArray(c.image_urls) ? c.image_urls.slice(0, 2) : []
+    }));
+    localStorage.setItem(CACHE_KEY, JSON.stringify(slim));
+  } catch (e) {}
+}
+
+function hydrateFromCache(){
+  try {
+    const raw = localStorage.getItem(CACHE_KEY) || localStorage.getItem("carvexCarsCache");
+    if(!raw) return false;
+    const parsed = JSON.parse(raw);
+    if(Array.isArray(parsed) && parsed.length){
+      cars = parsed.map(normalizeCar);
+      updatePromoStats();
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+async function loadData(opts = {}){
+  const silent = Boolean(opts.silent);
   favorites = JSON.parse(localStorage.getItem("carvexFavorites") || "[]");
   likedVideos = JSON.parse(localStorage.getItem("carvexLikedVideos") || "[]");
   messages = JSON.parse(localStorage.getItem("carvexMessages") || "[]");
 
+  if (!silent && hydrateFromCache()) {
+    renderCars();
+    renderVideos();
+  }
+
   if (supabaseClient) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      try {
-        const { data, error } = await supabaseClient
+    try {
+      let query = supabaseClient
+        .from("cars")
+        .select(LIST_COLUMNS)
+        .order("created_at", { ascending: false })
+        .limit(40);
+
+      let { data, error } = await query;
+      if (error) {
+        // Bəzi sütun adları bazada fərqli olarsa, fallback olaraq əsas sütunlarla yenidən cəhd edir
+        const fallbackRes = await supabaseClient
           .from("cars")
           .select("*")
-          .order("created_at", { ascending: false });
-
-        if (!error && Array.isArray(data)) {
-          cars = data.map(normalizeCar);
-          updatePromoStats();
-          try {
-            localStorage.setItem("carvexCarsCache", JSON.stringify(cars.slice(0, 30)));
-          } catch (e) {}
-          return;
-        }
-        console.warn(`Supabase cəhd ${attempt} uğursuz oldu:`, error);
-      } catch (e) {
-        console.warn(`Supabase qoşulma cəhdi ${attempt}:`, e);
+          .order("created_at", { ascending: false })
+          .limit(30);
+        data = fallbackRes.data;
+        error = fallbackRes.error;
       }
-      await new Promise(r => setTimeout(r, 600));
+
+      if (!error && Array.isArray(data)) {
+        cars = data.map(normalizeCar);
+        updatePromoStats();
+        saveCarsCache(cars);
+        return;
+      }
+      console.warn("Supabase sorğusu uğursuz oldu:", error);
+    } catch (e) {
+      console.warn("Supabase qoşulma xətası:", e);
     }
   }
 
-  try {
-    const cached = JSON.parse(localStorage.getItem("carvexCarsCache") || "[]");
-    if (Array.isArray(cached) && cached.length) {
-      cars = cached.map(normalizeCar);
-      updatePromoStats();
-      return;
+  if (!cars.length) {
+    try {
+      const idbList = await dbGetAll();
+      if (idbList.length) {
+        cars = idbList.map(normalizeCar);
+        updatePromoStats();
+      }
+    } catch (e) {
+      console.error(e);
     }
-  } catch (e) {}
-
-  try {
-    cars = (await dbGetAll()).map(normalizeCar);
-  } catch (e) {
-    cars = [];
-    console.error(e);
   }
-  updatePromoStats();
 }
 
 function saveFavorites(){localStorage.setItem("carvexFavorites",JSON.stringify(favorites));}
@@ -2314,7 +2345,7 @@ async function playCarVideo(id){
   openVideoExplore(id);
 }
 
-function compressImage(file, maxWidth = 1100, quality = 0.72) {
+function compressImage(file, maxWidth = 960, quality = 0.68) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = e => {
@@ -2449,7 +2480,7 @@ document.getElementById("carForm").addEventListener("submit",async e=>{
       await dbPut(dbRow);
     }
 
-    await loadData();
+    await loadData({ silent: true });
     hideForm();
     renderCars();
     renderVideos();
@@ -2507,6 +2538,7 @@ async function deleteCar(id){
   cars=cars.filter(c=>c.id!==id);
   favorites=favorites.filter(x=>x!==id);
   compareIds=compareIds.filter(x=>x!==id);
+  saveCarsCache(cars);
   saveFavorites();
   updateCompareCount();
   updatePromoStats();
@@ -2608,7 +2640,7 @@ async function signUpWithPassword(){
 
   if(data?.user){
     currentUser={id:data.user.id,name:data.user.user_metadata?.name||name,phone:data.user.user_metadata?.phone||phone,email:data.user.email};
-    await loadData();
+    await loadData({ silent: true });
     renderCars();
     renderVideos();
     renderProfile("Qeydiyyat tamamlandı və hesaba daxil oldunuz.");
@@ -2634,7 +2666,7 @@ async function signInWithPassword(){
     phone:data.user.user_metadata?.phone||phone,
     email:data.user.email
   };
-  await loadData();
+  await loadData({ silent: true });
   renderCars();
   renderVideos();
   renderProfile();
@@ -2707,6 +2739,16 @@ window.addEventListener("load",async()=>{
   renderLiveLogoStrip();
   fillAll();
   toggleListingKindFields();
+
+  // Əvvəl keşdən elanları dərhal göstər ki, istifadəçi 3-4 saniyə gözləməsin
+  const hadCache = hydrateFromCache();
+  updateFavoriteCount();
+  updateCompareCount();
+  if (hadCache) {
+    renderCars();
+    renderVideos();
+  }
+
   if(supabaseClient){
     try {
       const {data}=await supabaseClient.auth.getUser();
@@ -2720,7 +2762,8 @@ window.addEventListener("load",async()=>{
       }
     } catch(e) { console.error(e); }
   }
-  await loadData();
+
+  await loadData({ silent: true });
   updateFavoriteCount();
   updateCompareCount();
   renderCars();
