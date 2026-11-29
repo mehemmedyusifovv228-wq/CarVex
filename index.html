@@ -1090,12 +1090,38 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
 const SUPABASE_URL = "https://nphqvfipdveztdlpkzsh.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_LpXC4J8L9cO15fXwt8cTyQ_huxZ8HLq";
 const FALLBACK_CAR_IMG = "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800";
-const CACHE_KEY = "carvexCarsCache_v2";
-const LIST_COLUMNS = "id,user_id,owner,title,listingKind,partCategory,partTitle,partCondition,listingNo,brand,model,price,currency,priceHistory,barter,credit,creditRate,year,mileage,mileage_km,city,color,gear,transmission,drive,engine,fuel,fuel_type,horsepower,seats,condition,country,phone,seller_type,sellerType,description,status,vip,premium,is_premium,photos,image_urls,video,video_url,equipment,date,created_at,views,likes";
+const CACHE_KEY = "carvexCarsCache_v3";
+// Yüngül siyahı sorğusu: ağır photos/video sütunlarını yalnız lazım olanda gətiririk
+const LIST_COLUMNS = "id,user_id,owner,title,listingKind,partCategory,partTitle,partCondition,listingNo,brand,model,price,currency,barter,credit,creditRate,year,mileage,mileage_km,city,color,gear,transmission,drive,engine,fuel,fuel_type,horsepower,seats,condition,country,phone,seller_type,sellerType,status,vip,premium,is_premium,image_urls,date,created_at,views,likes";
 
 let supabaseClient = null;
 if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) {
   supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+}
+
+let videoStripObserver = null;
+function initVideoStripObserver(){
+  if (videoStripObserver) videoStripObserver.disconnect();
+  if (!("IntersectionObserver" in window)) {
+    document.querySelectorAll("#videoList video[data-src]").forEach(v => {
+      v.src = v.dataset.src;
+      v.removeAttribute("data-src");
+    });
+    return;
+  }
+  videoStripObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const vid = entry.target;
+      if (vid.dataset.src && !vid.src) {
+        vid.src = vid.dataset.src;
+        vid.removeAttribute("data-src");
+      }
+      videoStripObserver.unobserve(vid);
+    });
+  }, { rootMargin: "160px" });
+
+  document.querySelectorAll("#videoList video[data-src]").forEach(v => videoStripObserver.observe(v));
 }
 
 function getCarBadgeSVG(badgeSize = 38, iconSize = 20){
@@ -1499,9 +1525,10 @@ function updatePromoStats(){
 
 function saveCarsCache(list){
   try {
-    // Cache yalnız ilk 24 elanı və hər elanın maksimum 2 şəklini saxlayır ki, sürətli olsun və yaddaş dolmasın
     const slim = list.slice(0, 24).map(c => ({
       ...c,
+      video: "",
+      video_url: "",
       photos: Array.isArray(c.photos) ? c.photos.slice(0, 2) : [],
       image_urls: Array.isArray(c.image_urls) ? c.image_urls.slice(0, 2) : []
     }));
@@ -1511,7 +1538,7 @@ function saveCarsCache(list){
 
 function hydrateFromCache(){
   try {
-    const raw = localStorage.getItem(CACHE_KEY) || localStorage.getItem("carvexCarsCache");
+    const raw = localStorage.getItem(CACHE_KEY);
     if(!raw) return false;
     const parsed = JSON.parse(raw);
     if(Array.isArray(parsed) && parsed.length){
@@ -1544,7 +1571,6 @@ async function loadData(opts = {}){
 
       let { data, error } = await query;
       if (error) {
-        // Bəzi sütun adları bazada fərqli olarsa, fallback olaraq əsas sütunlarla yenidən cəhd edir
         const fallbackRes = await supabaseClient
           .from("cars")
           .select("*")
@@ -1999,53 +2025,69 @@ function calcLoan(baseAznPrice){
   out.innerHTML = `Kredit məbləği: <b>${principal.toLocaleString("az-AZ")} AZN</b> · Təxmini aylıq ödəniş (${months} ay): <b style="color:var(--red)">${monthly.toLocaleString("az-AZ")} AZN / ay</b>`;
 }
 
-function showDetails(id){
+async function showDetails(id){
   const c=cars.find(x=>x.id===id);
   if(!c)return;
 
-  const isPart = c.listingKind === "part";
-  const headingTitle = isPart ? (c.partTitle || `${c.brand} ${c.model} zapçası`) : `${c.brand} ${c.model}`;
+  if (supabaseClient && (!c.photos?.length || c.description === undefined)) {
+    try {
+      const { data: fullRow } = await supabaseClient
+        .from("cars")
+        .select("*")
+        .eq("id", id)
+        .single();
+      if (fullRow) {
+        const idx = cars.findIndex(x => x.id === id);
+        const merged = normalizeCar({ ...c, ...fullRow });
+        if (idx >= 0) cars[idx] = merged;
+      }
+    } catch (e) {}
+  }
 
-  detailPhotosList = (c.photos && c.photos.length) ? c.photos : [FALLBACK_CAR_IMG];
+  const currentCar = cars.find(x=>x.id===id) || c;
+  const isPart = currentCar.listingKind === "part";
+  const headingTitle = isPart ? (currentCar.partTitle || `${currentCar.brand} ${currentCar.model} zapçası`) : `${currentCar.brand} ${currentCar.model}`;
+
+  detailPhotosList = (currentCar.photos && currentCar.photos.length) ? currentCar.photos : [FALLBACK_CAR_IMG];
   detailPhotoIdx = 0;
   const mainPhoto = detailPhotosList[0] || FALLBACK_CAR_IMG;
-  const eqText = aznEquivalent(c);
-  const baseAzn = Math.round(Number(c.price || 0) * (AZN_RATES[c.currency] || 1));
+  const eqText = aznEquivalent(currentCar);
+  const baseAzn = Math.round(Number(currentCar.price || 0) * (AZN_RATES[currentCar.currency] || 1));
   const defaultDown = Math.round(baseAzn * 0.3);
-  const similar = cars.filter(x => x.id !== c.id && (x.brand === c.brand || x.city === c.city || (isPart && x.partCategory && x.partCategory === c.partCategory))).slice(0, 3);
-  const history = Array.isArray(c.priceHistory) && c.priceHistory.length
-    ? c.priceHistory
-    : [{ date: new Date(c.date || Date.now()).toLocaleDateString("az-AZ"), price: c.price, currency: c.currency || "AZN" }];
+  const similar = cars.filter(x => x.id !== currentCar.id && (x.brand === currentCar.brand || x.city === currentCar.city || (isPart && x.partCategory && x.partCategory === currentCar.partCategory))).slice(0, 3);
+  const history = Array.isArray(currentCar.priceHistory) && currentCar.priceHistory.length
+    ? currentCar.priceHistory
+    : [{ date: new Date(currentCar.date || Date.now()).toLocaleDateString("az-AZ"), price: currentCar.price, currency: currentCar.currency || "AZN" }];
 
   const detailRows = isPart
     ? [
-        ["Elan nömrəsi","#"+c.listingNo],
-        ["Baxış sayı",Number(c.views||0) + 1],
+        ["Elan nömrəsi","#"+currentCar.listingNo],
+        ["Baxış sayı",Number(currentCar.views||0) + 1],
         ["Növ","🔧 Maşın zapçası"],
-        ["Zapças kateqoriyası",c.partCategory||"-"],
-        ["Zapças vəziyyəti",c.partCondition||c.condition||"-"],
-        ["Uyğun marka",c.brand||"-"],
-        ["Uyğun model",c.model||"-"],
-        ["Buraxılış ili",c.year||"-"],
-        ["Şəhər",c.city||"-"],
-        ["Telefon",c.phone||"-"]
+        ["Zapças kateqoriyası",currentCar.partCategory||"-"],
+        ["Zapças vəziyyəti",currentCar.partCondition||currentCar.condition||"-"],
+        ["Uyğun marka",currentCar.brand||"-"],
+        ["Uyğun model",currentCar.model||"-"],
+        ["Buraxılış ili",currentCar.year||"-"],
+        ["Şəhər",currentCar.city||"-"],
+        ["Telefon",currentCar.phone||"-"]
       ]
     : [
-        ["Elan nömrəsi","#"+c.listingNo],
-        ["Baxış sayı",Number(c.views||0) + 1],
-        ["Buraxılış ili",c.year],
-        ["Yürüş",c.mileage+" km"],
-        ["Rəng",c.color],
-        ["Sürətlər qutusu",c.gear],
-        ["Ötürücü",c.drive],
-        ["Mühərrik",c.engine||"-"],
-        ["Yanacaq",c.fuel],
-        ["Yerlərin sayı",c.seats||"-"],
-        ["Vəziyyət",c.condition||"-"],
-        ["İstehsalçı ölkə",c.country||"-"],
-        ["At gücü",c.horsepower||"-"],
-        ["Şəhər",c.city],
-        ["Telefon",c.phone]
+        ["Elan nömrəsi","#"+currentCar.listingNo],
+        ["Baxış sayı",Number(currentCar.views||0) + 1],
+        ["Buraxılış ili",currentCar.year],
+        ["Yürüş",currentCar.mileage+" km"],
+        ["Rəng",currentCar.color],
+        ["Sürətlər qutusu",currentCar.gear],
+        ["Ötürücü",currentCar.drive],
+        ["Mühərrik",currentCar.engine||"-"],
+        ["Yanacaq",currentCar.fuel],
+        ["Yerlərin sayı",currentCar.seats||"-"],
+        ["Vəziyyət",currentCar.condition||"-"],
+        ["İstehsalçı ölkə",currentCar.country||"-"],
+        ["At gücü",currentCar.horsepower||"-"],
+        ["Şəhər",currentCar.city],
+        ["Telefon",currentCar.phone]
       ];
 
   document.getElementById("detailContent").innerHTML=`
@@ -2057,16 +2099,16 @@ function showDetails(id){
           </div>
           <div>
             <div class="creative-brand-title">
-              ${renderCreativeBrandLogo({ sizePx: 20, yearFontPx: 11, badgeSize: 28 })} <span style="font-size:12px;font-weight:800;color:#cbd5e1;background:rgba(255,255,255,0.1);padding:3px 9px;border-radius:999px">ELAN #${escapeHTML(c.listingNo)}</span>
+              ${renderCreativeBrandLogo({ sizePx: 20, yearFontPx: 11, badgeSize: 28 })} <span style="font-size:12px;font-weight:800;color:#cbd5e1;background:rgba(255,255,255,0.1);padding:3px 9px;border-radius:999px">ELAN #${escapeHTML(currentCar.listingNo)}</span>
             </div>
             <div style="font-size:12px;color:#cbd5e1;margin-top:3px">
-              ${escapeHTML(headingTitle)} · ${escapeHTML(c.city || "Bakı")}
+              ${escapeHTML(headingTitle)} · ${escapeHTML(currentCar.city || "Bakı")}
             </div>
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
           <div class="speed-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div class="creative-logo-tag">⚡ ${c.premium ? "⭐ PREMIUM" : (c.vip ? "👑 VIP" : (isPart ? "🔧 ZAPÇAS ELANI" : "CARVEX VERİFİKASİYALI"))}</div>
+          <div class="creative-logo-tag">⚡ ${currentCar.premium ? "⭐ PREMIUM" : (currentCar.vip ? "👑 VIP" : (isPart ? "🔧 ZAPÇAS ELANI" : "CARVEX VERİFİKASİYALI"))}</div>
         </div>
       </div>
     </div>
@@ -2080,7 +2122,7 @@ function showDetails(id){
     </div>
     <div class="detail-gallery" id="detailThumbs">${detailPhotosList.map((x,i)=>'<img src="'+escapeHTML(x)+'" decoding="async" class="'+(i===0?'active-thumb':'')+'" alt="Şəkil" onclick="setDetailPhoto('+i+')">').join("")}</div>
     <h2>${escapeHTML(headingTitle)}</h2>
-    <h2 style="color:#ff3b5c;margin-bottom:4px">${money(c)} ${c.premium?"· ⭐ Premium (5 AZN)":""} ${c.vip?"· 👑 VIP (2 AZN)":""} ${c.barter?"· 🔄 Barter":""} ${c.credit?`· % Kredit${c.creditRate?" ("+escapeHTML(c.creditRate)+"%)":""}`:""}</h2>
+    <h2 style="color:#ff3b5c;margin-bottom:4px">${money(currentCar)} ${currentCar.premium?"· ⭐ Premium (5 AZN)":""} ${currentCar.vip?"· 👑 VIP (2 AZN)":""} ${currentCar.barter?"· 🔄 Barter":""} ${currentCar.credit?`· % Kredit${currentCar.creditRate?" ("+escapeHTML(currentCar.creditRate)+"%)":""}`:""}</h2>
     ${eqText ? `<div class="azn-eq" style="font-size:14px;margin-bottom:12px">${eqText}</div>` : ""}
     <div class="detail-list">
       ${detailRows.map(([a,b])=>'<div class="detail-item"><b>'+a+':</b> '+escapeHTML(b)+'</div>').join("")}
@@ -2098,13 +2140,13 @@ function showDetails(id){
       ${history.map(h => `<div>• <b>${escapeHTML(h.date)}</b>: ${Number(h.price).toLocaleString("az-AZ")} ${escapeHTML(h.currency)}</div>`).join("")}
     </div>
     <h3>Təchizat / Xüsusiyyətlər</h3>
-    <p>${escapeHTML((c.equipment||[]).join(", ")||"Qeyd edilməyib")}</p>
+    <p>${escapeHTML((currentCar.equipment||[]).join(", ")||"Qeyd edilməyib")}</p>
     <h3>Əlavə məlumat</h3>
-    <p>${escapeHTML(c.description||"Əlavə məlumat yoxdur.")}</p>
-    ${c.video?'<button class="btn dark-btn" onclick="playCarVideo(\''+escapeHTML(c.id)+'\')">▶ Videoya bax</button> ':""}
-    <button class="btn red" onclick="callSeller('${escapeHTML(c.id)}')">☎ Satıcıya zəng et</button>
-    <button class="btn dark-btn" onclick="messageSeller('${escapeHTML(c.id)}')">✉ Mesaj yaz</button>
-    <button class="btn white-btn" onclick="shareCar('${escapeHTML(c.id)}')">Paylaş</button>
+    <p>${escapeHTML(currentCar.description||"Əlavə məlumat yoxdur.")}</p>
+    ${currentCar.video?'<button class="btn dark-btn" onclick="playCarVideo(\''+escapeHTML(currentCar.id)+'\')">▶ Videoya bax</button> ':""}
+    <button class="btn red" onclick="callSeller('${escapeHTML(currentCar.id)}')">☎ Satıcıya zəng et</button>
+    <button class="btn dark-btn" onclick="messageSeller('${escapeHTML(currentCar.id)}')">✉ Mesaj yaz</button>
+    <button class="btn white-btn" onclick="shareCar('${escapeHTML(currentCar.id)}')">Paylaş</button>
     <h3 style="margin-top:20px">Bənzər elanlar</h3>
     <div class="similar-grid">
       ${similar.length ? similar.map(s=>`
@@ -2121,11 +2163,11 @@ function showDetails(id){
   calcLoan(baseAzn);
   document.getElementById("detailModal").style.display="flex";
 
-  c.views = Number(c.views || 0) + 1;
+  currentCar.views = Number(currentCar.views || 0) + 1;
   if (supabaseClient) {
-    supabaseClient.from("cars").update({ views: c.views }).eq("id", c.id).then(()=>{});
+    supabaseClient.from("cars").update({ views: currentCar.views }).eq("id", currentCar.id).then(()=>{});
   } else {
-    dbPut(c).catch(()=>{});
+    dbPut(currentCar).catch(()=>{});
   }
   renderCars();
 }
@@ -2157,8 +2199,8 @@ function renderVideos(){
     const vTitle = c.partTitle || `${c.brand} ${c.model}`;
     return `
     <div class="video-card" onclick="openVideoExplore('${escapeHTML(c.id)}')">
-      <img src="${escapeHTML(thumb)}" alt="${escapeHTML(vTitle)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-      <video src="${escapeHTML(safeVideo)}" poster="${escapeHTML(thumb)}" muted playsinline preload="metadata" style="position:relative;z-index:1;background:transparent"></video>
+      <img src="${escapeHTML(thumb)}" loading="lazy" alt="${escapeHTML(vTitle)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+      <video data-src="${escapeHTML(safeVideo)}" poster="${escapeHTML(thumb)}" muted playsinline preload="none" style="position:relative;z-index:1;background:transparent"></video>
       <div class="video-shade" style="z-index:2"></div>
       <span class="video-views" style="z-index:3">▶ ${Number(c.views||0).toLocaleString("az-AZ")} · ${isLiked?"❤️":"🤍"} ${(c.likes||0) + (isLiked?1:0)}</span>
       <button class="video-play" style="z-index:3" aria-label="Kəşf et">🔥</button>
@@ -2170,6 +2212,7 @@ function renderVideos(){
     </div>
   `;
   }).join("");
+  initVideoStripObserver();
 }
 
 function getLikeTotal(car){
@@ -2740,7 +2783,6 @@ window.addEventListener("load",async()=>{
   fillAll();
   toggleListingKindFields();
 
-  // Əvvəl keşdən elanları dərhal göstər ki, istifadəçi 3-4 saniyə gözləməsin
   const hadCache = hydrateFromCache();
   updateFavoriteCount();
   updateCompareCount();
