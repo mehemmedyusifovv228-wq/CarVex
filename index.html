@@ -424,6 +424,12 @@ header{
 .call-btn{background:#e7f8ee;color:#137a3f}
 .call-btn:hover{background:#d4f3e0}
 
+.more-listings-wrap{
+  grid-column:1/-1;
+  display:flex;justify-content:center;align-items:center;
+  margin-top:6px;
+}
+
 .promo-tariffs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}
 .tariff-card{
   background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;
@@ -1091,39 +1097,51 @@ const SUPABASE_URL = "https://nphqvfipdveztdlpkzsh.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_LpXC4J8L9cO15fXwt8cTyQ_huxZ8HLq";
 const FALLBACK_CAR_IMG = "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800";
 const CACHE_KEY = "carvexCarsCache_v3";
-const LIST_COLUMNS = "id,user_id,owner,title,listingKind,partCategory,partTitle,partCondition,listingNo,brand,model,price,currency,barter,credit,creditRate,year,mileage,mileage_km,city,color,gear,transmission,drive,engine,fuel,fuel_type,horsepower,seats,condition,country,phone,seller_type,sellerType,status,vip,premium,is_premium,image_urls,date,created_at,views,likes,description";
+const LIST_COLUMNS = "id,user_id,owner,title,listingKind,partCategory,partTitle,partCondition,listingNo,brand,model,price,currency,barter,credit,creditRate,year,mileage,mileage_km,city,color,gear,transmission,drive,engine,fuel,fuel_type,horsepower,seats,condition,country,phone,seller_type,sellerType,status,vip,premium,is_premium,image_urls,photos,video,video_url,description,equipment,date,created_at,views,likes";
 
 let supabaseClient = null;
 if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) {
   supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 }
 
+let showAllPhotoListings = false;
 let videoStripObserver = null;
+
+function toggleShowAllPhotoListings(){
+  showAllPhotoListings = !showAllPhotoListings;
+  renderCars();
+}
+
+function hydrateVideoElement(vid){
+  if (!vid) return;
+  if (vid.dataset.poster) {
+    vid.poster = vid.dataset.poster;
+  }
+  if (vid.dataset.src && !vid.src) {
+    vid.src = vid.dataset.src;
+    vid.removeAttribute("data-src");
+    vid.preload = "metadata";
+    vid.load();
+  }
+}
+
 function initVideoStripObserver(){
   if (videoStripObserver) videoStripObserver.disconnect();
   const vids = Array.from(document.querySelectorAll("#videoList video[data-src]"));
   if (!vids.length) return;
 
-  const activateVideo = (vid) => {
-    if (!vid.dataset.src) return;
-    if (vid.dataset.poster) vid.poster = vid.dataset.poster;
-    vid.src = vid.dataset.src;
-    vid.removeAttribute("data-src");
-    vid.load();
-  };
-
   if (!("IntersectionObserver" in window)) {
-    vids.forEach(activateVideo);
+    vids.forEach(hydrateVideoElement);
     return;
   }
 
   videoStripObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      activateVideo(entry.target);
+      hydrateVideoElement(entry.target);
       videoStripObserver.unobserve(entry.target);
     });
-  }, { rootMargin: "220px" });
+  }, { rootMargin: "120px" });
 
   vids.forEach(v => videoStripObserver.observe(v));
 }
@@ -1529,11 +1547,11 @@ function updatePromoStats(){
 
 function saveCarsCache(list){
   try {
-    const slim = list.slice(0, 24).map(c => ({
+    const slim = list.slice(0, 16).map(c => ({
       ...c,
       video: c.video || c.video_url || "",
-      photos: Array.isArray(c.photos) ? c.photos.slice(0, 2) : [],
-      image_urls: Array.isArray(c.image_urls) ? c.image_urls.slice(0, 2) : []
+      photos: Array.isArray(c.photos) ? c.photos.slice(0, 1) : [],
+      image_urls: Array.isArray(c.image_urls) ? c.image_urls.slice(0, 1) : []
     }));
     localStorage.setItem(CACHE_KEY, JSON.stringify(slim));
   } catch (e) {}
@@ -1570,7 +1588,7 @@ async function loadData(opts = {}){
         .from("cars")
         .select(LIST_COLUMNS)
         .order("created_at", { ascending: false })
-        .limit(40);
+        .limit(20);
 
       let { data, error } = await query;
       if (error) {
@@ -1578,7 +1596,7 @@ async function loadData(opts = {}){
           .from("cars")
           .select("*")
           .order("created_at", { ascending: false })
-          .limit(30);
+          .limit(20);
         data = fallbackRes.data;
         error = fallbackRes.error;
       }
@@ -1881,9 +1899,15 @@ function resetSearch(){
   document.querySelectorAll("#quickFilterBar .quick-chip").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-quick") === ""));
   updateModelSuggestions("");
   favoriteOnly=false;
+  showAllPhotoListings=false;
   document.getElementById("sortCars").value="new";
   setActiveMenu(0);
   renderCars();
+}
+
+function hasActiveSearchFilter(){
+  const ids = ["searchBrand","searchModel","minPrice","maxPrice","searchCurrency","searchCity","searchColor","searchFuel","searchGear","yearMin","yearMax","searchMileage","searchCondition","searchSeats","searchDrive","searchCountry","searchDealType","searchPartQuery","searchPartCondition","searchPartBrand","searchPartModel"];
+  return Boolean(activePartCategory || favoriteOnly || ids.some(id => (document.getElementById(id)?.value || "").trim() !== ""));
 }
 
 function renderCars(){
@@ -1934,15 +1958,22 @@ function renderCars(){
   if(sort==="year")list.sort((a,b)=>b.year-a.year);
   if(sort==="new")list.sort((a,b)=>b.date-a.date);
 
-  document.getElementById("resultCount").textContent=list.length+" elan tapıldı";
+  const shouldCapAtFour = !showAllPhotoListings && !hasActiveSearchFilter();
+  const visibleList = shouldCapAtFour ? list.slice(0, 4) : list;
+  const hasMoreListings = shouldCapAtFour && list.length > 4;
+
+  document.getElementById("resultCount").textContent = hasMoreListings
+    ? `İlk ${visibleList.length} şəkil elanı göstərilir (ümumi ${list.length} elan)`
+    : (list.length + " elan tapıldı");
+
   const area=document.getElementById("carList");
-  if(!list.length){
+  if(!visibleList.length){
     area.innerHTML='<div class="empty">🚘<h3>Elan tapılmadı</h3><p>'+(favoriteOnly?'Seçilmişlər siyahınız boşdur.':'Axtarış şərtlərini dəyişdirin və ya elan / zapças yerləşdirin.')+'</p></div>';
     updateFavoriteCount();
     return;
   }
 
-  area.innerHTML=list.map(c=>{
+  area.innerHTML=visibleList.map(c=>{
     const isPart = c.listingKind === "part";
     const photosList = (c.photos && c.photos.length) ? c.photos : [FALLBACK_CAR_IMG];
     const pIdx = (cardPhotoIndex[c.id] || 0) % photosList.length;
@@ -1956,7 +1987,7 @@ function renderCars(){
     return `
     <div class="car">
       <div class="car-image" data-car-id="${escapeHTML(c.id)}">
-        <img src="${escapeHTML(imgSrc)}" loading="lazy" decoding="async" alt="${escapeHTML(displayTitle)}" onclick="openLightboxByCarId('${escapeHTML(c.id)}', ${pIdx})">
+        <img src="${escapeHTML(imgSrc)}" loading="eager" decoding="async" alt="${escapeHTML(displayTitle)}" onclick="openLightboxByCarId('${escapeHTML(c.id)}', ${pIdx})">
         ${photosList.length > 1 ? `
           <button type="button" class="slide-btn prev" onclick="slideCardPhoto(event,'${escapeHTML(c.id)}',-1)" aria-label="Əvvəlki şəkil">‹</button>
           <button type="button" class="slide-btn next" onclick="slideCardPhoto(event,'${escapeHTML(c.id)}',1)" aria-label="Növbəti şəkil">›</button>
@@ -1996,7 +2027,16 @@ function renderCars(){
       </div>
     </div>
   `;
-  }).join("");
+  }).join("") + (hasMoreListings ? `
+    <div class="more-listings-wrap">
+      <button type="button" class="btn white-btn" onclick="toggleShowAllPhotoListings()">Bütün şəkil elanlarını göstər (${list.length})</button>
+    </div>
+  ` : (!hasActiveSearchFilter() && showAllPhotoListings && list.length > 4 ? `
+    <div class="more-listings-wrap">
+      <button type="button" class="btn white-btn" onclick="toggleShowAllPhotoListings()">İlk 4 şəkil elanına qayıt</button>
+    </div>
+  ` : ""));
+
   area.querySelectorAll(".car-image").forEach(el => {
     bindCardSwipe(el, el.getAttribute("data-car-id"));
   });
@@ -2182,12 +2222,11 @@ function renderVideos(){
   el.innerHTML=visible.map(c=>{
     const posterImg = c.photos?.[0] || FALLBACK_CAR_IMG;
     const baseVideo = String(c.video || "").split("#")[0];
-    const safeVideo = `${baseVideo}#t=0.1`;
     const isLiked = likedVideos.includes(c.id);
     const vTitle = c.partTitle || `${c.brand} ${c.model}`;
     return `
     <div class="video-card" onclick="openVideoExplore('${escapeHTML(c.id)}')">
-      <video data-src="${escapeHTML(safeVideo)}" data-poster="${escapeHTML(posterImg)}" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;background:#0d1321"></video>
+      <video data-src="${escapeHTML(baseVideo)}" data-poster="${escapeHTML(posterImg)}" poster="${escapeHTML(posterImg)}" muted playsinline preload="none" style="width:100%;height:100%;object-fit:cover;background:#0d1321"></video>
       <div class="video-shade"></div>
       <span class="video-views">▶ ${Number(c.views||0).toLocaleString("az-AZ")} · ${isLiked?"❤️":"🤍"} ${(c.likes||0) + (isLiked?1:0)}</span>
       <button class="video-play" aria-label="Kəşf et">🔥</button>
@@ -2272,6 +2311,8 @@ function syncActiveReelVideo(){
     const vid = el.querySelector("video");
     if(!vid) return;
     if(idx === bestIdx){
+      hydrateVideoElement(vid);
+      vid.preload = "auto";
       vid.play().catch(()=>{});
       const carId = el.getAttribute("data-car-id");
       const car = cars.find(x => x.id === carId);
@@ -2298,6 +2339,8 @@ function stepExploreBy(dir){
   if(!items.length) return;
   const nextIdx = Math.max(0, Math.min(items.length - 1, activeExploreIdx + dir));
   items[nextIdx].scrollIntoView({ behavior: "smooth", block: "center" });
+  activeExploreIdx = nextIdx;
+  syncActiveReelVideo();
 }
 
 function openVideoExplore(startCarId = null){
@@ -2317,7 +2360,7 @@ function openVideoExplore(startCarId = null){
     const vTitle = c.partTitle || `${c.brand} ${c.model}`;
     return `
       <div class="reel-item" data-car-id="${escapeHTML(c.id)}" data-index="${idx}">
-        <video src="${escapeHTML(c.video)}" poster="${escapeHTML(thumb)}" loop playsinline controls onclick="this.paused ? this.play() : this.pause()"></video>
+        <video data-src="${escapeHTML(c.video)}" data-poster="${escapeHTML(thumb)}" poster="${escapeHTML(thumb)}" loop playsinline preload="none" controls onclick="this.paused ? this.play() : this.pause()"></video>
         <div class="reel-gradient"></div>
         <div class="reel-badge-top">🔥 Kəşf et · #${escapeHTML(c.listingNo)}</div>
         <div class="reel-info">
@@ -2347,16 +2390,16 @@ function openVideoExplore(startCarId = null){
 
   document.getElementById("videoExploreModal").style.display = "flex";
   feed.onscroll = () => {
+    syncActiveReelVideo();
     clearTimeout(exploreScrollTimer);
-    exploreScrollTimer = setTimeout(syncActiveReelVideo, 80);
+    exploreScrollTimer = setTimeout(syncActiveReelVideo, 40);
   };
 
   const targetIdx = startCarId ? Math.max(0, exploreItems.findIndex(x => x.id === startCarId)) : 0;
-  setTimeout(() => {
-    const targetEl = feed.querySelectorAll(".reel-item")[targetIdx];
-    if(targetEl) targetEl.scrollIntoView({ behavior: "instant", block: "center" });
-    syncActiveReelVideo();
-  }, 40);
+  activeExploreIdx = targetIdx;
+  const targetEl = feed.querySelectorAll(".reel-item")[targetIdx];
+  if(targetEl) targetEl.scrollIntoView({ behavior: "instant", block: "center" });
+  syncActiveReelVideo();
 }
 
 function closeVideoExplore(){
@@ -2740,6 +2783,7 @@ document.getElementById("quickMsgForm").addEventListener("submit", e => {
 
 function goHome(){
   favoriteOnly=false;
+  showAllPhotoListings=false;
   renderCars();
   window.scrollTo({top:0,behavior:"smooth"});
   setActiveMenu(0);
