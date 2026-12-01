@@ -1045,7 +1045,7 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
 
         <div class="field" id="catalogItemTitleField" style="display:none">
           <label>Məhsulun adı *</label>
-          <input id="catalogItemTitle" type="text" placeholder="Məs: iPhone 15 Pro, Dəri gödəkçə, Parfüm, Divan...">
+          <input id="catalogItemTitle" type="text" placeholder="Məs: iPhone 15 Pro, Gödəkçə, Parfüm, Divan...">
         </div>
         <div class="field" id="catalogSubcatField" style="display:none">
           <label>Alt kateqoriya / ölçü / növ</label>
@@ -1111,8 +1111,8 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
           <label class="chip"><input type="checkbox" id="allowBarter"> 🔄 Barter</label>
           <label class="chip"><input type="checkbox" id="allowCredit"> % Kredit</label>
         </div>
-        <div class="field full"><label>Şəkillər (maksimum 10) *</label><input id="photos" type="file" accept="image/*" multiple><div class="muted">Şəkillər avtomatik sıxılaraq bazaya yüklənir.</div></div>
-        <div class="field full"><label>Video (istəyə bağlı, 1 qısa video)</label><input id="videoFile" type="file" accept="video/*"><div class="muted">Video ölçüsü maksimum 15 MB olmalıdır.</div></div>
+        <div class="field full"><label>Şəkillər (maksimum 10) *</label><input id="photos" type="file" accept="image/*" multiple><div class="muted">Şəkillər sıxılaraq Storage-ə yüklənir və trafikə qənaət edir.</div></div>
+        <div class="field full"><label>Video (istəyə bağlı, 1 qısa video)</label><input id="videoFile" type="file" accept="video/*"><div class="muted">Video ölçüsü maksimum 15 MB olmalıdır (Storage-ə yüklənir).</div></div>
         <div class="field full" id="equipmentFieldWrap"><label>Avtomobil təchizatı</label><div class="chips" id="equipmentChoices"></div></div>
         <div class="field full"><label>Əlavə məlumat</label><textarea id="description" rows="4" placeholder="Elan və ya məhsul haqqında ətraflı məlumat..."></textarea></div>
         <div class="field full" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
@@ -1203,8 +1203,9 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
 <script>
 const SUPABASE_URL = "https://nphqvfipdveztdlpkzsh.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_LpXC4J8L9cO15fXwt8cTyQ_huxZ8HLq";
+const STORAGE_BUCKET = "carvex-media";
 const FALLBACK_CAR_IMG = "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800";
-const CACHE_KEY = "carvexCarsCache_v3";
+const CACHE_KEY = "carvexCarsCache_v4";
 const LIST_COLUMNS = "id,user_id,owner,title,listingKind,partCategory,partTitle,partCondition,catalogTitle,catalogSubcat,catalogCondition,listingNo,brand,model,price,currency,barter,credit,creditRate,year,mileage,mileage_km,city,color,gear,transmission,drive,engine,fuel,fuel_type,horsepower,seats,condition,country,phone,seller_type,sellerType,status,vip,premium,is_premium,image_urls,photos,video,video_url,description,equipment,date,created_at,views,likes";
 
 const CATALOG_LABELS = {
@@ -2724,7 +2725,7 @@ async function playCarVideo(id){
   openVideoExplore(id);
 }
 
-function compressImage(file, maxWidth = 960, quality = 0.68) {
+function compressImageToBlob(file, maxWidth = 820, quality = 0.62) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = e => {
@@ -2741,7 +2742,10 @@ function compressImage(file, maxWidth = 960, quality = 0.68) {
         canvas.height = height;
         const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, width, height);
-        resolve(canvas.toDataURL("image/jpeg", quality));
+        canvas.toBlob(blob => {
+          if (blob) resolve(blob);
+          else reject(new Error("Şəkil sıxılması alınmadı."));
+        }, "image/jpeg", quality);
       };
       img.onerror = reject;
       img.src = e.target.result;
@@ -2751,13 +2755,30 @@ function compressImage(file, maxWidth = 960, quality = 0.68) {
   });
 }
 
-function fileToData(file){
+function blobToDataUrl(blob){
   return new Promise((resolve,reject)=>{
     const r=new FileReader();
     r.onload=()=>resolve(r.result);
     r.onerror=()=>reject(r.error);
-    r.readAsDataURL(file);
+    r.readAsDataURL(blob);
   });
+}
+
+async function uploadMediaToStorage(blobOrFile, folder, ext){
+  if(!supabaseClient) return await blobToDataUrl(blobOrFile);
+  const safeExt = (ext || "bin").replace(/[^a-zA-Z0-9]/g, "") || "bin";
+  const filePath = `${folder}/${generateUUID()}.${safeExt}`;
+  const { error } = await supabaseClient.storage
+    .from(STORAGE_BUCKET)
+    .upload(filePath, blobOrFile, { cacheControl: "31536000", upsert: false });
+  if(error){
+    throw new Error("Storage yükləmə xətası: " + error.message);
+  }
+  const { data } = supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
+  if(!data?.publicUrl){
+    throw new Error("Storage public URL alınmadı.");
+  }
+  return data.publicUrl;
 }
 
 document.getElementById("carForm").addEventListener("submit",async e=>{
@@ -2774,11 +2795,21 @@ document.getElementById("carForm").addEventListener("submit",async e=>{
   const isUpdate=!!editingId;
   const btn=document.getElementById("submitCar");
   btn.disabled=true;
-  btn.textContent="Bazaya yüklənir...";
+  btn.textContent="Storage-ə və bazaya yüklənir...";
 
   try{
-    const photos=photoFiles.length?await Promise.all(photoFiles.map(f=>compressImage(f))):(old?.photos||[]);
-    const video=videoFile?await fileToData(videoFile):(old?.video||"");
+    let photos = old?.photos || [];
+    if(photoFiles.length){
+      const compressedBlobs = await Promise.all(photoFiles.map(f => compressImageToBlob(f)));
+      photos = await Promise.all(compressedBlobs.map(b => uploadMediaToStorage(b, "images", "jpg")));
+    }
+
+    let video = old?.video || "";
+    if(videoFile){
+      const vExt = (videoFile.name.split(".").pop() || "mp4").toLowerCase();
+      video = await uploadMediaToStorage(videoFile, "videos", vExt);
+    }
+
     const newPrice = Number(val("price"));
     const newCurr = val("currency");
     const kind = detectListingKind({ listingKind: val("listingKind") });
