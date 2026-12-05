@@ -10,11 +10,8 @@
   "start_url": "/",
   "theme_color": "#0f172a",
   "icons": [
-    {
-      "src": "https://carvex.com.az/favicon.png",
-      "sizes": "1080x1080",
-      "type": "image/png",
-      "purpose": "any"
+  
+    
     },
     {
       "src": "https://carvex.com.az/favicon.png",
