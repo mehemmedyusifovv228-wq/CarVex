@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "az.com.carvex.twa",
+        "sha256_cert_fingerprints": ["B7:09:7C:23:B0:3A:E0:CB:D4:AA:73:20:3E:4A:6A:C0:A1:47:05:4B:74:06:3A:A1:DE:E9:CF:C7:77:FB:B1:72"]
+      }
+    }]
