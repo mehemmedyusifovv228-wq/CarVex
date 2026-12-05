@@ -1,0 +1,38 @@
+{
+  "background_color": "#ffffff",
+  "description": "Carvex-Avtomobilin və Kataloq Elanları",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "CarVex",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "CarVex",
+  "start_url": "/",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "https://carvex.com.az/favicon.png",
+      "type": "image/jpeg",
+      "sizes": "1080x1080",
+      "isSquare": true,
+      "isPng": true,
+      "isWebp": false,
+      "isJpg": true,
+      "width": 1080,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    },
+    {
+      "src": "https://carvex.com.az/icons/icon-192.png",
+      "isSquare": false,
+      "isPng": true,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 0,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    }
+  ]
+}
