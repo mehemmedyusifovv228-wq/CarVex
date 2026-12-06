@@ -2,838 +2,625 @@
 <html lang="az">
 <head>
   <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0f172a">
-<link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <meta name="theme-color" content="#ca1016">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
 
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-52QDT29P"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0d1321">
-<title>CarVex - Avtomobil, Zapças və Kataloq Elanları</title>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarVex - Avtomobil, Zapças və Kataloq Elanları</title>
 
-<link rel="canonical" href="https://carvex.com.az/" />
-<meta property="og:site_name" content="CarVex" />
+  <link rel="canonical" href="https://carvex.com.az/" />
+  <meta property="og:site_name" content="CarVex" />
 
-<link rel="icon" type="image/png" href="./favicon.png">
-<link rel="shortcut icon" type="image/png" href="./favicon.png">
-<link rel="apple-touch-icon" href="./favicon.png">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="shortcut icon" type="image/png" href="./favicon.png">
+  <link rel="apple-touch-icon" href="./favicon.png">
 
-<style>
-*{box-sizing:border-box}
-:root{
-  --dark:#0d1321;
-  --dark-2:#172238;
-  --red:#ff3b5c;
-  --red-2:#ff7a59;
-  --accent:#38bdf8;
-  --emerald:#10b981;
-  --bg:#f2f5fa;
-  --card:#ffffff;
-  --text:#1b2432;
-  --muted:#6e7b91;
-  --line:#e3e8f2;
-  --glass:rgba(13, 19, 33, 0.88);
-}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  font-family:Inter,Arial,sans-serif;
-  background:
-    radial-gradient(circle at 10% 0%, rgba(255,59,92,0.08), transparent 34%),
-    radial-gradient(circle at 92% 10%, rgba(56,189,248,0.10), transparent 36%),
-    radial-gradient(circle at 50% 60%, rgba(16,185,129,0.05), transparent 45%),
-    var(--bg);
-  color:var(--text);
-}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;transition:.2s ease}
-
-.scroll-progress{
-  position:fixed;top:0;left:0;height:3px;width:0%;
-  background:linear-gradient(90deg,var(--red),var(--red-2),var(--accent),var(--emerald));
-  z-index:2005;transition:width .1s linear;
-}
-
-header{
-  background:var(--glass);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  color:#fff;position:sticky;top:0;z-index:20;
-  border-bottom:1px solid rgba(255,255,255,0.08);
-}
-.top{max-width:1250px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo-wrap{display:flex;align-items:center;gap:10px}
-
-@keyframes spinSlow{
-  from{transform:rotate(0deg)}
-  to{transform:rotate(360deg)}
-}
-@keyframes streakMove{
-  0%{transform:translateX(-120%);opacity:0}
-  30%{opacity:1}
-  100%{transform:translateX(220%);opacity:0}
-}
-@keyframes floatBadge{
-  0%,100%{transform:translateY(0px)}
-  50%{transform:translateY(-4px)}
-}
-@keyframes rainbowShift{
-  0%{background-position:0% 50%}
-  50%{background-position:100% 50%}
-  100%{background-position:0% 50%}
-}
-@keyframes yearBounce{
-  0%,100%{transform:translateY(0) scale(1) rotate(-1.5deg)}
-  50%{transform:translateY(-3px) scale(1.06) rotate(1.5deg)}
-}
-@keyframes treeSway{
-  0%,100%{transform:translateX(-50%) rotate(-5deg) scale(1)}
-  50%{transform:translateX(-50%) rotate(5deg) scale(1.08)}
-}
-@keyframes vexMove{
-  0%,100%{transform:translateX(0) translateY(0) scale(1);filter:drop-shadow(0 0 0 rgba(255,59,92,0))}
-  50%{transform:translateX(3px) translateY(-1.5px) scale(1.04);filter:drop-shadow(0 2px 8px rgba(255,59,92,0.45))}
-}
-@keyframes carBadgePulse{
-  0%,100%{transform:scale(1)}
-  50%{transform:scale(1.05)}
-}
-
-.cv-creative-brand{
-  display:inline-flex;align-items:center;gap:8px;
-  font-weight:900;letter-spacing:.2px;line-height:1.1;
-  user-select:none;
-}
-.cv-car-icon-badge{
-  display:inline-flex;align-items:center;justify-content:center;
-  background:linear-gradient(135deg,#ff3b5c,#ff6b6b);
-  color:#fff;
-  box-shadow:0 4px 12px rgba(255,59,92,.35);
-  flex:none;
-  animation:carBadgePulse 2.4s ease-in-out infinite;
-}
-.cv-year-2027{
-  display:inline-flex;align-items:center;gap:4px;
-  padding:4px 9px;border-radius:10px;
-  font-size:13px;font-weight:900;letter-spacing:.6px;
-  background:linear-gradient(120deg,#ff2a55,#ffae00,#00e5a8,#00b4ff,#b54cff,#ff2a55);
-  background-size:300% 300%;
-  color:#fff;
-  text-shadow:0 1px 4px rgba(0,0,0,.45);
-  box-shadow:0 4px 14px rgba(255,59,92,.35);
-  animation:rainbowShift 3.2s ease infinite, yearBounce 2.2s ease-in-out infinite;
-}
-.cv-wordmark{
-  position:relative;display:inline-flex;align-items:baseline;
-  font-size:28px;font-weight:900;color:#fff;
-}
-.cv-wordmark .cv-vex{
-  display:inline-block;
-  background:linear-gradient(90deg,var(--red),var(--red-2));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  animation:vexMove 2s ease-in-out infinite;
-}
-.cv-x-holder{
-  position:relative;display:inline-block;
-}
-.cv-x-tree{
-  position:absolute;
-  left:50%;
-  bottom:86%;
-  width:22px;
-  height:26px;
-  pointer-events:none;
-  z-index:5;
-  transform-origin:bottom center;
-  animation:treeSway 2.4s ease-in-out infinite;
-  filter:drop-shadow(0 2px 5px rgba(22,163,74,.55));
-}
-
-.nav{display:flex;gap:18px}
-.nav a{color:#dce3ef;text-decoration:none;font-size:14px;position:relative;padding:4px 0}
-.nav a:hover{color:#fff}
-.nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:linear-gradient(90deg,var(--red),var(--red-2));transition:.25s}
-.nav a:hover::after{width:100%}
-.header-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-
-.btn{border:0;border-radius:10px;padding:10px 15px;font-weight:700}
-.btn:active{transform:scale(.97)}
-.red{background:linear-gradient(135deg,var(--red),var(--red-2));color:#fff;box-shadow:0 6px 16px rgba(255,59,92,.28)}
-.red:hover{filter:brightness(1.05)}
-.dark-btn{background:rgba(255,255,255,0.09);color:#fff;border:1px solid rgba(255,255,255,0.12)}
-.dark-btn:hover{background:rgba(255,255,255,0.16)}
-.white-btn{background:#fff;color:var(--dark);border:1px solid var(--line)}
-.white-btn:hover{border-color:#cbd5e1;background:#f8fafc}
-.navy-btn{background:linear-gradient(135deg,#0d1321,#1e2d4d);color:#fff;border:1px solid #243558;box-shadow:0 6px 16px rgba(13,19,33,.18)}
-.navy-btn:hover{filter:brightness(1.08)}
-.emerald-btn{background:linear-gradient(135deg,#059669,#10b981);color:#fff;box-shadow:0 6px 14px rgba(16,185,129,.25)}
-.emerald-btn:hover{filter:brightness(1.05)}
-.logout-btn{background:#fff1f3;color:#e11d48;border:1px solid #fecdd3;width:100%;margin-top:12px}
-.logout-btn:hover{background:#ffe4e8}
-
-.live-logo-strip{
-  max-width:1250px;margin:14px auto 0;padding:0 20px;
-}
-.live-logo-marquee{
-  background:linear-gradient(135deg,#0d1321,#192844);
-  color:#fff;border-radius:14px;padding:10px 14px;
-  display:flex;align-items:center;gap:12px;overflow:hidden;
-  border:1px solid rgba(255,255,255,0.08);
-  box-shadow:0 10px 24px rgba(13,19,33,.12);
-}
-.live-logo-track{
-  display:flex;gap:14px;align-items:center;white-space:nowrap;
-  animation:marqueeScroll 26s linear infinite;
-}
-.live-logo-track:hover{animation-play-state:paused}
-@keyframes marqueeScroll{
-  0%{transform:translateX(0)}
-  100%{transform:translateX(-50%)}
-}
-.mini-logo-pill{
-  display:inline-flex;align-items:center;gap:7px;
-  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);
-  padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;
-}
-.mini-logo-pill .spin-dot{
-  display:inline-flex;width:18px;height:18px;border-radius:50%;
-  align-items:center;justify-content:center;
-  background:linear-gradient(135deg,var(--red),var(--red-2));
-  font-size:10px;animation:spinSlow 5s linear infinite;
-}
-.mini-year-tag{
-  padding:1px 6px;border-radius:6px;font-size:10px;font-weight:900;color:#fff;
-  background:linear-gradient(120deg,#ff2a55,#ffae00,#00e5a8,#00b4ff,#b54cff);
-  background-size:250% 250%;animation:rainbowShift 3s ease infinite;
-}
-
-.catalog-showcase-grid{
-  max-width:1250px;margin:14px auto 0;padding:0 20px;
-  display:grid;grid-template-columns:repeat(6,1fr);gap:10px;
-}
-.cat-showcase-card{
-  background:rgba(255,255,255,0.92);
-  border:1px solid var(--line);border-radius:14px;
-  padding:11px 12px;text-align:left;
-  box-shadow:0 4px 12px rgba(16,24,40,.04);
-  display:flex;flex-direction:column;gap:5px;
-}
-.cat-showcase-card:hover{
-  transform:translateY(-2px);
-  border-color:#cbd5e1;
-  box-shadow:0 10px 20px rgba(16,24,40,.08);
-}
-.cat-showcase-card.active{
-  background:linear-gradient(135deg,#0d1321,#1e325c);
-  color:#fff;border-color:#0d1321;
-}
-.cat-showcase-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.cat-showcase-icon{font-size:18px}
-.cat-showcase-num{
-  font-size:11px;font-weight:900;padding:2px 7px;border-radius:999px;
-  background:#eef2f8;color:#0d1321;
-}
-.cat-showcase-card.active .cat-showcase-num{
-  background:rgba(255,255,255,0.18);color:#fff;
-}
-.cat-showcase-name{font-size:12px;font-weight:800;line-height:1.25}
-.cat-showcase-sub{font-size:10px;color:var(--muted)}
-.cat-showcase-card.active .cat-showcase-sub{color:#cbd5e1}
-
-.creative-listing-logo-card{
-  position:relative;overflow:hidden;
-  background:linear-gradient(125deg,#090d16 0%,#15223b 55%,#2b1429 100%);
-  color:#fff;border-radius:16px;padding:16px;margin-bottom:14px;
-  border:1px solid rgba(255,255,255,0.12);
-  box-shadow:0 14px 30px rgba(13,19,33,.22);
-}
-.creative-listing-logo-card::after{
-  content:"";position:absolute;top:0;left:0;width:45%;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.14),transparent);
-  transform:skewX(-22deg);
-  animation:streakMove 3.2s infinite ease-in-out;
-  pointer-events:none;
-}
-.creative-logo-stage{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
-  position:relative;z-index:2;
-}
-.creative-emblem-box{display:flex;align-items:center;gap:12px}
-.creative-emblem-ring{
-  position:relative;width:58px;height:58px;border-radius:18px;flex:none;
-  background:linear-gradient(135deg,var(--red),var(--red-2),var(--accent));
-  padding:2.5px;animation:floatBadge 2.6s ease-in-out infinite;
-  box-shadow:0 8px 22px rgba(255,59,92,.4);
-}
-.creative-emblem-inner{
-  width:100%;height:100%;border-radius:16px;background:#0d1321;
-  display:flex;align-items:center;justify-content:center;font-size:24px;
-}
-.creative-brand-title{
-  font-size:19px;font-weight:900;letter-spacing:.3px;
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-}
-.creative-logo-tag{
-  display:inline-flex;align-items:center;gap:6px;
-  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);
-  padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;color:#ffd166;
-}
-.speed-bars{display:flex;align-items:flex-end;gap:3px;height:18px}
-.speed-bars i{
-  display:block;width:4px;border-radius:4px;
-  background:linear-gradient(180deg,var(--accent),var(--red));
-  animation:eqBounce 1s infinite ease-in-out;
-}
-.speed-bars i:nth-child(1){height:7px;animation-delay:0s}
-.speed-bars i:nth-child(2){height:14px;animation-delay:.15s}
-.speed-bars i:nth-child(3){height:18px;animation-delay:.3s}
-.speed-bars i:nth-child(4){height:11px;animation-delay:.45s}
-@keyframes eqBounce{
-  0%,100%{transform:scaleY(.55)}
-  50%{transform:scaleY(1.15)}
-}
-
-.profile-hero-card{
-  background:linear-gradient(135deg,#0d1321 0%,#1b2c49 60%,#2c1938 100%);
-  color:#fff;border-radius:16px;padding:16px;margin-bottom:14px;
-  box-shadow:0 12px 28px rgba(13,19,33,.2);position:relative;overflow:hidden;
-}
-.profile-hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-.profile-user-meta{display:flex;align-items:center;gap:12px}
-.profile-avatar{
-  width:50px;height:50px;border-radius:14px;flex:none;
-  background:linear-gradient(135deg,var(--red),var(--red-2));
-  display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff;
-  box-shadow:0 6px 16px rgba(255,59,92,.35);
-}
-.profile-rank-badge{
-  display:inline-flex;align-items:center;gap:5px;
-  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
-  padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;color:#ffd166;margin-top:4px;
-}
-.profile-stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.profile-stat-box{
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);
-  border-radius:11px;padding:9px 8px;text-align:center;
-}
-.profile-stat-box strong{display:block;font-size:16px;color:#fff}
-.profile-stat-box span{font-size:10px;color:#cbd5e1}
-
-/* Turbo.az üslubunda şəxsi kabinet elan kartları */
-.my-listing-card{
-  display:flex;gap:12px;align-items:center;justify-content:space-between;
-  background:#f8fafc;border:1px solid var(--line);border-radius:14px;
-  padding:11px;margin:10px 0;flex-wrap:wrap;
-  box-shadow:0 3px 10px rgba(16,24,40,.03);
-}
-.my-listing-card:hover{border-color:#cbd5e1;background:#fff}
-.my-listing-left{display:flex;gap:12px;align-items:center;min-width:240px;flex:1}
-.my-listing-thumb{
-  width:86px;height:66px;object-fit:cover;border-radius:10px;flex:none;
-  background:#e2e8f0;border:1px solid var(--line);
-}
-.my-listing-title{font-size:14px;font-weight:800;color:var(--dark);margin-bottom:3px}
-.my-listing-price{font-size:15px;font-weight:900;color:var(--red)}
-.my-listing-sub{font-size:11px;color:var(--muted);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.my-listing-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.account-settings-box{
-  background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:6px;
-}
-
-.boost-choice-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
-.boost-choice-card{
-  border:1px solid var(--line);border-radius:12px;padding:12px 14px;
-  background:#f8fafc;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-}
-.boost-choice-card.vip-card{border-color:#93c5fd;background:#eff6ff}
-.boost-choice-card.prem-card{border-color:#fcd34d;background:#fffbeb}
-
-.hero{
-  position:relative;overflow:hidden;
-  background:linear-gradient(125deg,#0d1321,#1b2c49 58%,#271936);
-  color:#fff;padding:22px 18px 26px;
-}
-.hero::before{
-  content:"";position:absolute;width:380px;height:380px;right:-90px;top:-120px;
-  border-radius:50%;background:radial-gradient(circle,rgba(255,59,92,.25),transparent 70%);
-  pointer-events:none;
-}
-.hero-inner{max-width:1250px;margin:auto;position:relative;z-index:1}
-.hero h1{font-size:26px;margin:0 0 4px;letter-spacing:-.3px}
-.hero p{color:#cbd5e1;margin:0;font-size:13px}
-
-.smart-search-row{
-  display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap;
-}
-.smart-search-input{
-  flex:1;min-width:220px;padding:11px 14px;border-radius:12px;
-  border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.97);
-  color:var(--text);font-size:13px;font-weight:600;outline:none;
-  box-shadow:0 8px 20px rgba(0,0,0,0.18);
-}
-.smart-search-input:focus{border-color:var(--red-2);box-shadow:0 0 0 3px rgba(255,122,89,0.28)}
-
-.search-box{
-  background:rgba(255,255,255,0.98);
-  color:var(--text);padding:12px 14px;border-radius:14px;margin-top:10px;
-  box-shadow:0 14px 30px rgba(13,19,33,.2);
-  border:1px solid rgba(255,255,255,.7);
-}
-.compact-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.quick-filters{display:flex;gap:6px;flex-wrap:wrap}
-.quick-chip{
-  border:1px solid var(--line);background:#f8fafc;color:var(--text);
-  padding:5px 10px;border-radius:18px;font-size:11px;font-weight:700;
-}
-.quick-chip.active{
-  background:linear-gradient(135deg,var(--red),var(--red-2));
-  color:#fff;border-color:transparent;
-  box-shadow:0 4px 10px rgba(255,59,92,.25);
-}
-.filter-toggle-btn{
-  border:1px solid #cbd5e1;background:#eef2f8;color:var(--dark);
-  padding:6px 12px;border-radius:10px;font-size:12px;font-weight:800;
-}
-.filter-toggle-btn:hover{background:#e2e8f2}
-
-.catalog-filter-bar,.parts-filter-bar{
-  margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);
-}
-.catalog-filter-title,.parts-filter-title{
-  font-size:11px;font-weight:800;color:#475569;margin-bottom:7px;
-  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;
-}
-.catalog-chips,.parts-chips{display:flex;gap:6px;flex-wrap:wrap}
-.cat-chip,.part-chip{
-  border:1px solid #dbe4f0;background:#f1f5f9;color:#1e293b;
-  padding:6px 11px;border-radius:16px;font-size:11px;font-weight:700;
-}
-.cat-chip:hover,.part-chip:hover{background:#e2e8f0}
-.cat-chip.active,.part-chip.active{
-  background:linear-gradient(135deg,#0d1321,#243b6b);
-  color:#fff;border-color:#0d1321;
-  box-shadow:0 4px 10px rgba(13,19,33,.18);
-}
-
-.collapsible-filters{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
-.collapsible-filters.open{display:block}
-
-.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.field label{display:block;font-size:11px;font-weight:700;margin-bottom:3px;color:#5c687d}
-.field input,.field select,.field textarea{
-  width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:8px;
-  outline:none;background:#fff;min-width:0;font-size:12px;transition:.18s;
-}
-.field textarea{padding:10px;font-size:13px}
-.field input:focus,.field select:focus,.field textarea:focus{
-  border-color:var(--red);box-shadow:0 0 0 3px rgba(255,59,92,.12);
-}
-.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
-.actions .btn{padding:8px 14px;font-size:12px;border-radius:8px}
-
-.container{max-width:1250px;margin:20px auto 24px;padding:0 20px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
-.section-head h2{font-size:21px;margin:0}
-.count{font-size:13px;color:var(--muted);font-weight:600}
-
-.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.car{
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
-  overflow:hidden;transition:.25s ease;display:flex;flex-direction:column;
-  box-shadow:0 4px 14px rgba(16,24,40,.04);
-}
-.car:hover{
-  transform:translateY(-4px);
-  box-shadow:0 14px 28px rgba(16,24,40,.11);
-  border-color:#cfd8e6;
-}
-.car-image{height:205px;position:relative;background:#e8edf4;touch-action:pan-y;user-select:none;overflow:hidden}
-.car-image img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block;transition:transform .35s ease}
-.car:hover .car-image img{transform:scale(1.03)}
-.car .slide-btn{display:none!important}
-
-.photo-counter{
-  position:absolute;left:50%;bottom:10px;transform:translateX(-50%);
-  background:rgba(13,19,33,.75);backdrop-filter:blur(4px);color:#fff;
-  padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;z-index:2;
-}
-.top-badges{position:absolute;top:10px;left:10px;display:flex;gap:5px;flex-wrap:wrap;z-index:2}
-.urgent-badge{
-  background:linear-gradient(135deg,#dc2626,#f97316);
-  color:#fff;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:800;
-  box-shadow:0 4px 10px rgba(220,38,38,.32);
-}
-.premium{
-  background:linear-gradient(135deg,#ffd166,#f59e0b);
-  color:#2b1b00;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:800;
-  box-shadow:0 4px 10px rgba(245,158,11,.28);
-}
-.vip-badge{
-  background:linear-gradient(135deg,#38bdf8,#2563eb);
-  color:#fff;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:800;
-  box-shadow:0 4px 10px rgba(37,99,235,.28);
-}
-.part-badge{
-  background:linear-gradient(135deg,#0d1321,#2563eb);
-  color:#fff;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:800;
-}
-.cat-badge{
-  background:linear-gradient(135deg,#7c3aed,#ec4899);
-  color:#fff;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:800;
-}
-.drop-badge{
-  background:linear-gradient(135deg,#059669,#10b981);
-  color:#fff;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:800;
-  box-shadow:0 4px 10px rgba(16,185,129,.25);
-}
-.free-badge{
-  background:linear-gradient(135deg,#0284c7,#06b6d4);
-  color:#fff;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:800;
-}
-.wanted-badge{
-  background:linear-gradient(135deg,#4f46e5,#9333ea);
-  color:#fff;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:800;
-}
-.badges-row{position:absolute;left:10px;bottom:10px;display:flex;gap:5px;flex-wrap:wrap;z-index:2}
-.tag-badge{background:rgba(13,19,33,.82);color:#fff;padding:4px 8px;border-radius:7px;font-size:11px;font-weight:700}
-.tag-badge.pct{background:linear-gradient(135deg,var(--red),var(--red-2))}
-.heart{
-  position:absolute;right:10px;top:10px;border:0;background:rgba(255,255,255,.94);
-  border-radius:50%;width:34px;height:34px;font-size:17px;
-  box-shadow:0 4px 10px rgba(0,0,0,.14);z-index:2;display:flex;align-items:center;justify-content:center;
-}
-.compare-toggle{
-  position:absolute;right:10px;bottom:10px;border:0;background:rgba(255,255,255,.94);
-  color:var(--dark);border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700;
-  box-shadow:0 3px 8px rgba(0,0,0,.14);z-index:2;
-}
-.compare-toggle.active{background:linear-gradient(135deg,var(--red),var(--red-2));color:#fff}
-
-.car-info{padding:14px;flex:1;display:flex;flex-direction:column}
-.price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.car-price{font-size:21px;font-weight:900;margin-bottom:2px;color:var(--dark)}
-.old-price{font-size:13px;color:#94a3b8;text-decoration:line-through;font-weight:700}
-.azn-eq{font-size:12px;color:#5c6b80;font-weight:600;margin-bottom:6px}
-.car-name{font-size:15px;font-weight:800;margin-bottom:6px;color:var(--text)}
-.seller-trust-row{
-  display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:11px;
-}
-.verified-chip{
-  background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;
-  padding:2px 7px;border-radius:999px;font-weight:800;
-}
-.seller-store-link{
-  border:0;background:#eef2ff;color:#1d4ed8;padding:2px 8px;
-  border-radius:999px;font-size:11px;font-weight:800;
-}
-.seller-store-link:hover{background:#dbeafe}
-.car-details{display:flex;flex-wrap:wrap;gap:6px 10px;color:var(--muted);font-size:12px;margin-bottom:10px}
-.quick-ask-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
-.quick-ask-btn{
-  border:1px solid #e2e8f0;background:#f8fafc;color:#334155;
-  padding:4px 8px;border-radius:8px;font-size:10px;font-weight:700;
-}
-.quick-ask-btn:hover{background:#eef2ff;border-color:#c7d2fe;color:#1e1b4b}
-.car-footer{
-  border-top:1px solid var(--line);padding:10px 14px;
-  display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--muted);
-  background:#fafbfd;
-}
-.card-buttons{display:flex;gap:6px;margin-top:10px}
-.card-buttons button{flex:1;padding:9px 6px;border-radius:9px;border:0;font-size:12px;font-weight:700}
-.details-btn{background:#eef2f8;color:#1e2b42}
-.details-btn:hover{background:#e2e8f2}
-.call-btn{background:#e7f8ee;color:#137a3f}
-.call-btn:hover{background:#d4f3e0}
-.wa-btn{background:#dcfce7;color:#15803d}
-.wa-btn:hover{background:#bbf7d0}
-
-.recent-strip{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px;
-}
-.recent-mini-card{
-  background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px;
-  display:flex;gap:10px;align-items:center;cursor:pointer;
-  box-shadow:0 3px 10px rgba(16,24,40,.03);
-}
-.recent-mini-card:hover{border-color:#cbd5e1;transform:translateY(-2px)}
-.recent-mini-card img{width:56px;height:46px;object-fit:cover;border-radius:8px;flex:none}
-.recent-mini-title{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.recent-mini-price{font-size:12px;font-weight:900;color:var(--red)}
-
-.more-listings-wrap{
-  grid-column:1/-1;
-  display:flex;justify-content:center;align-items:center;
-  margin-top:6px;
-}
-
-.promo-tariffs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}
-.tariff-card{
-  background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
-  box-shadow:0 4px 12px rgba(16,24,40,.04);
-}
-.tariff-price{font-size:18px;font-weight:900;color:var(--red)}
-
-.payment-box{
-  background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;
-}
-.payment-amount-banner{
-  background:linear-gradient(135deg,#0d1321,#1b2c49);color:#fff;
-  padding:12px 14px;border-radius:10px;margin-bottom:12px;
-  display:flex;justify-content:space-between;align-items:center;font-weight:800;
-}
-
-.loan-box{
-  background:#f8fafc;border:1px solid var(--line);border-radius:12px;
-  padding:12px 14px;margin:12px 0;font-size:13px;
-}
-.loan-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-
-.safety-tip-box{
-  background:#fffbeb;border:1px solid #fde68a;color:#78350f;
-  border-radius:12px;padding:11px 14px;margin:12px 0;font-size:12px;line-height:1.55;
-}
-
-.poster-canvas-wrap{
-  display:flex;justify-content:center;align-items:center;
-  background:#0f172a;border-radius:14px;padding:12px;margin-bottom:12px;
-}
-.poster-canvas-wrap canvas{
-  max-width:100%;height:auto;border-radius:12px;
-  box-shadow:0 16px 36px rgba(0,0,0,.45);
-}
-
-.empty{
-  grid-column:1/-1;text-align:center;padding:42px 18px;
-  background:#fff;border-radius:16px;border:1px solid var(--line);color:var(--muted);
-}
-.empty-actions{
-  display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;
-}
-
-.modal{display:none;position:fixed;inset:0;background:rgba(10,15,28,.65);backdrop-filter:blur(3px);z-index:1000;align-items:center;justify-content:center;padding:12px}
-#boostModal{z-index:1080}
-#paymentModal{z-index:1120}
-#posterModal,#sellerStoreModal{z-index:1150}
-.modal-box{background:#fff;width:100%;max-width:900px;max-height:94vh;overflow:auto;border-radius:18px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.modal-head h2{margin:0;font-size:21px}
-.close{border:0;background:#f1f5f9;border-radius:50%;width:35px;height:35px;font-size:20px;color:var(--text)}
-.close:hover{background:#e2e8f0}
-
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .full{grid-column:1/-1}.form-actions{display:flex;gap:10px;margin-top:18px}.form-actions button{flex:1}
-.detail-image-wrap{position:relative}
-.detail-image{width:100%;height:290px;object-fit:cover;border-radius:12px;cursor:zoom-in;display:block}
-.detail-nav-btn{
-  position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;
-  border-radius:50%;border:0;background:rgba(13,19,33,.72);color:#fff;
-  font-size:22px;display:flex;align-items:center;justify-content:center;
-}
-.detail-nav-btn.prev{left:10px}.detail-nav-btn.next{right:10px}
-.detail-nav-btn:hover{background:rgba(13,19,33,.92)}
-
-.detail-gallery{display:flex;gap:8px;overflow:auto;margin:10px 0}.detail-gallery img{width:110px;height:78px;object-fit:cover;border-radius:9px;flex:none;cursor:pointer;border:2px solid transparent}
-.detail-gallery img.active-thumb{border-color:var(--red)}
-.detail-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.detail-item{padding:11px;background:#f4f6fa;border-radius:10px;font-size:13px}
-.similar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.similar-card{border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;background:#fafbfd}
-.similar-card img{width:100%;height:95px;object-fit:cover;border-radius:8px}
-.history-box{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:13px}
-.compare-table{width:100%;border-collapse:collapse;font-size:13px}.compare-table th,.compare-table td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}.compare-table th{background:#f8fafc;width:160px}
-
-.lightbox{display:none;position:fixed;inset:0;background:#000e;z-index:2000;align-items:center;justify-content:center;padding:16px}
-.lightbox img{max-width:96%;max-height:90vh;border-radius:12px;box-shadow:0 10px 40px #000}
-.lightbox .close{position:fixed;top:18px;right:18px;z-index:2001}
-.lightbox .lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:#ffffff30;color:#fff;font-size:22px;z-index:2001}
-.lightbox .lb-prev{left:16px}.lightbox .lb-next{right:16px}
-
-footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:34px 20px;margin-top:48px}
-.footer-inner{max-width:1250px;margin:auto}footer a{color:#fff}
-.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:22px;margin-top:16px}
-.footer-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:16px;font-size:13px;line-height:1.6}
-.footer-card h4{margin:0 0 10px;color:#fff;font-size:15px}
-.legal-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.legal-link-btn{background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.16);border-radius:9px;padding:8px 12px;font-size:12px;font-weight:700}
-.legal-link-btn:hover{background:rgba(255,255,255,0.16)}
-.security-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);color:#bae6fd;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;margin-top:10px}
-.legal-modal-body{font-size:14px;line-height:1.7;color:#1b2432}
-.legal-modal-body h3{margin:16px 0 6px;font-size:16px;color:#0d1321}
-.legal-modal-body ul{margin:6px 0 12px;padding-left:20px}
-
-.explore-filter-bar{display:flex;gap:6px;flex-wrap:wrap;padding:8px 16px;background:#0c1220;border-bottom:1px solid rgba(255,255,255,.08)}
-.explore-cat-btn{
-  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#e2e8f0;
-  padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;
-}
-.explore-cat-btn.active{background:linear-gradient(135deg,var(--red),var(--red-2));border-color:transparent;color:#fff}
-
-.video-strip{display:flex;gap:15px;overflow-x:auto;padding:2px 1px 12px;scroll-snap-type:x mandatory}
-.video-card{position:relative;flex:0 0 260px;height:330px;border-radius:18px;overflow:hidden;background:#0d1321;scroll-snap-align:start;color:#fff;cursor:pointer;box-shadow:0 10px 24px rgba(13,19,33,.14)}
-.video-card video{width:100%;height:100%;object-fit:cover;display:block}
-.video-card video::-webkit-media-controls,.video-card video::-webkit-media-controls-enclosure,.video-card video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
-.video-shade{position:absolute;inset:0;background:linear-gradient(transparent 45%,#000c);pointer-events:none}
-.video-meta{position:absolute;left:13px;right:13px;bottom:13px;color:#fff;z-index:2}
-.video-meta strong{display:block;font-size:19px}.video-meta small{display:block;margin-top:5px}
-.video-views{position:absolute;top:12px;left:12px;background:#0009;padding:6px 9px;border-radius:20px;font-size:12px;z-index:2}
-.video-play{position:absolute;right:12px;top:12px;border:0;border-radius:50%;background:#fff;color:#111;width:38px;height:38px;z-index:2}
-
-.explore-modal{display:none;position:fixed;inset:0;background:#070a12;z-index:1600;flex-direction:column;color:#fff}
-.explore-topbar{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:12px 16px;background:rgba(13,19,33,.92);backdrop-filter:blur(10px);
-  border-bottom:1px solid rgba(255,255,255,.08);z-index:5;
-}
-.explore-topbar h3{margin:0;font-size:16px;font-weight:800}
-.explore-feed{
-  flex:1;overflow-y:scroll;scroll-snap-type:y mandatory;
-  display:flex;flex-direction:column;align-items:center;gap:14px;
-  padding:14px 12px 26px;
-}
-.reel-item{
-  position:relative;width:100%;max-width:440px;height:min(78vh,680px);
-  flex:0 0 auto;scroll-snap-align:center;border-radius:20px;overflow:hidden;
-  background:#111827;box-shadow:0 20px 45px rgba(0,0,0,.55);
-  border:1px solid rgba(255,255,255,.1);
-}
-.reel-item video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
-.reel-gradient{position:absolute;inset:0;background:linear-gradient(to top, rgba(7,10,18,.92) 0%, rgba(7,10,18,.25) 45%, rgba(7,10,18,.45) 100%);pointer-events:none}
-.reel-badge-top{position:absolute;top:14px;left:14px;background:rgba(13,19,33,.72);backdrop-filter:blur(6px);padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700;z-index:2}
-.reel-info{position:absolute;left:16px;right:74px;bottom:18px;z-index:2}
-.reel-price{font-size:22px;font-weight:900;color:#fff;margin-bottom:3px}
-.reel-title{font-size:16px;font-weight:800;margin-bottom:4px}
-.reel-meta{font-size:12px;color:#cbd5e1}
-.reel-actions{
-  position:absolute;right:12px;bottom:22px;z-index:3;
-  display:flex;flex-direction:column;gap:12px;align-items:center;
-}
-.reel-act-btn{
-  width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
-  background:rgba(13,19,33,.75);backdrop-filter:blur(8px);color:#fff;
-  display:flex;align-items:center;justify-content:center;font-size:19px;
-}
-.reel-act-btn.liked{background:linear-gradient(135deg,var(--red),var(--red-2));border-color:transparent}
-.reel-act-btn.saved{background:linear-gradient(135deg,#38bdf8,#2563eb);border-color:transparent}
-.reel-act-label{font-size:11px;font-weight:700;color:#e2e8f0;margin-top:-7px;text-shadow:0 1px 4px #000}
-.reel-nav-floating{
-  position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:1610;
-  display:flex;flex-direction:column;gap:8px;
-}
-.reel-step-btn{
-  width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);
-  background:rgba(13,19,33,.82);color:#fff;font-size:16px;font-weight:800;
-}
-@media(max-width:600px){
-  .reel-item{height:76vh;border-radius:16px}
-  .reel-nav-floating{display:none}
-}
-
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips input{width:auto}.chip{display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;font-size:12px;background:#fafbfc}.chip input{width:auto}
-.notice{background:#fff4e5;color:#875400;padding:11px;border-radius:10px;font-size:12px;line-height:1.5}.muted{color:var(--muted);font-size:12px}.profile-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}.profile-row button{flex:1;min-width:130px}.tabbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.tabbar button{background:#edf1f7;border:0;border-radius:8px;padding:9px 12px;font-weight:700}.tabbar button.active{background:var(--dark);color:#fff}
-.msg-item{background:#f3f5f9;padding:10px 12px;border-radius:8px;margin-bottom:8px;font-size:13px}
-.alert-item{
-  background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
-  margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;
-}
-
-.scroll-top-btn{
-  position:fixed;right:20px;bottom:22px;z-index:997;
-  width:42px;height:42px;border-radius:50%;border:0;
-  background:var(--dark);color:#fff;font-size:18px;font-weight:800;
-  box-shadow:0 8px 20px rgba(13,19,33,.22);display:none;
-}
-.scroll-top-btn.show{display:flex;align-items:center;justify-content:center}
-
-.mobile-bottom-nav, .floating-filter { display: none; }
-
-@media(max-width:1024px){
-  .catalog-showcase-grid{grid-template-columns:repeat(3,1fr)}
-  .recent-strip{grid-template-columns:repeat(2,1fr)}
-}
-
-@media(max-width:850px){
-  body{padding-bottom:92px}
-  .cars,.similar-grid,.promo-tariffs{grid-template-columns:repeat(2,1fr);gap:12px}
-  .footer-grid{grid-template-columns:1fr}
-  .filters{grid-template-columns:repeat(2,1fr)}
-  .nav{display:none}
-  .scroll-top-btn{display:none!important}
-  .mobile-bottom-nav{
-    position:fixed;bottom:0;left:0;right:0;height:78px;z-index:999;
-    background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);
-    border-top:1px solid #e5e9f0;display:grid;
-    grid-template-columns:repeat(5,1fr);align-items:center;padding:5px;
-    box-shadow:0 -6px 20px rgba(13,19,33,.08);
+  <style>
+  *{box-sizing:border-box}
+  :root{
+    --turbo-red:#ca1016;
+    --turbo-red-dark:#a60b10;
+    --dark:#212c3a;
+    --dark-2:#17202b;
+    --accent:#2563eb;
+    --emerald:#15803d;
+    --bg:#f4f5f7;
+    --card:#ffffff;
+    --text:#212c3a;
+    --muted:#6c7683;
+    --line:#dfe3e8;
   }
-  .mobile-bottom-nav button{
-    border:0;background:none;color:#8b95a7;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:700;
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:Inter,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
   }
-  .mobile-bottom-nav button.active{color:var(--red)}
-  .bottom-icon{font-size:25px;line-height:28px}
-  .mobile-bottom-nav .add-nav{
-    width:58px;height:58px;margin:-24px auto 0;border-radius:50%;
-    background:linear-gradient(135deg,var(--red),var(--red-2));
-    color:white;box-shadow:0 6px 16px rgba(255,59,92,.4);
-  }
-  .add-nav .bottom-icon{font-size:36px;line-height:36px}
-  .floating-filter{
-    display:block;position:fixed;right:14px;bottom:92px;z-index:998;
-    background:linear-gradient(135deg,var(--red),var(--red-2));
-    color:white;border:0;border-radius:30px;padding:11px 16px;
-    font-size:12px;font-weight:800;box-shadow:0 6px 18px rgba(255,59,92,.35);
-  }
-}
+  button,input,select,textarea{font:inherit}
+  button{cursor:pointer;transition:.15s ease}
 
-@media(max-width:550px){
-  .top{padding:11px 12px}
-  .cv-wordmark{font-size:22px}
-  .cv-year-2027{font-size:11px;padding:3px 7px}
-  .cv-x-tree{width:18px;height:21px}
-  .header-right .dark-btn{display:none}
-  .btn{padding:9px 11px;font-size:12px}
-  .hero{padding:18px 12px 22px}
-  .hero h1{font-size:21px}
-  .hero p{font-size:12px}
-  .live-logo-strip,.catalog-showcase-grid{padding:0 10px;margin-top:10px}
-  .catalog-showcase-grid{grid-template-columns:repeat(2,1fr);gap:8px}
-  .recent-strip{grid-template-columns:1fr}
-  .container{padding:0 10px;margin:16px auto}
-  .cars,.similar-grid,.promo-tariffs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .car{border-radius:13px}
-  .car-image{height:132px}
-  .car-info{padding:10px}
-  .car-price{font-size:15px}
-  .azn-eq{font-size:10px;margin-bottom:4px}
-  .car-name{font-size:13px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .car-details{font-size:10px;gap:4px 6px}
-  .car-footer{padding:8px 10px;font-size:10px}
-  .card-buttons{gap:4px;margin-top:8px}
-  .card-buttons button{padding:7px 4px;font-size:10px;border-radius:7px}
-  .top-badges{top:7px;left:7px;gap:3px}
-  .urgent-badge,.premium,.vip-badge,.part-badge,.cat-badge,.drop-badge,.free-badge,.wanted-badge{padding:3px 6px;font-size:9px}
-  .heart{width:28px;height:28px;font-size:14px;top:7px;right:7px}
-  .compare-toggle{padding:3px 6px;font-size:9px;bottom:7px;right:7px}
-  .badges-row{bottom:7px;left:7px;gap:3px}
-  .tag-badge{padding:2px 5px;font-size:9px}
-  .filters{grid-template-columns:1fr 1fr;gap:6px}
-  .field input,.field select{padding:7px 7px;font-size:11px}
-  .search-box{padding:9px;border-radius:13px;margin-top:10px}
-  .actions button{padding:8px 6px}
-  .section-head h2{font-size:18px}
-  .form-grid{grid-template-columns:1fr}
-  .form-grid .full{grid-column:auto}
-  .detail-list,.loan-controls{grid-template-columns:1fr 1fr}
-  .video-card{flex-basis:220px;height:290px}
-  .modal-box{padding:15px}
-  .my-listing-thumb{width:70px;height:56px}
-}
-</style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  .scroll-progress{
+    position:fixed;top:0;left:0;height:3px;width:0%;
+    background:var(--turbo-red);
+    z-index:2005;transition:width .1s linear;
+  }
+
+  /* Turbo.az üslubunda üst panel */
+  header{
+    background:var(--dark-2);
+    color:#fff;position:sticky;top:0;z-index:20;
+    border-bottom:3px solid var(--turbo-red);
+  }
+  .top{max-width:1240px;margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logo-wrap{display:flex;align-items:center;gap:8px}
+
+  .cv-creative-brand{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:900;letter-spacing:.2px;line-height:1.1;
+    user-select:none;
+  }
+  .cv-car-icon-badge{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--turbo-red);
+    color:#fff;
+    flex:none;
+  }
+  .cv-year-2027{
+    display:inline-flex;align-items:center;gap:4px;
+    padding:3px 7px;border-radius:6px;
+    font-size:11px;font-weight:800;letter-spacing:.4px;
+    background:#ffffff;
+    color:var(--turbo-red);
+  }
+  .cv-wordmark{
+    position:relative;display:inline-flex;align-items:baseline;
+    font-size:24px;font-weight:900;color:#fff;
+  }
+  .cv-wordmark .cv-vex{
+    display:inline-block;
+    color:#ff4d54;
+  }
+  .cv-x-holder{
+    position:relative;display:inline-block;
+  }
+  .cv-x-tree{
+    position:absolute;
+    left:50%;
+    bottom:88%;
+    width:18px;
+    height:22px;
+    pointer-events:none;
+    z-index:5;
+    transform:translateX(-50%);
+  }
+
+  .nav{display:flex;gap:16px}
+  .nav a{color:#e2e8f0;text-decoration:none;font-size:13px;font-weight:600;padding:4px 0}
+  .nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+  .header-right{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+
+  .btn{border:0;border-radius:6px;padding:8px 13px;font-weight:700;font-size:13px}
+  .btn:active{transform:scale(.98)}
+  .red{background:var(--turbo-red);color:#fff}
+  .red:hover{background:var(--turbo-red-dark)}
+  .dark-btn{background:#2d3a4b;color:#fff;border:1px solid #3d4d63}
+  .dark-btn:hover{background:#37475c}
+  .white-btn{background:#fff;color:var(--text);border:1px solid #cfd6df}
+  .white-btn:hover{background:#f8fafc;border-color:#b8c2ce}
+  .navy-btn{background:var(--dark);color:#fff;border:1px solid var(--dark)}
+  .navy-btn:hover{background:#18202b}
+  .emerald-btn{background:var(--emerald);color:#fff}
+  .emerald-btn:hover{filter:brightness(1.06)}
+  .logout-btn{background:#fff5f5;color:var(--turbo-red);border:1px solid #fecaca;width:100%;margin-top:12px}
+  .logout-btn:hover{background:#fee2e2}
+
+  .live-logo-strip{
+    max-width:1240px;margin:10px auto 0;padding:0 16px;
+  }
+  .live-logo-marquee{
+    background:#fff;
+    color:var(--text);border-radius:8px;padding:7px 12px;
+    display:flex;align-items:center;gap:10px;overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .live-logo-track{
+    display:flex;gap:10px;align-items:center;white-space:nowrap;
+    animation:marqueeScroll 30s linear infinite;
+  }
+  .live-logo-track:hover{animation-play-state:paused}
+  @keyframes marqueeScroll{
+    0%{transform:translateX(0)}
+    100%{transform:translateX(-50%)}
+  }
+  .mini-logo-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    background:#f4f5f7;border:1px solid var(--line);
+    padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700;color:var(--text);
+  }
+  .mini-logo-pill .spin-dot{display:none}
+  .mini-year-tag{
+    padding:1px 5px;border-radius:4px;font-size:10px;font-weight:800;color:#fff;
+    background:var(--turbo-red);
+  }
+
+  .catalog-showcase-grid{
+    max-width:1240px;margin:10px auto 0;padding:0 16px;
+    display:grid;grid-template-columns:repeat(6,1fr);gap:8px;
+  }
+  .cat-showcase-card{
+    background:#fff;
+    border:1px solid var(--line);border-radius:8px;
+    padding:9px 10px;text-align:left;
+    display:flex;flex-direction:column;gap:3px;
+  }
+  .cat-showcase-card:hover{border-color:#adb7c4;background:#fafbfc}
+  .cat-showcase-card.active{
+    background:var(--turbo-red);
+    color:#fff;border-color:var(--turbo-red);
+  }
+  .cat-showcase-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .cat-showcase-icon{font-size:16px}
+  .cat-showcase-num{
+    font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;
+    background:#f1f3f5;color:var(--text);
+  }
+  .cat-showcase-card.active .cat-showcase-num{background:rgba(255,255,255,0.2);color:#fff}
+  .cat-showcase-name{font-size:12px;font-weight:700;line-height:1.25}
+  .cat-showcase-sub{font-size:10px;color:var(--muted)}
+  .cat-showcase-card.active .cat-showcase-sub{color:#ffe4e6}
+
+  .creative-listing-logo-card{
+    background:var(--dark);
+    color:#fff;border-radius:8px;padding:12px 14px;margin-bottom:12px;
+    border:1px solid var(--line);
+  }
+  .creative-logo-stage{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .creative-emblem-box{display:flex;align-items:center;gap:10px}
+  .creative-emblem-ring{
+    width:46px;height:46px;border-radius:8px;flex:none;
+    background:var(--turbo-red);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .creative-emblem-inner{font-size:20px}
+  .creative-brand-title{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .creative-logo-tag{
+    background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);
+    padding:5px 10px;border-radius:6px;font-size:11px;font-weight:700;color:#fff;
+  }
+  .speed-bars{display:none}
+
+  .profile-hero-card{
+    background:var(--dark);
+    color:#fff;border-radius:8px;padding:14px;margin-bottom:12px;
+  }
+  .profile-hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .profile-user-meta{display:flex;align-items:center;gap:10px}
+  .profile-avatar{
+    width:44px;height:44px;border-radius:8px;flex:none;
+    background:var(--turbo-red);
+    display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;
+  }
+  .profile-rank-badge{
+    display:inline-flex;align-items:center;gap:4px;
+    background:rgba(255,255,255,.14);
+    padding:3px 8px;border-radius:4px;font-size:11px;font-weight:700;color:#fde68a;margin-top:4px;
+  }
+  .profile-stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .profile-stat-box{
+    background:rgba(255,255,255,.08);
+    border-radius:6px;padding:8px;text-align:center;
+  }
+  .profile-stat-box strong{display:block;font-size:15px;color:#fff}
+  .profile-stat-box span{font-size:10px;color:#cbd5e1}
+
+  .my-listing-card{
+    display:flex;gap:10px;align-items:center;justify-content:space-between;
+    background:#fff;border:1px solid var(--line);border-radius:8px;
+    padding:10px;margin:8px 0;flex-wrap:wrap;
+  }
+  .my-listing-card:hover{border-color:#b8c2ce}
+  .my-listing-left{display:flex;gap:10px;align-items:center;min-width:240px;flex:1}
+  .my-listing-thumb{
+    width:84px;height:62px;object-fit:cover;border-radius:6px;flex:none;
+    background:#e2e8f0;border:1px solid var(--line);
+  }
+  .my-listing-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px}
+  .my-listing-price{font-size:15px;font-weight:800;color:var(--turbo-red)}
+  .my-listing-sub{font-size:11px;color:var(--muted);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .my-listing-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .account-settings-box{
+    background:#f9fafb;border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:6px;
+  }
+
+  .boost-choice-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+  .boost-choice-card{
+    border:1px solid var(--line);border-radius:8px;padding:11px 12px;
+    background:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  }
+  .boost-choice-card.vip-card{border-color:#93c5fd;background:#f8fbff}
+  .boost-choice-card.prem-card{border-color:#fcd34d;background:#fffdf5}
+
+  /* Turbo.az üslubunda axtarış bloku */
+  .hero{
+    background:#fff;
+    color:var(--text);padding:16px 16px 14px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-inner{max-width:1240px;margin:auto}
+  .hero h1{font-size:20px;margin:0 0 3px;font-weight:800;color:var(--text)}
+  .hero p{color:var(--muted);margin:0;font-size:12px}
+
+  .smart-search-row{
+    display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap;
+  }
+  .smart-search-input{
+    flex:1;min-width:220px;padding:9px 12px;border-radius:6px;
+    border:1px solid #c5cdd8;background:#fff;
+    color:var(--text);font-size:13px;font-weight:500;outline:none;
+  }
+  .smart-search-input:focus{border-color:var(--turbo-red)}
+
+  .search-box{
+    background:#f8f9fb;
+    color:var(--text);padding:10px 12px;border-radius:8px;margin-top:10px;
+    border:1px solid var(--line);
+  }
+  .compact-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .quick-filters{display:flex;gap:5px;flex-wrap:wrap}
+  .quick-chip{
+    border:1px solid #cfd6df;background:#fff;color:var(--text);
+    padding:5px 9px;border-radius:6px;font-size:11px;font-weight:700;
+  }
+  .quick-chip:hover{background:#f1f3f5}
+  .quick-chip.active{
+    background:var(--turbo-red);
+    color:#fff;border-color:var(--turbo-red);
+  }
+  .filter-toggle-btn{
+    border:1px solid #b8c2ce;background:#fff;color:var(--text);
+    padding:6px 11px;border-radius:6px;font-size:12px;font-weight:700;
+  }
+  .filter-toggle-btn:hover{background:#eef1f4}
+
+  /* Açılıb-bağlanan (collapsible) bloklar default olaraq bağlıdır */
+  .catalog-filter-bar,.parts-filter-bar,.collapsible-filters{
+    display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
+  }
+  .catalog-filter-bar.open,.parts-filter-bar.open,.collapsible-filters.open{
+    display:block;
+  }
+
+  .catalog-filter-title,.parts-filter-title{
+    font-size:11px;font-weight:800;color:#475569;margin-bottom:7px;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;
+  }
+  .catalog-chips,.parts-chips{display:flex;gap:5px;flex-wrap:wrap}
+  .cat-chip,.part-chip{
+    border:1px solid #cfd6df;background:#fff;color:var(--text);
+    padding:5px 10px;border-radius:6px;font-size:11px;font-weight:700;
+  }
+  .cat-chip:hover,.part-chip:hover{background:#f1f3f5}
+  .cat-chip.active,.part-chip.active{
+    background:var(--dark);
+    color:#fff;border-color:var(--dark);
+  }
+
+  .filters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .field label{display:block;font-size:11px;font-weight:700;margin-bottom:3px;color:#5c687d}
+  .field input,.field select,.field textarea{
+    width:100%;padding:7px 9px;border:1px solid #c5cdd8;border-radius:6px;
+    outline:none;background:#fff;min-width:0;font-size:12px;
+  }
+  .field textarea{padding:9px;font-size:13px}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--turbo-red)}
+  .actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+  .actions .btn{padding:7px 13px;font-size:12px;border-radius:6px}
+
+  .container{max-width:1240px;margin:16px auto 20px;padding:0 16px}
+  .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+  .section-head h2{font-size:18px;margin:0;font-weight:800}
+  .count{font-size:12px;color:var(--muted);font-weight:600}
+
+  /* Turbo.az üslubunda 4 sütunlu standart elan kartları */
+  .cars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .car{
+    background:var(--card);border:1px solid var(--line);border-radius:8px;
+    overflow:hidden;display:flex;flex-direction:column;
+  }
+  .car:hover{border-color:#b8c2ce}
+  .car-image{height:165px;position:relative;background:#e9edf2;touch-action:pan-y;user-select:none;overflow:hidden}
+  .car-image img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block}
+  .car .slide-btn{display:none!important}
+
+  .photo-counter{
+    position:absolute;left:50%;bottom:8px;transform:translateX(-50%);
+    background:rgba(33,44,58,.78);color:#fff;
+    padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;z-index:2;
+  }
+  .top-badges{position:absolute;top:8px;left:8px;display:flex;gap:4px;flex-wrap:wrap;z-index:2}
+  .urgent-badge{background:var(--turbo-red);color:#fff;padding:3px 6px;border-radius:4px;font-size:10px;font-weight:800}
+  .premium{background:#f59e0b;color:#fff;padding:3px 6px;border-radius:4px;font-size:10px;font-weight:800}
+  .vip-badge{background:#2563eb;color:#fff;padding:3px 6px;border-radius:4px;font-size:10px;font-weight:800}
+  .part-badge{background:var(--dark);color:#fff;padding:3px 6px;border-radius:4px;font-size:10px;font-weight:700}
+  .cat-badge{background:#475569;color:#fff;padding:3px 6px;border-radius:4px;font-size:10px;font-weight:700}
+  .drop-badge{background:var(--emerald);color:#fff;padding:3px 6px;border-radius:4px;font-size:10px;font-weight:700}
+  .free-badge{background:#0284c7;color:#fff;padding:3px 6px;border-radius:4px;font-size:10px;font-weight:700}
+  .wanted-badge{background:#7c3aed;color:#fff;padding:3px 6px;border-radius:4px;font-size:10px;font-weight:700}
+
+  .badges-row{position:absolute;left:8px;bottom:8px;display:flex;gap:4px;flex-wrap:wrap;z-index:2}
+  .tag-badge{background:rgba(33,44,58,.82);color:#fff;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700}
+  .tag-badge.pct{background:var(--emerald)}
+
+  .heart{
+    position:absolute;right:8px;top:8px;border:1px solid var(--line);background:rgba(255,255,255,.95);
+    border-radius:50%;width:30px;height:30px;font-size:15px;
+    z-index:2;display:flex;align-items:center;justify-content:center;
+  }
+  .compare-toggle{
+    position:absolute;right:8px;bottom:8px;border:1px solid var(--line);background:rgba(255,255,255,.95);
+    color:var(--text);border-radius:4px;padding:3px 6px;font-size:10px;font-weight:700;z-index:2;
+  }
+  .compare-toggle.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+
+  .car-info{padding:11px 12px;flex:1;display:flex;flex-direction:column}
+  .price-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .car-price{font-size:18px;font-weight:800;margin-bottom:2px;color:var(--text)}
+  .old-price{font-size:12px;color:#94a3b8;text-decoration:line-through;font-weight:600}
+  .azn-eq{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:4px}
+  .car-name{font-size:14px;font-weight:700;margin-bottom:5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .seller-trust-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:11px}
+  .verified-chip{
+    background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;
+    padding:1px 6px;border-radius:4px;font-weight:700;
+  }
+  .seller-store-link{
+    border:1px solid #cfd6df;background:#f8fafc;color:var(--text);padding:1px 7px;
+    border-radius:4px;font-size:10px;font-weight:700;
+  }
+  .seller-store-link:hover{background:#eef2f6}
+  .car-details{display:flex;flex-wrap:wrap;gap:4px 8px;color:var(--muted);font-size:11px;margin-bottom:8px}
+  .quick-ask-row{display:flex;gap:4px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+  .quick-ask-btn{
+    border:1px solid var(--line);background:#f8f9fb;color:#334155;
+    padding:3px 6px;border-radius:4px;font-size:10px;font-weight:600;
+  }
+  .quick-ask-btn:hover{background:#eef1f4}
+  .car-footer{
+    border-top:1px solid var(--line);padding:7px 12px;
+    display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--muted);
+    background:#fafbfc;
+  }
+  .card-buttons{display:flex;gap:5px;margin-top:8px}
+  .card-buttons button{flex:1;padding:7px 5px;border-radius:5px;border:0;font-size:11px;font-weight:700}
+  .details-btn{background:#eef1f4;color:var(--text)}
+  .details-btn:hover{background:#e2e6ec}
+  .call-btn{background:#e6f4ea;color:#137333}
+  .call-btn:hover{background:#ceead6}
+  .wa-btn{background:#dcfce7;color:#15803d}
+  .wa-btn:hover{background:#bbf7d0}
+
+  .recent-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+  .recent-mini-card{
+    background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;
+    display:flex;gap:8px;align-items:center;cursor:pointer;
+  }
+  .recent-mini-card:hover{border-color:#b8c2ce}
+  .recent-mini-card img{width:52px;height:42px;object-fit:cover;border-radius:5px;flex:none}
+  .recent-mini-title{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .recent-mini-price{font-size:12px;font-weight:800;color:var(--turbo-red)}
+
+  .more-listings-wrap{grid-column:1/-1;display:flex;justify-content:center;align-items:center;margin-top:6px}
+
+  .promo-tariffs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+  .tariff-card{
+    background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+  }
+  .tariff-price{font-size:17px;font-weight:800;color:var(--turbo-red)}
+
+  .payment-box{background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:10px}
+  .payment-amount-banner{
+    background:var(--dark);color:#fff;
+    padding:10px 12px;border-radius:6px;margin-bottom:10px;
+    display:flex;justify-content:space-between;align-items:center;font-weight:700;
+  }
+
+  .loan-box{background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:13px}
+  .loan-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+
+  .safety-tip-box{
+    background:#fffbeb;border:1px solid #fde68a;color:#78350f;
+    border-radius:8px;padding:10px 12px;margin:10px 0;font-size:12px;line-height:1.5;
+  }
+
+  .poster-canvas-wrap{display:flex;justify-content:center;align-items:center;background:#111827;border-radius:8px;padding:10px;margin-bottom:10px}
+  .poster-canvas-wrap canvas{max-width:100%;height:auto;border-radius:8px}
+
+  .empty{
+    grid-column:1/-1;text-align:center;padding:34px 16px;
+    background:#fff;border-radius:8px;border:1px solid var(--line);color:var(--muted);
+  }
+  .empty-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+
+  .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:1000;align-items:center;justify-content:center;padding:12px}
+  #boostModal{z-index:1080}
+  #paymentModal{z-index:1120}
+  #posterModal,#sellerStoreModal{z-index:1150}
+  .modal-box{background:#fff;width:100%;max-width:880px;max-height:92vh;overflow:auto;border-radius:8px;padding:18px;border:1px solid var(--line)}
+  .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .modal-head h2{margin:0;font-size:19px}
+  .close{border:1px solid var(--line);background:#f4f5f7;border-radius:6px;width:32px;height:32px;font-size:18px;color:var(--text)}
+  .close:hover{background:#e5e7eb}
+
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-grid .full{grid-column:1/-1}.form-actions{display:flex;gap:8px;margin-top:14px}.form-actions button{flex:1}
+  .detail-image-wrap{position:relative}
+  .detail-image{width:100%;height:280px;object-fit:cover;border-radius:8px;cursor:zoom-in;display:block}
+  .detail-nav-btn{
+    position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;
+    border-radius:50%;border:0;background:rgba(33,44,58,.75);color:#fff;
+    font-size:20px;display:flex;align-items:center;justify-content:center;
+  }
+  .detail-nav-btn.prev{left:10px}.detail-nav-btn.next{right:10px}
+  .detail-gallery{display:flex;gap:6px;overflow:auto;margin:8px 0}.detail-gallery img{width:96px;height:68px;object-fit:cover;border-radius:6px;flex:none;cursor:pointer;border:2px solid transparent}
+  .detail-gallery img.active-thumb{border-color:var(--turbo-red)}
+  .detail-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.detail-item{padding:9px 11px;background:#f4f5f7;border-radius:6px;font-size:12px}
+  .similar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.similar-card{border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer;background:#fff}
+  .similar-card img{width:100%;height:90px;object-fit:cover;border-radius:6px}
+  .history-box{background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:12px}
+  .compare-table{width:100%;border-collapse:collapse;font-size:12px}.compare-table th,.compare-table td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}.compare-table th{background:#f4f5f7;width:150px}
+
+  .lightbox{display:none;position:fixed;inset:0;background:#000e;z-index:2000;align-items:center;justify-content:center;padding:16px}
+  .lightbox img{max-width:96%;max-height:90vh;border-radius:8px}
+  .lightbox .close{position:fixed;top:16px;right:16px;z-index:2001}
+  .lightbox .lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:#ffffff30;color:#fff;font-size:20px;z-index:2001}
+  .lightbox .lb-prev{left:14px}.lightbox .lb-next{right:14px}
+
+  footer{background:var(--dark-2);color:#cbd5e1;padding:28px 16px;margin-top:36px;border-top:3px solid var(--turbo-red)}
+  .footer-inner{max-width:1240px;margin:auto}footer a{color:#fff}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px;margin-top:14px}
+  .footer-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:14px;font-size:12px;line-height:1.55}
+  .footer-card h4{margin:0 0 8px;color:#fff;font-size:14px}
+  .legal-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .legal-link-btn{background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.18);border-radius:6px;padding:6px 10px;font-size:11px;font-weight:700}
+  .legal-link-btn:hover{background:rgba(255,255,255,0.16)}
+  .security-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);color:#e2e8f0;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:700;margin-top:8px}
+  .legal-modal-body{font-size:13px;line-height:1.65;color:var(--text)}
+  .legal-modal-body h3{margin:14px 0 6px;font-size:15px}
+  .legal-modal-body ul{margin:6px 0 10px;padding-left:18px}
+
+  .explore-filter-bar{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px;background:#111827;border-bottom:1px solid rgba(255,255,255,.1)}
+  .explore-cat-btn{
+    border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#e2e8f0;
+    padding:4px 9px;border-radius:6px;font-size:11px;font-weight:700;
+  }
+  .explore-cat-btn.active{background:var(--turbo-red);border-color:var(--turbo-red);color:#fff}
+
+  .video-strip{display:flex;gap:12px;overflow-x:auto;padding:2px 1px 10px;scroll-snap-type:x mandatory}
+  .video-card{position:relative;flex:0 0 240px;height:300px;border-radius:8px;overflow:hidden;background:var(--dark);scroll-snap-align:start;color:#fff;cursor:pointer;border:1px solid var(--line)}
+  .video-card video{width:100%;height:100%;object-fit:cover;display:block}
+  .video-card video::-webkit-media-controls,.video-card video::-webkit-media-controls-enclosure,.video-card video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+  .video-shade{position:absolute;inset:0;background:linear-gradient(transparent 45%,#000c);pointer-events:none}
+  .video-meta{position:absolute;left:11px;right:11px;bottom:11px;color:#fff;z-index:2}
+  .video-meta strong{display:block;font-size:16px}.video-meta small{display:block;margin-top:3px}
+  .video-views{position:absolute;top:10px;left:10px;background:#0009;padding:4px 8px;border-radius:6px;font-size:11px;z-index:2}
+  .video-play{position:absolute;right:10px;top:10px;border:0;border-radius:50%;background:#fff;color:#111;width:34px;height:34px;z-index:2}
+
+  .explore-modal{display:none;position:fixed;inset:0;background:#090d16;z-index:1600;flex-direction:column;color:#fff}
+  .explore-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#111827;border-bottom:1px solid rgba(255,255,255,.1);z-index:5}
+  .explore-topbar h3{margin:0;font-size:15px;font-weight:800}
+  .explore-feed{flex:1;overflow-y:scroll;scroll-snap-type:y mandatory;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px}
+  .reel-item{position:relative;width:100%;max-width:430px;height:min(76vh,660px);flex:0 0 auto;scroll-snap-align:center;border-radius:10px;overflow:hidden;background:#111827;border:1px solid rgba(255,255,255,.12)}
+  .reel-item video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+  .reel-gradient{position:absolute;inset:0;background:linear-gradient(to top, rgba(9,13,22,.9) 0%, rgba(9,13,22,.2) 45%, rgba(9,13,22,.4) 100%);pointer-events:none}
+  .reel-badge-top{position:absolute;top:12px;left:12px;background:rgba(17,24,39,.8);padding:4px 9px;border-radius:6px;font-size:11px;font-weight:700;z-index:2}
+  .reel-info{position:absolute;left:14px;right:68px;bottom:16px;z-index:2}
+  .reel-price{font-size:20px;font-weight:800;color:#fff;margin-bottom:2px}
+  .reel-title{font-size:15px;font-weight:700;margin-bottom:3px}
+  .reel-meta{font-size:11px;color:#cbd5e1}
+  .reel-actions{position:absolute;right:10px;bottom:18px;z-index:3;display:flex;flex-direction:column;gap:10px;align-items:center}
+  .reel-act-btn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(17,24,39,.8);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px}
+  .reel-act-btn.liked{background:var(--turbo-red);border-color:var(--turbo-red)}
+  .reel-act-btn.saved{background:var(--accent);border-color:var(--accent)}
+  .reel-act-label{font-size:10px;font-weight:700;color:#e2e8f0;margin-top:-6px}
+  .reel-nav-floating{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:1610;display:flex;flex-direction:column;gap:8px}
+  .reel-step-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(17,24,39,.85);color:#fff;font-size:15px;font-weight:800}
+  @media(max-width:600px){.reel-item{height:75vh}.reel-nav-floating{display:none}}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px}.chips input{width:auto}.chip{display:flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid #c5cdd8;border-radius:6px;font-size:12px;background:#fff}.chip input{width:auto}
+  .notice{background:#fff8eb;color:#854d0e;border:1px solid #fde68a;padding:10px 12px;border-radius:6px;font-size:12px;line-height:1.5}.muted{color:var(--muted);font-size:12px}.profile-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}.profile-row button{flex:1;min-width:130px}.tabbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabbar button{background:#eef1f4;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 11px;font-weight:700;font-size:12px}.tabbar button.active{background:var(--turbo-red);color:#fff;border-color:var(--turbo-red)}
+  .msg-item{background:#f8f9fb;border:1px solid var(--line);padding:9px 11px;border-radius:6px;margin-bottom:7px;font-size:12px}
+  .alert-item{background:#f8f9fb;border:1px solid var(--line);border-radius:6px;padding:9px 11px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+
+  .scroll-top-btn{
+    position:fixed;right:18px;bottom:20px;z-index:997;
+    width:40px;height:40px;border-radius:6px;border:0;
+    background:var(--dark);color:#fff;font-size:17px;font-weight:800;
+    display:none;
+  }
+  .scroll-top-btn.show{display:flex;align-items:center;justify-content:center}
+
+  .mobile-bottom-nav, .floating-filter { display: none; }
+
+  @media(max-width:1100px){
+    .cars{grid-template-columns:repeat(3,1fr)}
+    .catalog-showcase-grid{grid-template-columns:repeat(3,1fr)}
+    .recent-strip{grid-template-columns:repeat(2,1fr)}
+  }
+
+  @media(max-width:850px){
+    body{padding-bottom:84px}
+    .cars,.similar-grid,.promo-tariffs{grid-template-columns:repeat(2,1fr);gap:10px}
+    .footer-grid{grid-template-columns:1fr}
+    .filters{grid-template-columns:repeat(2,1fr)}
+    .nav{display:none}
+    .scroll-top-btn{display:none!important}
+    .mobile-bottom-nav{
+      position:fixed;bottom:0;left:0;right:0;height:70px;z-index:999;
+      background:#fff;border-top:1px solid var(--line);display:grid;
+      grid-template-columns:repeat(5,1fr);align-items:center;padding:4px;
+    }
+    .mobile-bottom-nav button{
+      border:0;background:none;color:#6c7683;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;gap:2px;font-size:10px;font-weight:700;
+    }
+    .mobile-bottom-nav button.active{color:var(--turbo-red)}
+    .bottom-icon{font-size:22px;line-height:24px}
+    .mobile-bottom-nav .add-nav{
+      width:50px;height:50px;margin:-18px auto 0;border-radius:50%;
+      background:var(--turbo-red);color:#fff;
+    }
+    .add-nav .bottom-icon{font-size:30px;line-height:30px}
+    .floating-filter{
+      display:block;position:fixed;right:12px;bottom:82px;z-index:998;
+      background:var(--turbo-red);color:#fff;border:0;border-radius:6px;padding:9px 14px;
+      font-size:12px;font-weight:700;
+    }
+  }
+
+  @media(max-width:550px){
+    .top{padding:9px 10px}
+    .cv-wordmark{font-size:20px}
+    .cv-year-2027{font-size:10px;padding:2px 6px}
+    .cv-x-tree{width:15px;height:18px}
+    .header-right .dark-btn{display:none}
+    .btn{padding:7px 10px;font-size:12px}
+    .hero{padding:14px 10px 12px}
+    .hero h1{font-size:18px}
+    .live-logo-strip,.catalog-showcase-grid{padding:0 10px;margin-top:8px}
+    .catalog-showcase-grid{grid-template-columns:repeat(2,1fr);gap:6px}
+    .recent-strip{grid-template-columns:1fr}
+    .container{padding:0 10px;margin:12px auto}
+    .cars,.similar-grid,.promo-tariffs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .car{border-radius:6px}
+    .car-image{height:125px}
+    .car-info{padding:8px}
+    .car-price{font-size:15px}
+    .azn-eq{font-size:10px;margin-bottom:3px}
+    .car-name{font-size:12px;margin-bottom:4px}
+    .car-details{font-size:10px;gap:3px 6px}
+    .car-footer{padding:6px 8px;font-size:10px}
+    .card-buttons{gap:4px;margin-top:6px}
+    .card-buttons button{padding:6px 4px;font-size:10px;border-radius:4px}
+    .filters{grid-template-columns:1fr 1fr;gap:6px}
+    .field input,.field select{padding:6px 7px;font-size:11px}
+    .section-head h2{font-size:16px}
+    .form-grid{grid-template-columns:1fr}
+    .form-grid .full{grid-column:auto}
+    .detail-list,.loan-controls{grid-template-columns:1fr 1fr}
+    .video-card{flex-basis:200px;height:270px}
+    .modal-box{padding:14px}
+    .my-listing-thumb{width:68px;height:52px}
+  }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="scroll-progress" id="scrollProgress"></div>
@@ -851,7 +638,7 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
       <button class="btn dark-btn" id="compareTopBtn" onclick="openCompare()">⚖ Müqayisə (<span id="compareCount">0</span>)</button>
       <button class="btn dark-btn" id="musicBtn" onclick="toggleDriveMusic()" title="Avtomobil Musiqisi">🎵 Avto Musiqi: Bağlı</button>
       <button class="btn dark-btn" onclick="showFavorites()">♡ Favoritlər <span id="favCount">0</span></button>
-      <button class="btn dark-btn" onclick="openProfile()">Hesabım <span id="alertBadgeDot" style="color:#38bdf8;font-weight:900"></span></button>
+      <button class="btn dark-btn" onclick="openProfile()">Hesabım <span id="alertBadgeDot" style="color:#93c5fd;font-weight:800"></span></button>
       <button class="btn red" onclick="openForm()">+ Elan yerləşdir</button>
     </div>
   </div>
@@ -865,7 +652,7 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
     <div class="smart-search-row">
       <input id="smartSearchInput" class="smart-search-input" type="text" placeholder="⚡ Ağıllı axtarış: məsələn «rent a car», «nömrə», «usta», «pulsuz», «alıram», «2019 camry»...">
       <button type="button" class="btn red" onclick="applySmartSearch();document.getElementById('elanlar').scrollIntoView({behavior:'smooth'})">Ağıllı Axtar</button>
-      <button type="button" class="btn dark-btn" onclick="clearSmartSearch()">Təmizlə</button>
+      <button type="button" class="btn white-btn" onclick="clearSmartSearch()">Təmizlə</button>
     </div>
 
     <div class="search-box">
@@ -887,7 +674,11 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
           <button type="button" class="quick-chip" data-quick="vip" onclick="setQuickFilter('vip')">👑 VIP (2 AZN)</button>
           <button type="button" class="quick-chip" data-quick="premium" onclick="setQuickFilter('premium')">⭐ Premium (5 AZN)</button>
         </div>
-        <button type="button" class="filter-toggle-btn" id="filterToggleBtn" onclick="toggleFiltersPanel()">☷ Filtrlər ▾</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="filter-toggle-btn" id="catalogToggleBtn" onclick="toggleSubPanel('catalogFilterBar', this, '🗂 Kataloqlar', '🗂 Kataloqları bağla')">🗂 Kataloqlar ▾</button>
+          <button type="button" class="filter-toggle-btn" id="partsToggleBtn" onclick="toggleSubPanel('partsFilterBar', this, '🔧 Zapças filtri', '🔧 Zapças filtrini bağla')">🔧 Zapças filtri ▾</button>
+          <button type="button" class="filter-toggle-btn" id="filterToggleBtn" onclick="toggleFiltersPanel()">☷ Ətraflı filtrlər ▾</button>
+        </div>
       </div>
 
       <div class="catalog-filter-bar" id="catalogFilterBar">
@@ -956,7 +747,7 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
           </div>
           <div class="field">
             <label>Boş filtrdə sürətli əməliyyat</label>
-            <button type="button" class="btn red" style="width:100%;padding:8px 10px" onclick="openFormForActiveFilter()">+ Bu filtrdə elan qoy</button>
+            <button type="button" class="btn red" style="width:100%;padding:7px 10px" onclick="openFormForActiveFilter()">+ Bu filtrdə elan qoy</button>
           </div>
         </div>
       </div>
@@ -1044,7 +835,7 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <button class="btn white-btn" onclick="subscribeCurrentSearch()">🔔 Xəbər ver</button>
       <button class="btn white-btn" onclick="openCompare()">⚖ Müqayisə (<span id="compareCountInline">0</span>)</button>
-      <select id="sortCars" onchange="renderCars()" style="padding:10px;border-radius:10px;border:1px solid #ddd;background:#fff">
+      <select id="sortCars" onchange="renderCars()" style="padding:8px 10px;border-radius:6px;border:1px solid #c5cdd8;background:#fff;font-size:12px">
         <option value="new">Ən yenilər</option>
         <option value="cheap">Əvvəlcə ucuz</option>
         <option value="expensive">Əvvəlcə bahalı</option>
@@ -1055,10 +846,10 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
   <div class="count" id="resultCount">Elanlar yüklənir...</div><br>
   <div class="cars" id="carList"></div>
 
-  <div id="recentViewedWrap" style="display:none;margin-top:26px">
+  <div id="recentViewedWrap" style="display:none;margin-top:22px">
     <div class="section-head" style="margin-bottom:8px">
-      <h2 style="font-size:17px">🕘 Son baxdıqların</h2>
-      <button type="button" class="btn white-btn" style="padding:6px 11px;font-size:11px" onclick="clearRecentViewed()">Təmizlə</button>
+      <h2 style="font-size:16px">🕘 Son baxdıqların</h2>
+      <button type="button" class="btn white-btn" style="padding:5px 10px;font-size:11px" onclick="clearRecentViewed()">Təmizlə</button>
     </div>
     <div class="recent-strip" id="recentViewedList"></div>
   </div>
@@ -1079,8 +870,8 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
   <div class="explore-topbar">
     <h3>🔥 Video Kəşf et <span class="muted" id="exploreCounter" style="color:#94a3b8;margin-left:6px"></span></h3>
     <div style="display:flex;gap:8px">
-      <button class="btn dark-btn" style="padding:7px 11px;font-size:12px" onclick="stepExploreBy(-1)">↑ Əvvəlki</button>
-      <button class="btn dark-btn" style="padding:7px 11px;font-size:12px" onclick="stepExploreBy(1)">↓ Növbəti</button>
+      <button class="btn dark-btn" style="padding:6px 10px;font-size:12px" onclick="stepExploreBy(-1)">↑ Əvvəlki</button>
+      <button class="btn dark-btn" style="padding:6px 10px;font-size:12px" onclick="stepExploreBy(1)">↓ Növbəti</button>
       <button class="close" onclick="closeVideoExplore()">×</button>
     </div>
   </div>
@@ -1109,7 +900,7 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
     <h2>⭐ Premium və VIP elanlar</h2>
     <span class="count" id="promoStats">VIP: 0 · Premium: 0</span>
   </div>
-  <p style="margin-top:0">VIP və Premium elanlar xüsusi nişanla göstərilir və axtarışda daha çox diqqət çəkir. Təcili satılan, qiyməti düşmüş, pulsuz, alıram, barter və kredit (%) şərtli elanlar kartlarda xüsusi nişanlanır.</p>
+  <p style="margin-top:0;font-size:13px">VIP və Premium elanlar xüsusi nişanla göstərilir və axtarışda daha çox diqqət çəkir. Təcili satılan, qiyməti düşmüş, pulsuz, alıram, barter və kredit (%) şərtli elanlar kartlarda xüsusi nişanlanır.</p>
   <div class="promo-tariffs">
     <div class="tariff-card">
       <div>
@@ -1131,29 +922,29 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
 <footer id="elaqe">
   <div class="footer-inner">
     <div class="logo-wrap" style="margin-bottom:8px" id="footerBrandSlot"></div>
-    <p>Avtomobil alışı, satışı, icarə, nömrə, usta, zapças və kataloqların ünvanı · Domen: <b>carvex.com.az</b></p>
+    <p style="font-size:13px;margin:4px 0">Avtomobil alışı, satışı, icarə, nömrə, usta, zapças və kataloqların ünvanı · Domen: <b>carvex.com.az</b></p>
     <div class="security-badge">🔒 Təhlükəsiz Sayt · SSL (HTTPS) Qorunması və Rəsmi Kart Ödənişi</div>
 
     <div class="footer-grid">
       <div class="footer-card">
         <h4>Müəllif hüquqları və sahiblik</h4>
-        <p style="margin:0 0 8px">© 2026 <b>CarVex (carvex.com.az)</b>. Bütün hüquqlar qorunur.</p>
-        <p style="margin:0 0 8px">Platformanın yaradıcısı və rəsmi sahibi: <b>Məhəmməd Yusifov</b>.</p>
-        <p style="margin:0;color:#94a3b8;font-size:12px">Saytın dizaynı, kodu, loqosu və materialları müəllif hüququ ilə qorunur; icazəsiz kopyalanması və ya kommersiya məqsədilə istifadəsi qadağandır.</p>
+        <p style="margin:0 0 6px">© 2026 <b>CarVex (carvex.com.az)</b>. Bütün hüquqlar qorunur.</p>
+        <p style="margin:0 0 6px">Platformanın yaradıcısı və rəsmi sahibi: <b>Məhəmməd Yusifov</b>.</p>
+        <p style="margin:0;color:#94a3b8;font-size:11px">Saytın dizaynı, kodu, loqosu və materialları müəllif hüququ ilə qorunur; icazəsiz kopyalanması və ya kommersiya məqsədilə istifadəsi qadağandır.</p>
       </div>
 
       <div class="footer-card">
         <h4>Təhlükəsizlik və ödəniş qorunması</h4>
-        <p style="margin:0 0 8px"><b>Təhlükəsiz sayt:</b> Sayt SSL/TLS şifrələmə (`https://`) ilə qorunur və istifadəçi məlumatlarının təhlükəsizliyi təmin olunur.</p>
-        <p style="margin:0 0 8px"><b>Kart məlumatları:</b> Bank kartı nömrələri, CVV və digər ödəniş məlumatları CarVex serverlərində saxlanılmır; ödənişlər qorunan prosessinq kanalı ilə həyata keçirilir.</p>
+        <p style="margin:0 0 6px"><b>Təhlükəsiz sayt:</b> Sayt SSL/TLS şifrələmə (https://) ilə qorunur və istifadəçi məlumatlarının təhlükəsizliyi təmin olunur.</p>
+        <p style="margin:0 0 6px"><b>Kart məlumatları:</b> Bank kartı nömrələri, CVV və digər ödəniş məlumatları CarVex serverlərində saxlanılmır; ödənişlər qorunan prosessinq kanalı ilə həyata keçirilir.</p>
         <div style="font-size:12px;font-weight:700;color:#e2e8f0">💳 Dəstəklənən kartlar: VISA · MASTERCARD (AZN)</div>
       </div>
 
       <div class="footer-card">
         <h4>Hüquqi sənədlər və rekvizitlər</h4>
-        <p style="margin:0 0 6px"><b>Sahibkar / Müəllif:</b> Məhəmməd Yusifov</p>
-        <p style="margin:0 0 6px"><b>VÖEN:</b> (VÖEN təsdiqləndikdən sonra əlavə ediləcək)</p>
-        <p style="margin:0 0 6px"><b>Əlaqə:</b> <a href="mailto:info@carvex.com.az">info@carvex.com.az</a></p>
+        <p style="margin:0 0 5px"><b>Sahibkar / Müəllif:</b> Məhəmməd Yusifov</p>
+        <p style="margin:0 0 5px"><b>VÖEN:</b> (VÖEN təsdiqləndikdən sonra əlavə ediləcək)</p>
+        <p style="margin:0 0 5px"><b>Əlaqə:</b> <a href="mailto:info@carvex.com.az">info@carvex.com.az</a></p>
         <div class="legal-links">
           <button type="button" class="legal-link-btn" onclick="openLegalModal('terms')">A) İstifadəçi razılaşması</button>
           <button type="button" class="legal-link-btn" onclick="openLegalModal('privacy')">B) Məxfilik siyasəti</button>
@@ -1259,7 +1050,7 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
             <input id="cardCvv" type="password" inputmode="numeric" maxlength="4" required placeholder="123">
           </div>
         </div>
-        <div class="muted" style="margin-top:10px">Ödəniş təsdiqləndikdən sonra seçdiyiniz VIP / Premium status elana əlavə olunacaq.</div>
+        <div class="muted" style="margin-top:8px">Ödəniş təsdiqləndikdən sonra seçdiyiniz VIP / Premium status elana əlavə olunacaq.</div>
       </div>
       <div class="form-actions">
         <button type="submit" class="btn red" id="confirmPayBtn">Ödənişi təsdiqlə</button>
@@ -1363,10 +1154,10 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
         <div class="field" id="seatsFieldWrap"><label>Yerlərin sayı</label><select id="seats"></select></div>
         <div class="field" id="conditionFieldWrap"><label>Vəziyyəti</label><select id="condition"></select></div>
         <div class="field" id="countryFieldWrap"><label>İstehsalçı ölkə</label><select id="country"></select></div>
-        <div class="field"><label>Telefon nömrəsi *</label><input id="phone" type="tel" required placeholder="+994 50 123 45 67"></div>
+        <div class="field"><label>Əlaqə telefon nömrəsi *</label><input id="phone" type="tel" required placeholder="+994 50 123 45 67"></div>
         <div class="field"><label>Elan növü (Satıcı / İşəgötürən)</label><select id="sellerType"><option>Şəxsi</option><option>Salon</option><option>Usta / Servis</option><option>Şirkət</option></select></div>
         <div class="field"><label>Kredit faizi (%)</label><input id="creditRate" type="number" min="0" max="100" step="0.1" placeholder="məs: 12"></div>
-        <div class="field" style="display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap">
+        <div class="field" style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap">
           <label class="chip"><input type="checkbox" id="isUrgent"> 🔥 Təcili</label>
           <label class="chip"><input type="checkbox" id="allowBarter"> 🔄 Barter</label>
           <label class="chip"><input type="checkbox" id="allowCredit"> % Kredit</label>
@@ -1375,7 +1166,7 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
         <div class="field full"><label>Video (istəyə bağlı, 1 qısa video)</label><input id="videoFile" type="file" accept="video/*"><div class="muted">Video ölçüsü maksimum 15 MB olmalıdır (Storage-ə yüklənir).</div></div>
         <div class="field full" id="equipmentFieldWrap"><label>Avtomobil təchizatı</label><div class="chips" id="equipmentChoices"></div></div>
         <div class="field full"><label>Əlavə məlumat</label><textarea id="description" rows="4" placeholder="Elan, icarə şərtləri, nömrə, xidmət, vakansiya və ya axtardığınız məhsul haqqında ətraflı məlumat..."></textarea></div>
-        <div class="field full" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <div class="field full" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
           <label class="chip"><input type="checkbox" id="isVip" onchange="handlePromoCheckboxChange('vip', this.checked)"> 👑 VIP elan (2 AZN)</label>
           <label class="chip"><input type="checkbox" id="isPremium" onchange="handlePromoCheckboxChange('premium', this.checked)"> ⭐ Premium elan (5 AZN)</label>
           <span class="muted" id="paidStatusNote"></span>
@@ -1427,8 +1218,8 @@ footer{background:linear-gradient(135deg,#0d1321,#162136);color:#cbd5e1;padding:
     </div>
     <div id="messagesList"></div>
     <form id="quickMsgForm" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
-      <input id="msgCarTitle" placeholder="Avtomobil / zapças / xidmət / məhsul / mövzu" style="flex:1;min-width:160px;padding:10px;border:1px solid var(--line);border-radius:8px">
-      <input id="msgText" placeholder="Mesajınızı yazın..." required style="flex:2;min-width:200px;padding:10px;border:1px solid var(--line);border-radius:8px">
+      <input id="msgCarTitle" placeholder="Avtomobil / zapças / xidmət / məhsul / mövzu" style="flex:1;min-width:160px;padding:9px;border:1px solid #c5cdd8;border-radius:6px">
+      <input id="msgText" placeholder="Mesajınızı yazın..." required style="flex:2;min-width:200px;padding:9px;border:1px solid #c5cdd8;border-radius:6px">
       <button class="btn red" type="submit">Göndər</button>
     </form>
   </div>
@@ -1471,39 +1262,15 @@ const ALERTS_KEY = "carvexSearchAlerts_v1";
 const LIST_COLUMNS = "id,user_id,owner,title,listingKind,partCategory,partTitle,partCondition,catalogTitle,catalogSubcat,catalogCondition,listingNo,brand,model,price,currency,urgent,barter,credit,creditRate,year,mileage,mileage_km,city,color,gear,transmission,drive,engine,fuel,fuel_type,horsepower,seats,condition,country,phone,seller_type,sellerType,status,vip,premium,is_premium,image_urls,photos,video,video_url,description,equipment,date,created_at,views,likes";
 
 const ALL_KINDS = [
-  "car",
-  "rent_car",
-  "plates",
-  "auto_services",
-  "moto_bike",
-  "part",
-  "real_estate",
-  "jobs",
-  "kids",
-  "pets",
-  "free_giveaway",
-  "wanted_buy",
-  "electronics",
-  "clothing",
-  "perfume_personal",
-  "home"
+  "car","rent_car","plates","auto_services","moto_bike","part",
+  "real_estate","jobs","kids","pets","free_giveaway","wanted_buy",
+  "electronics","clothing","perfume_personal","home"
 ];
 
-const VEHICLE_KINDS = ["car", "rent_car", "moto_bike"];
 const FLEX_TITLE_KINDS = [
-  "rent_car",
-  "plates",
-  "auto_services",
-  "real_estate",
-  "jobs",
-  "kids",
-  "pets",
-  "free_giveaway",
-  "wanted_buy",
-  "electronics",
-  "clothing",
-  "perfume_personal",
-  "home"
+  "rent_car","plates","auto_services","real_estate","jobs","kids",
+  "pets","free_giveaway","wanted_buy","electronics","clothing",
+  "perfume_personal","home"
 ];
 
 const CATALOG_LABELS = {
@@ -1551,6 +1318,31 @@ let videoStripObserver = null;
 let activeExploreCategory = "";
 let smartKeywordFilter = "";
 
+/* TƏHLÜKƏSİZLİK: Nömrə normallaşdırma və elan sahibinin yoxlanılması */
+function normalizePhoneDigits(p){
+  return String(p || "").replace(/\D/g, "");
+}
+
+function isListingOwnedByCurrentUser(listing){
+  if(!currentUser || !listing) return false;
+  const userId = String(currentUser.id || "").trim();
+  const ownerId = String(listing.owner || listing.user_id || "").trim();
+  if(userId && ownerId){
+    return userId === ownerId;
+  }
+  const userPhone = normalizePhoneDigits(currentUser.phone);
+  const listingPhone = normalizePhoneDigits(listing.phone);
+  return Boolean(userPhone && listingPhone && userPhone === listingPhone);
+}
+
+function toggleSubPanel(panelId, btnEl, closedText, openText){
+  const panel = document.getElementById(panelId);
+  if(!panel) return;
+  const next = !panel.classList.contains("open");
+  panel.classList.toggle("open", next);
+  if(btnEl) btnEl.textContent = next ? openText : closedText;
+}
+
 function toggleShowAllPhotoListings(){
   showAllPhotoListings = !showAllPhotoListings;
   renderCars();
@@ -1558,9 +1350,7 @@ function toggleShowAllPhotoListings(){
 
 function hydrateVideoElement(vid){
   if (!vid) return;
-  if (vid.dataset.poster) {
-    vid.poster = vid.dataset.poster;
-  }
+  if (vid.dataset.poster) vid.poster = vid.dataset.poster;
   if (vid.dataset.src && !vid.src) {
     vid.src = vid.dataset.src;
     vid.removeAttribute("data-src");
@@ -1573,12 +1363,10 @@ function initVideoStripObserver(){
   if (videoStripObserver) videoStripObserver.disconnect();
   const vids = Array.from(document.querySelectorAll("#videoList video[data-src]"));
   if (!vids.length) return;
-
   if (!("IntersectionObserver" in window)) {
     vids.forEach(hydrateVideoElement);
     return;
   }
-
   videoStripObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
@@ -1586,22 +1374,18 @@ function initVideoStripObserver(){
       videoStripObserver.unobserve(entry.target);
     });
   }, { rootMargin: "120px" });
-
   vids.forEach(v => videoStripObserver.observe(v));
 }
 
-function getCarBadgeSVG(badgeSize = 38, iconSize = 20){
-  const radius = Math.max(8, Math.round(badgeSize * 0.28));
+function getCarBadgeSVG(badgeSize = 34, iconSize = 18){
   return `
-    <span class="cv-car-icon-badge" style="width:${badgeSize}px;height:${badgeSize}px;border-radius:${radius}px" aria-hidden="true">
+    <span class="cv-car-icon-badge" style="width:${badgeSize}px;height:${badgeSize}px;border-radius:6px" aria-hidden="true">
       <svg width="${iconSize}" height="${iconSize}" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M5.2 11.2L6.6 7.4C6.9 6.6 7.7 6 8.6 6H15.4C16.3 6 17.1 6.6 17.4 7.4L18.8 11.2" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M3.5 12.2C3.5 11.5 4.1 11 4.8 11H19.2C19.9 11 20.5 11.5 20.5 12.2V16.2C20.5 16.9 19.9 17.5 19.2 17.5H17.8" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M6.2 17.5H14.2" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
         <circle cx="6.8" cy="17.6" r="1.9" fill="#ffffff"/>
         <circle cx="16.2" cy="17.6" r="1.9" fill="#ffffff"/>
-        <circle cx="6.8" cy="17.6" r="0.7" fill="#ff3b5c"/>
-        <circle cx="16.2" cy="17.6" r="0.7" fill="#ff3b5c"/>
       </svg>
     </span>
   `;
@@ -1610,23 +1394,21 @@ function getCarBadgeSVG(badgeSize = 38, iconSize = 20){
 const PINE_TREE_SVG = `
 <svg class="cv-x-tree" viewBox="0 0 32 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <rect x="13.5" y="30" width="5" height="6" rx="1.5" fill="#854d0e"/>
-  <polygon points="16,2 5,15 27,15" fill="#16a34a" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
-  <polygon points="16,9 3.5,23 28.5,23" fill="#22c55e" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
-  <polygon points="16,16 2,31 30,31" fill="#15803d" stroke="#14532d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="16,2 5,15 27,15" fill="#16a34a"/>
+  <polygon points="16,9 3.5,23 28.5,23" fill="#22c55e"/>
+  <polygon points="16,16 2,31 30,31" fill="#15803d"/>
   <circle cx="16" cy="2" r="2.2" fill="#facc15"/>
   <circle cx="11" cy="19" r="1.4" fill="#ff3b5c"/>
   <circle cx="21" cy="21" r="1.4" fill="#38bdf8"/>
-  <circle cx="10" cy="28" r="1.4" fill="#fde047"/>
-  <circle cx="22" cy="27" r="1.4" fill="#fb7185"/>
 </svg>`;
 
 function renderCreativeBrandLogo(opts = {}){
-  const sizePx = opts.sizePx || 28;
-  const yearFontPx = opts.yearFontPx || Math.max(11, Math.round(sizePx * 0.46));
-  const treeW = Math.max(16, Math.round(sizePx * 0.78));
-  const treeH = Math.max(20, Math.round(sizePx * 0.92));
-  const badgeSize = opts.badgeSize || Math.max(22, Math.round(sizePx * 1.32));
-  const iconSize = Math.max(13, Math.round(badgeSize * 0.54));
+  const sizePx = opts.sizePx || 24;
+  const yearFontPx = opts.yearFontPx || Math.max(10, Math.round(sizePx * 0.44));
+  const treeW = Math.max(14, Math.round(sizePx * 0.72));
+  const treeH = Math.max(17, Math.round(sizePx * 0.86));
+  const badgeSize = opts.badgeSize || Math.max(20, Math.round(sizePx * 1.25));
+  const iconSize = Math.max(12, Math.round(badgeSize * 0.54));
 
   return `
     <span class="cv-creative-brand">
@@ -1641,9 +1423,9 @@ function renderCreativeBrandLogo(opts = {}){
 
 function mountCreativeBrands(){
   const headerSlot = document.getElementById("headerBrandSlot");
-  if(headerSlot) headerSlot.innerHTML = renderCreativeBrandLogo({ sizePx: 28, yearFontPx: 13, badgeSize: 38 });
+  if(headerSlot) headerSlot.innerHTML = renderCreativeBrandLogo({ sizePx: 24, yearFontPx: 11, badgeSize: 32 });
   const footerSlot = document.getElementById("footerBrandSlot");
-  if(footerSlot) footerSlot.innerHTML = renderCreativeBrandLogo({ sizePx: 26, yearFontPx: 12, badgeSize: 36 });
+  if(footerSlot) footerSlot.innerHTML = renderCreativeBrandLogo({ sizePx: 22, yearFontPx: 11, badgeSize: 30 });
 }
 
 const BRANDS=["Khazar","Saipa","Acura","Aion","Aixam","Alfa Romeo","Alpina","Aston Martin","Aurus","Audi","Avatr","BAIC","Baojun","Bentley","Bestune","BMW","Borgward","Brilliance","Bugatti","Buick","BYD","Cadillac","Changan","Chery","Chevrolet","Chrysler","Citroën","Cupra","Dacia","Daewoo","Daihatsu","Datsun","Deepal","Denza","Dodge","Dongfeng","DS Automobiles","FAW","Ferrari","Fiat","Fisker","Ford","Foton","GAC","Geely","Genesis","GMC","Great Wall","Haval","HiPhi","Honda","Hongqi","Hummer","Hyundai","Infiniti","Isuzu","JAC","Jaecoo","Jaguar","Jeep","Jetour","Jetta","Karma","KGM","Kia","Koenigsegg","Lada","Lamborghini","Lancia","Land Rover","Leapmotor","Lexus","Li Auto","Lincoln","Lotus","Lucid","Lynk & Co","Mahindra","Maruti Suzuki","Maserati","Maxus","Maybach","Mazda","McLaren","Mercedes-Benz","Mercury","MG","Mini","Mitsubishi","Mitsuoka","Neta","Nio","Nissan","Oldsmobile","Opel","Pagani","Perodua","Peugeot","Plymouth","Polestar","Pontiac","Porsche","Proton","RAM","Ravon","Renault","Rimac","Rivian","Rolls-Royce","Rover","Saab","Saleen","Saturn","Scion","Seat","Seres","Škoda","Smart","Soueast","SsangYong","Subaru","Suzuki","Tata","Tesla","Theon","Toyota","VinFast","Volkswagen","Volvo","Voyah","Wey","Wuling","Xiaomi","Xpeng","Yangwang","Zeekr","Zotye","ZAZ","АЗЛК (Moskvich)","ГАЗ","ЗИЛ","ЛуАЗ","Москвич","УАЗ","Chery Exeed","Evolute","Forthing","Ineos","INEOS Grenadier","Livan","Omoda","Onvo","Ora","Rox","Skywell","SWM","Togg","Vauxhall","Wiesmann"];
@@ -1777,15 +1559,9 @@ function applySmartSearch(){
       }
     }
     const foundCity = CITIES.find(c => c.toLowerCase() === low);
-    if(foundCity){
-      document.getElementById("searchCity").value = foundCity;
-      return;
-    }
+    if(foundCity){ document.getElementById("searchCity").value = foundCity; return; }
     const foundColor = COLORS.find(c => c.toLowerCase() === low);
-    if(foundColor){
-      document.getElementById("searchColor").value = foundColor;
-      return;
-    }
+    if(foundColor){ document.getElementById("searchColor").value = foundColor; return; }
     const foundBrand = BRANDS.find(b => b.toLowerCase() === low);
     if(foundBrand){
       document.getElementById("searchBrand").value = foundBrand;
@@ -1811,14 +1587,8 @@ function isUrgentListing(c){
   const hay = `${c.description||""} ${c.title||""} ${c.partTitle||""} ${c.catalogTitle||""}`.toLowerCase();
   return hay.includes("təcili") || hay.includes("tecili");
 }
-
-function isFreeListing(c){
-  return c.listingKind === "free_giveaway" || Number(c.price || 0) === 0;
-}
-
-function isWantedListing(c){
-  return c.listingKind === "wanted_buy";
-}
+function isFreeListing(c){ return c.listingKind === "free_giveaway" || Number(c.price || 0) === 0; }
+function isWantedListing(c){ return c.listingKind === "wanted_buy"; }
 
 function openSellerStore(phoneOrKey){
   const key = String(phoneOrKey || "").trim();
@@ -1844,30 +1614,30 @@ function openSellerStore(phoneOrKey){
     <div class="profile-hero-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
         <div>
-          <div style="font-size:17px;font-weight:900">${escapeHTML(storeName)}</div>
+          <div style="font-size:16px;font-weight:800">${escapeHTML(storeName)}</div>
           <div style="font-size:12px;color:#cbd5e1;margin-top:3px">📞 ${escapeHTML(primary.phone || "Qeyd edilməyib")} ${isVerifiedSeller(primary) ? "· ✓ Təsdiqlənmiş satıcı" : ""}</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          ${primary.phone ? `<button type="button" class="btn emerald-btn" style="padding:8px 12px;font-size:12px" onclick="window.open('https://wa.me/${String(primary.phone).replace(/\D/g,'')}','_blank','noopener')">💬 WhatsApp</button>` : ""}
-          ${primary.phone ? `<button type="button" class="btn red" style="padding:8px 12px;font-size:12px" onclick="location.href='tel:${String(primary.phone).replace(/[^\d+]/g,'')}'">☎ Zəng et</button>` : ""}
+          ${primary.phone ? `<button type="button" class="btn emerald-btn" style="padding:7px 11px;font-size:12px" onclick="window.open('https://wa.me/${String(primary.phone).replace(/\D/g,'')}','_blank','noopener')">💬 WhatsApp</button>` : ""}
+          ${primary.phone ? `<button type="button" class="btn red" style="padding:7px 11px;font-size:12px" onclick="location.href='tel:${String(primary.phone).replace(/[^\d+]/g,'')}'">☎ Zəng et</button>` : ""}
         </div>
       </div>
-      <div class="profile-stats-grid" style="margin-top:12px">
+      <div class="profile-stats-grid" style="margin-top:10px">
         <div class="profile-stat-box"><strong>${sellerItems.length}</strong><span>Aktiv elan</span></div>
         <div class="profile-stat-box"><strong>${totalViews.toLocaleString("az-AZ")}</strong><span>Ümumi baxış</span></div>
         <div class="profile-stat-box"><strong>${escapeHTML(primary.city || "Bakı")}</strong><span>Şəhər</span></div>
       </div>
     </div>
 
-    <div class="cars" style="grid-template-columns:repeat(2,1fr);gap:12px">
+    <div class="cars" style="grid-template-columns:repeat(2,1fr);gap:10px">
       ${sellerItems.map(c => `
         <div class="car" style="cursor:pointer" onclick="closeSellerStore();showDetails('${escapeHTML(c.id)}')">
-          <div class="car-image" style="height:140px">
+          <div class="car-image" style="height:130px">
             <img src="${escapeHTML(c.photos?.[0] || FALLBACK_CAR_IMG)}" loading="lazy" alt="">
           </div>
-          <div class="car-info" style="padding:10px">
-            <div class="car-price" style="font-size:16px">${money(c)}</div>
-            <div class="car-name" style="font-size:13px">${escapeHTML(getListingDisplayTitle(c))}</div>
+          <div class="car-info" style="padding:9px">
+            <div class="car-price" style="font-size:15px">${money(c)}</div>
+            <div class="car-name" style="font-size:12px">${escapeHTML(getListingDisplayTitle(c))}</div>
             <div class="muted">${escapeHTML(c.city || "Bakı")} · 👁 ${Number(c.views || 0)}</div>
           </div>
         </div>
@@ -1904,72 +1674,68 @@ function openPosterModal(carId){
   const W = canvas.width, H = canvas.height;
   ctx.clearRect(0, 0, W, H);
 
-  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-  bgGrad.addColorStop(0, "#0d1321");
-  bgGrad.addColorStop(0.55, "#1b2c49");
-  bgGrad.addColorStop(1, "#2a142c");
-  ctx.fillStyle = bgGrad;
+  ctx.fillStyle = "#17202b";
   ctx.fillRect(0, 0, W, H);
 
   ctx.fillStyle = "#ffffff";
-  ctx.font = "900 34px Inter, Arial, sans-serif";
-  ctx.fillText("CarVex · 2027", 42, 72);
+  ctx.font = "900 32px Inter, Arial, sans-serif";
+  ctx.fillText("CarVex · 2027", 42, 70);
 
-  ctx.fillStyle = "#ff7a59";
-  ctx.font = "800 22px Inter, Arial, sans-serif";
-  ctx.fillText((CATALOG_LABELS[c.listingKind] || "ELAN").replace(/^[^\s]+\s/, ""), 42, 108);
+  ctx.fillStyle = "#ff4d54";
+  ctx.font = "800 20px Inter, Arial, sans-serif";
+  ctx.fillText((CATALOG_LABELS[c.listingKind] || "ELAN").replace(/^[^\s]+\s/, ""), 42, 104);
 
   ctx.fillStyle = "#cbd5e1";
-  ctx.font = "700 20px Inter, Arial, sans-serif";
-  ctx.fillText(`#${c.listingNo}`, W - 150, 72);
+  ctx.font = "700 19px Inter, Arial, sans-serif";
+  ctx.fillText(`#${c.listingNo}`, W - 150, 70);
 
   const imgUrl = c.photos?.[0] || FALLBACK_CAR_IMG;
   const img = new Image();
   img.crossOrigin = "anonymous";
 
   const renderOverlayText = () => {
-    ctx.fillStyle = "rgba(13, 19, 33, 0.92)";
-    drawRoundedRect(ctx, 42, 565, W - 84, 285, 24);
+    ctx.fillStyle = "rgba(23, 32, 43, 0.94)";
+    drawRoundedRect(ctx, 42, 565, W - 84, 285, 16);
     ctx.fill();
 
     const title = getListingDisplayTitle(c);
     ctx.fillStyle = "#ffffff";
-    ctx.font = "900 32px Inter, Arial, sans-serif";
-    ctx.fillText(title.slice(0, 32), 68, 622);
+    ctx.font = "800 30px Inter, Arial, sans-serif";
+    ctx.fillText(title.slice(0, 32), 68, 620);
 
-    ctx.fillStyle = "#ff3b5c";
-    ctx.font = "900 44px Inter, Arial, sans-serif";
-    ctx.fillText(money(c), 68, 682);
+    ctx.fillStyle = "#ff4d54";
+    ctx.font = "900 42px Inter, Arial, sans-serif";
+    ctx.fillText(money(c), 68, 680);
 
     ctx.fillStyle = "#e2e8f0";
-    ctx.font = "700 23px Inter, Arial, sans-serif";
+    ctx.font = "700 22px Inter, Arial, sans-serif";
     const metaLine = `📍 ${c.city || "Bakı"}   ${c.year ? "· " + c.year + " il" : ""}   ${c.mileage ? "· " + Number(c.mileage).toLocaleString("az-AZ") + " km" : ""}`;
-    ctx.fillText(metaLine.slice(0, 52), 68, 735);
+    ctx.fillText(metaLine.slice(0, 52), 68, 732);
 
-    ctx.fillStyle = "#38bdf8";
-    ctx.font = "800 25px Inter, Arial, sans-serif";
-    ctx.fillText(`📞 ${c.phone || "carvex.com.az"}`, 68, 795);
+    ctx.fillStyle = "#93c5fd";
+    ctx.font = "800 24px Inter, Arial, sans-serif";
+    ctx.fillText(`📞 ${c.phone || "carvex.com.az"}`, 68, 792);
 
     ctx.fillStyle = "#94a3b8";
     ctx.font = "700 18px Inter, Arial, sans-serif";
-    ctx.fillText("carvex.com.az", W - 195, 795);
+    ctx.fillText("carvex.com.az", W - 195, 792);
   };
 
   img.onload = () => {
     ctx.save();
-    drawRoundedRect(ctx, 42, 132, W - 84, 410, 24);
+    drawRoundedRect(ctx, 42, 130, W - 84, 412, 16);
     ctx.clip();
-    const boxW = W - 84, boxH = 410;
+    const boxW = W - 84, boxH = 412;
     const scale = Math.max(boxW / img.width, boxH / img.height);
     const dw = img.width * scale, dh = img.height * scale;
-    const dx = 42 + (boxW - dw) / 2, dy = 132 + (boxH - dh) / 2;
+    const dx = 42 + (boxW - dw) / 2, dy = 130 + (boxH - dh) / 2;
     ctx.drawImage(img, dx, dy, dw, dh);
     ctx.restore();
     renderOverlayText();
   };
   img.onerror = () => {
     ctx.fillStyle = "#1e293b";
-    drawRoundedRect(ctx, 42, 132, W - 84, 410, 24);
+    drawRoundedRect(ctx, 42, 130, W - 84, 412, 16);
     ctx.fill();
     renderOverlayText();
   };
@@ -1998,23 +1764,15 @@ function renderLiveLogoStrip(){
   const track = document.getElementById("liveLogoTrack");
   if(!track) return;
   const badges = [
-    "Rent a Car",
-    "Avto Nömrələr",
-    "Usta & Xidmət",
-    "Moto & Skuter",
-    "Daşınmaz Əmlak",
-    "İş Elanları",
-    "Uşaq Aləmi",
-    "Heyvanlar",
-    "Pulsuz Verilir",
-    "Alıram"
+    "Rent a Car","Avto Nömrələr","Usta & Xidmət","Moto & Skuter",
+    "Daşınmaz Əmlak","İş Elanları","Uşaq Aləmi","Heyvanlar",
+    "Pulsuz Verilir","Alıram"
   ];
   const repeated = [...badges, ...badges];
   track.innerHTML = repeated.map(text => `
     <div class="mini-logo-pill">
-      <span class="spin-dot">⚡</span>
       <span class="mini-year-tag">2027</span>
-      <span>${renderCreativeBrandLogo({ sizePx: 14, yearFontPx: 10, badgeSize: 20 })} · ${escapeHTML(text)}</span>
+      <span>${renderCreativeBrandLogo({ sizePx: 13, yearFontPx: 10, badgeSize: 18 })} · ${escapeHTML(text)}</span>
     </div>
   `).join("");
 }
@@ -2188,7 +1946,7 @@ function toggleFiltersPanel(forceOpen = null){
   if(!panel) return;
   const nextState = typeof forceOpen === "boolean" ? forceOpen : !panel.classList.contains("open");
   panel.classList.toggle("open", nextState);
-  if(btn) btn.textContent = nextState ? "☷ Filtrləri bağla ▴" : "☷ Filtrlər ▾";
+  if(btn) btn.textContent = nextState ? "☷ Ətraflı filtrləri bağla ▴" : "☷ Ətraflı filtrlər ▾";
 }
 
 function toggleListingKindFields(){
@@ -2262,15 +2020,9 @@ function openFormForActiveFilter(presetKind = null){
   }
   const partQ = document.getElementById("searchPartQuery")?.value.trim();
   const catQ = document.getElementById("searchCatalogQuery")?.value.trim();
-  if(kind === "part" && activePartCategory){
-    document.getElementById("partCategory").value = activePartCategory;
-  }
-  if(kind === "part" && partQ && !document.getElementById("partTitle").value){
-    document.getElementById("partTitle").value = partQ;
-  }
-  if(kind && kind !== "car" && kind !== "part" && catQ && !document.getElementById("catalogItemTitle").value){
-    document.getElementById("catalogItemTitle").value = catQ;
-  }
+  if(kind === "part" && activePartCategory) document.getElementById("partCategory").value = activePartCategory;
+  if(kind === "part" && partQ && !document.getElementById("partTitle").value) document.getElementById("partTitle").value = partQ;
+  if(kind && kind !== "car" && kind !== "part" && catQ && !document.getElementById("catalogItemTitle").value) document.getElementById("catalogItemTitle").value = catQ;
 }
 
 function updatePaidStatusNote(){
@@ -2286,9 +2038,8 @@ function openCardPaymentModal(tier, onSuccess = null){
   pendingPaymentTier = tier;
   onPaymentSuccessCallback = typeof onSuccess === "function" ? onSuccess : null;
   const isVip = tier === "vip";
-  const amountText = isVip ? "2 AZN" : "5 AZN";
   document.getElementById("paymentPackageLabel").textContent = isVip ? "Paket: 👑 VIP elan" : "Paket: ⭐ Premium elan";
-  document.getElementById("paymentTotalAmount").textContent = amountText;
+  document.getElementById("paymentTotalAmount").textContent = isVip ? "2 AZN" : "5 AZN";
   document.getElementById("cardPaymentForm").reset();
   document.getElementById("paymentModal").style.display = "flex";
 }
@@ -2310,8 +2061,7 @@ function handlePromoCheckboxChange(tier, checked){
     const cb = document.getElementById(tier === "vip" ? "isVip" : "isPremium");
     if(cb) cb.checked = true;
     updatePaidStatusNote();
-    const label = tier === "vip" ? "VIP (2 AZN)" : "Premium (5 AZN)";
-    alert(`${label} üçün kart ödənişi təsdiqləndi!`);
+    alert(`${tier === "vip" ? "VIP (2 AZN)" : "Premium (5 AZN)"} üçün kart ödənişi təsdiqləndi!`);
   });
 }
 
@@ -2342,32 +2092,19 @@ document.getElementById("cardPaymentForm").addEventListener("submit", async e =>
   const cardDigits = document.getElementById("cardNumber").value.replace(/\D/g, "");
   const expiry = document.getElementById("cardExpiry").value.trim();
   const cvv = document.getElementById("cardCvv").value.replace(/\D/g, "");
-  if(cardDigits.length < 16){
-    alert("16 rəqəmli kart nömrəsini tam daxil edin.");
-    return;
-  }
-  if(!/^\d{2}\/\d{2}$/.test(expiry)){
-    alert("Son istifadə tarixini AA/İL formatında daxil edin (məs: 09/29).");
-    return;
-  }
-  if(cvv.length < 3){
-    alert("CVV kodunu daxil edin.");
-    return;
-  }
+  if(cardDigits.length < 16){ alert("16 rəqəmli kart nömrəsini tam daxil edin."); return; }
+  if(!/^\d{2}\/\d{2}$/.test(expiry)){ alert("Son istifadə tarixini AA/İL formatında daxil edin (məs: 09/29)."); return; }
+  if(cvv.length < 3){ alert("CVV kodunu daxil edin."); return; }
   const tier = pendingPaymentTier;
   const cb = onPaymentSuccessCallback;
   pendingPaymentTier = null;
   onPaymentSuccessCallback = null;
   document.getElementById("paymentModal").style.display = "none";
-  if(cb){
-    await cb(tier);
-  }
+  if(cb) await cb(tier);
 });
 
 function generateUUID() {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-    return crypto.randomUUID();
-  }
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
   return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
     const r = (Math.random() * 16) | 0;
     const v = c === "x" ? r : (r & 0x3) | 0x8;
@@ -2376,7 +2113,7 @@ function generateUUID() {
 }
 
 function phoneToAuthEmail(phone) {
-  const digits = String(phone || "").replace(/\D/g, "");
+  const digits = normalizePhoneDigits(phone);
   return digits ? `${digits}@carvex.local` : "";
 }
 
@@ -2532,13 +2269,12 @@ async function loadData(opts = {}){
 
   if (supabaseClient) {
     try {
-      let query = supabaseClient
+      let { data, error } = await supabaseClient
         .from("cars")
         .select(LIST_COLUMNS)
         .order("created_at", { ascending: false })
         .limit(50);
 
-      let { data, error } = await query;
       if (error) {
         const fallbackRes = await supabaseClient
           .from("cars")
@@ -2557,7 +2293,6 @@ async function loadData(opts = {}){
         saveCarsCache(cars);
         return;
       }
-      console.warn("Supabase sorğusu uğursuz oldu:", error);
     } catch (e) {
       console.warn("Supabase qoşulma xətası:", e);
     }
@@ -2600,16 +2335,12 @@ function slideCardPhoto(event, carId, dir){
 
 function bindCardSwipe(container, carId){
   let startX = 0;
-  container.addEventListener("touchstart", e => {
-    startX = e.touches[0].clientX;
-  }, {passive:true});
+  container.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, {passive:true});
   container.addEventListener("touchend", e => {
     if(!startX) return;
     const dx = e.changedTouches[0].clientX - startX;
     startX = 0;
-    if(Math.abs(dx) > 35){
-      slideCardPhoto(null, carId, dx < 0 ? 1 : -1);
-    }
+    if(Math.abs(dx) > 35) slideCardPhoto(null, carId, dx < 0 ? 1 : -1);
   }, {passive:true});
 }
 
@@ -2647,7 +2378,7 @@ function openCompare(){
           <thead>
             <tr>
               <th>Göstərici</th>
-              ${selected.map(c => `<th><img src="${escapeHTML(c.photos?.[0] || FALLBACK_CAR_IMG)}" style="width:100%;height:95px;object-fit:cover;border-radius:7px;margin-bottom:6px"><br>${escapeHTML(getListingDisplayTitle(c))}</th>`).join("")}
+              ${selected.map(c => `<th><img src="${escapeHTML(c.photos?.[0] || FALLBACK_CAR_IMG)}" style="width:100%;height:95px;object-fit:cover;border-radius:6px;margin-bottom:6px"><br>${escapeHTML(getListingDisplayTitle(c))}</th>`).join("")}
             </tr>
           </thead>
           <tbody>
@@ -2668,19 +2399,12 @@ function setQuickFilter(type){
     btn.classList.toggle("active", btn.getAttribute("data-quick") === type);
   });
   const mappedKinds = {
-    cars_only: "car",
-    rent_car: "rent_car",
-    plates: "plates",
-    auto_services: "auto_services",
-    parts_only: "part",
-    free_giveaway: "free_giveaway",
-    wanted_buy: "wanted_buy"
+    cars_only: "car", rent_car: "rent_car", plates: "plates",
+    auto_services: "auto_services", parts_only: "part",
+    free_giveaway: "free_giveaway", wanted_buy: "wanted_buy"
   };
-  if(mappedKinds[type]){
-    setCatalogCategory(mappedKinds[type], true);
-  } else {
-    renderCars();
-  }
+  if(mappedKinds[type]) setCatalogCategory(mappedKinds[type], true);
+  else renderCars();
 }
 
 function setCatalogCategory(cat, fromQuick = false){
@@ -2696,13 +2420,9 @@ function setCatalogCategory(cat, fromQuick = false){
   if(!fromQuick){
     const dealSel = document.getElementById("searchDealType");
     const reverseMap = {
-      car: "cars_only",
-      rent_car: "rent_car",
-      plates: "plates",
-      auto_services: "auto_services",
-      part: "parts_only",
-      free_giveaway: "free_giveaway",
-      wanted_buy: "wanted_buy"
+      car: "cars_only", rent_car: "rent_car", plates: "plates",
+      auto_services: "auto_services", part: "parts_only",
+      free_giveaway: "free_giveaway", wanted_buy: "wanted_buy"
     };
     const targetQuick = reverseMap[activeCatalogCategory] || "";
     if(dealSel && (!activeCatalogCategory || reverseMap[activeCatalogCategory])){
@@ -2721,9 +2441,7 @@ function setPartCategory(cat){
   });
   const lbl = document.getElementById("partsActiveLabel");
   if(lbl) lbl.textContent = "Kateqoriya: " + (cat || "Hamısı");
-  if(cat){
-    setCatalogCategory("part", true);
-  }
+  if(cat) setCatalogCategory("part", true);
   renderCars();
 }
 
@@ -2945,20 +2663,10 @@ function getActiveFilterSummary(){
   const deal = v("searchDealType");
   if(deal){
     const dealNames = {
-      urgent: "🔥 Təcili satılır",
-      cars_only: "🚘 Avtomobillər",
-      rent_car: "🔑 Rent a Car",
-      plates: "🔢 Avto Nömrələr",
-      auto_services: "🛠️ Avto Xidmətlər",
-      parts_only: "🔧 Maşın zapçasları",
-      free_giveaway: "🎁 Pulsuz verilir",
-      wanted_buy: "🔍 Alıram",
-      price_drop: "📉 Qiyməti düşənlər",
-      barter: "🔄 Barter",
-      credit: "% Kredit",
-      salon: "🏢 Salon",
-      vip: "👑 VIP (2 AZN)",
-      premium: "⭐ Premium (5 AZN)"
+      urgent: "🔥 Təcili satılır", cars_only: "🚘 Avtomobillər", rent_car: "🔑 Rent a Car",
+      plates: "🔢 Avto Nömrələr", auto_services: "🛠️ Avto Xidmətlər", parts_only: "🔧 Maşın zapçasları",
+      free_giveaway: "🎁 Pulsuz verilir", wanted_buy: "🔍 Alıram", price_drop: "📉 Qiyməti düşənlər",
+      barter: "🔄 Barter", credit: "% Kredit", salon: "🏢 Salon", vip: "👑 VIP (2 AZN)", premium: "⭐ Premium (5 AZN)"
     };
     if(dealNames[deal]) parts.push(dealNames[deal]);
   }
@@ -3052,7 +2760,7 @@ function renderCars(){
   const hasMoreListings = shouldCapAtFour && list.length > 4;
 
   document.getElementById("resultCount").textContent = hasMoreListings
-    ? `İlk ${visibleList.length} şəkil elanı göstərilir (ümumi ${list.length} elan)`
+    ? `İlk ${visibleList.length} elan göstərilir (ümumi ${list.length} elan)`
     : (list.length + " elan tapıldı");
 
   const area=document.getElementById("carList");
@@ -3097,7 +2805,7 @@ function renderCars(){
 
     let detailsHtml = "";
     if(isPart){
-      detailsHtml = `<span>🚗 Uyğunluq: ${escapeHTML(c.brand||"")} ${escapeHTML(c.model||"")}</span><span>📌 ${escapeHTML(c.partCondition || c.condition || "Zapças")}</span>`;
+      detailsHtml = `<span>🚗 ${escapeHTML(c.brand||"")} ${escapeHTML(c.model||"")}</span><span>📌 ${escapeHTML(c.partCondition || c.condition || "Zapças")}</span>`;
     } else if(isFlex){
       detailsHtml = `
         ${c.catalogSubcat ? `<span>🏷 ${escapeHTML(c.catalogSubcat)}</span>` : ""}
@@ -3105,18 +2813,14 @@ function renderCars(){
         <span>📌 ${escapeHTML(c.catalogCondition || c.condition || CATALOG_LABELS[c.listingKind] || "Elan")}</span>
       `;
     } else {
-      detailsHtml = `<span>📅 ${c.year}</span><span>🛣 ${Number(c.mileage).toLocaleString("az-AZ")} km</span><span>⚙️ ${escapeHTML(c.gear)}</span><span>⛽ ${escapeHTML(c.fuel)}</span>`;
+      detailsHtml = `<span>${c.year} il</span><span>· ${Number(c.mileage).toLocaleString("az-AZ")} km</span><span>· ${escapeHTML(c.gear)}</span><span>· ${escapeHTML(c.fuel)}</span>`;
     }
 
     return `
     <div class="car">
       <div class="car-image" data-car-id="${escapeHTML(c.id)}">
         <img src="${escapeHTML(imgSrc)}" loading="eager" decoding="async" alt="${escapeHTML(displayTitle)}" onclick="openLightboxByCarId('${escapeHTML(c.id)}', ${pIdx})">
-        ${photosList.length > 1 ? `
-          <button type="button" class="slide-btn prev" onclick="slideCardPhoto(event,'${escapeHTML(c.id)}',-1)" aria-label="Əvvəlki şəkil">‹</button>
-          <button type="button" class="slide-btn next" onclick="slideCardPhoto(event,'${escapeHTML(c.id)}',1)" aria-label="Növbəti şəkil">›</button>
-          <span class="photo-counter">${pIdx + 1}/${photosList.length}</span>
-        ` : ""}
+        ${photosList.length > 1 ? `<span class="photo-counter">${pIdx + 1}/${photosList.length}</span>` : ""}
         <div class="top-badges">
           ${urgent ? '<span class="urgent-badge">🔥 Təcili</span>' : ""}
           ${freeItem ? '<span class="free-badge">🎁 Pulsuz</span>' : ""}
@@ -3124,8 +2828,8 @@ function renderCars(){
           ${priceDropped ? '<span class="drop-badge">📉 Qiymət düşdü</span>' : ""}
           ${isPart ? `<span class="part-badge">🔧 ${escapeHTML(c.partCategory || "Zapças")}</span>` : ""}
           ${isFlex && !freeItem && !wantedItem ? `<span class="cat-badge">${escapeHTML(CATALOG_LABELS[c.listingKind] || "Kataloq")}</span>` : ""}
-          ${c.premium ? '<span class="premium">⭐ PREMIUM (5 AZN)</span>' : ""}
-          ${c.vip ? '<span class="vip-badge">👑 VIP (2 AZN)</span>' : ""}
+          ${c.premium ? '<span class="premium">⭐ PREMIUM</span>' : ""}
+          ${c.vip ? '<span class="vip-badge">👑 VIP</span>' : ""}
         </div>
         <button class="heart" onclick="toggleFavorite('${escapeHTML(c.id)}')">${favorites.includes(c.id)?"❤️":"🤍"}</button>
         <button class="compare-toggle ${isCompared?"active":""}" onclick="toggleCompare('${escapeHTML(c.id)}')">${isCompared?"✓ Seçilib":"⚖ Müqayisə"}</button>
@@ -3139,7 +2843,7 @@ function renderCars(){
           <div class="car-price">${money(c)}</div>
           ${oldPriceStr ? `<span class="old-price">${escapeHTML(oldPriceStr)}</span>` : ""}
         </div>
-        ${eqText ? `<div class="azn-eq">${eqText}</div>` : '<div style="margin-bottom:4px"></div>'}
+        ${eqText ? `<div class="azn-eq">${eqText}</div>` : '<div style="margin-bottom:3px"></div>'}
         <div class="car-name">${escapeHTML(displayTitle)}</div>
         <div class="seller-trust-row">
           ${verified ? '<span class="verified-chip">✓ Təsdiqlənmiş satıcı</span>' : `<span class="muted">${escapeHTML(c.sellerType || "Şəxsi")}</span>`}
@@ -3147,12 +2851,12 @@ function renderCars(){
         </div>
         <div class="car-details">
           ${detailsHtml}
-          <span>👁 ${Number(c.views||0)}</span>
+          <span>· 👁 ${Number(c.views||0)}</span>
         </div>
         <div class="quick-ask-row">
-          <button type="button" class="quick-ask-btn" onclick="quickAskSeller('${escapeHTML(c.id)}','Son qiymət nədir?')">Son qiymət nədir?</button>
-          <button type="button" class="quick-ask-btn" onclick="quickAskSeller('${escapeHTML(c.id)}','Barter edirsiniz?')">Barter edirsiniz?</button>
-          <button type="button" class="quick-ask-btn" onclick="quickAskSeller('${escapeHTML(c.id)}','Harda baxmaq olar?')">Harda baxmaq olar?</button>
+          <button type="button" class="quick-ask-btn" onclick="quickAskSeller('${escapeHTML(c.id)}','Son qiymət nədir?')">Son qiymət?</button>
+          <button type="button" class="quick-ask-btn" onclick="quickAskSeller('${escapeHTML(c.id)}','Barter edirsiniz?')">Barter?</button>
+          <button type="button" class="quick-ask-btn" onclick="quickAskSeller('${escapeHTML(c.id)}','Harda baxmaq olar?')">Ünvan?</button>
         </div>
         <div class="card-buttons">
           <button class="details-btn" onclick="showDetails('${escapeHTML(c.id)}')">Ətraflı</button>
@@ -3168,11 +2872,11 @@ function renderCars(){
   `;
   }).join("") + (hasMoreListings ? `
     <div class="more-listings-wrap">
-      <button type="button" class="btn white-btn" onclick="toggleShowAllPhotoListings()">Bütün şəkil elanlarını göstər (${list.length})</button>
+      <button type="button" class="btn white-btn" onclick="toggleShowAllPhotoListings()">Bütün elanları göstər (${list.length})</button>
     </div>
   ` : (!hasActiveSearchFilter() && showAllPhotoListings && list.length > 4 ? `
     <div class="more-listings-wrap">
-      <button type="button" class="btn white-btn" onclick="toggleShowAllPhotoListings()">İlk 4 şəkil elanına qayıt</button>
+      <button type="button" class="btn white-btn" onclick="toggleShowAllPhotoListings()">İlk 4 elana qayıt</button>
     </div>
   ` : ""));
 
@@ -3204,13 +2908,12 @@ function calcLoan(baseAznPrice){
   if(!out) return;
   const principal = Math.max(0, baseAznPrice - down);
   const monthly = Math.round((principal * 1.14) / months);
-  out.innerHTML = `Kredit məbləği: <b>${principal.toLocaleString("az-AZ")} AZN</b> · Təxmini aylıq ödəniş (${months} ay): <b style="color:var(--red)">${monthly.toLocaleString("az-AZ")} AZN / ay</b>`;
+  out.innerHTML = `Kredit məbləği: <b>${principal.toLocaleString("az-AZ")} AZN</b> · Təxmini aylıq ödəniş (${months} ay): <b style="color:var(--turbo-red)">${monthly.toLocaleString("az-AZ")} AZN / ay</b>`;
 }
 
 function showDetails(id){
   const c=cars.find(x=>x.id===id);
   if(!c)return;
-
   recordRecentViewed(id);
 
   const isPart = c.listingKind === "part";
@@ -3233,45 +2936,27 @@ function showDetails(id){
   let detailRows;
   if(isPart){
     detailRows = [
-      ["Elan nömrəsi","#"+c.listingNo],
-      ["Baxış sayı",Number(c.views||0) + 1],
-      ["Növ","🔧 Maşın zapçası"],
-      ["Zapças kateqoriyası",c.partCategory||"-"],
-      ["Zapças vəziyyəti",c.partCondition||c.condition||"-"],
-      ["Uyğun marka",c.brand||"-"],
-      ["Uyğun model",c.model||"-"],
-      ["Buraxılış ili",c.year||"-"],
-      ["Şəhər",c.city||"-"],
-      ["Telefon",c.phone||"-"]
+      ["Elan nömrəsi","#"+c.listingNo],["Baxış sayı",Number(c.views||0) + 1],
+      ["Növ","🔧 Maşın zapçası"],["Zapças kateqoriyası",c.partCategory||"-"],
+      ["Zapças vəziyyəti",c.partCondition||c.condition||"-"],["Uyğun marka",c.brand||"-"],
+      ["Uyğun model",c.model||"-"],["Buraxılış ili",c.year||"-"],
+      ["Şəhər",c.city||"-"],["Telefon",c.phone||"-"]
     ];
   } else if(isFlex){
     detailRows = [
-      ["Elan nömrəsi","#"+c.listingNo],
-      ["Baxış sayı",Number(c.views||0) + 1],
-      ["Bölmə / Kataloq",CATALOG_LABELS[c.listingKind]||"-"],
-      ["Alt kateqoriya / şərt",c.catalogSubcat||"-"],
-      ["Vəziyyət",c.catalogCondition||c.condition||"-"],
-      ["Brend / Növ",`${c.brand||""} ${c.model||""}`.trim() || "-"],
-      ["Şəhər",c.city||"-"],
-      ["Telefon",c.phone||"-"]
+      ["Elan nömrəsi","#"+c.listingNo],["Baxış sayı",Number(c.views||0) + 1],
+      ["Bölmə / Kataloq",CATALOG_LABELS[c.listingKind]||"-"],["Alt kateqoriya / şərt",c.catalogSubcat||"-"],
+      ["Vəziyyət",c.catalogCondition||c.condition||"-"],["Brend / Növ",`${c.brand||""} ${c.model||""}`.trim() || "-"],
+      ["Şəhər",c.city||"-"],["Telefon",c.phone||"-"]
     ];
   } else {
     detailRows = [
-      ["Elan nömrəsi","#"+c.listingNo],
-      ["Baxış sayı",Number(c.views||0) + 1],
-      ["Buraxılış ili",c.year],
-      ["Yürüş",c.mileage+" km"],
-      ["Rəng",c.color],
-      ["Sürətlər qutusu",c.gear],
-      ["Ötürücü",c.drive],
-      ["Mühərrik",c.engine||"-"],
-      ["Yanacaq",c.fuel],
-      ["Yerlərin sayı",c.seats||"-"],
-      ["Vəziyyət",c.condition||"-"],
-      ["İstehsalçı ölkə",c.country||"-"],
-      ["At gücü",c.horsepower||"-"],
-      ["Şəhər",c.city],
-      ["Telefon",c.phone]
+      ["Elan nömrəsi","#"+c.listingNo],["Baxış sayı",Number(c.views||0) + 1],
+      ["Buraxılış ili",c.year],["Yürüş",c.mileage+" km"],["Rəng",c.color],
+      ["Sürətlər qutusu",c.gear],["Ötürücü",c.drive],["Mühərrik",c.engine||"-"],
+      ["Yanacaq",c.fuel],["Yerlərin sayı",c.seats||"-"],["Vəziyyət",c.condition||"-"],
+      ["İstehsalçı ölkə",c.country||"-"],["At gücü",c.horsepower||"-"],
+      ["Şəhər",c.city],["Telefon",c.phone]
     ];
   }
 
@@ -3279,22 +2964,17 @@ function showDetails(id){
     <div class="creative-listing-logo-card">
       <div class="creative-logo-stage">
         <div class="creative-emblem-box">
-          <div class="creative-emblem-ring">
-            <div class="creative-emblem-inner">${emblemIcon}</div>
-          </div>
+          <div class="creative-emblem-ring"><div class="creative-emblem-inner">${emblemIcon}</div></div>
           <div>
             <div class="creative-brand-title">
-              ${renderCreativeBrandLogo({ sizePx: 20, yearFontPx: 11, badgeSize: 28 })} <span style="font-size:12px;font-weight:800;color:#cbd5e1;background:rgba(255,255,255,0.1);padding:3px 9px;border-radius:999px">ELAN #${escapeHTML(c.listingNo)}</span>
+              ${renderCreativeBrandLogo({ sizePx: 18, yearFontPx: 10, badgeSize: 24 })} <span style="font-size:11px;background:rgba(255,255,255,0.12);padding:2px 8px;border-radius:4px">ELAN #${escapeHTML(c.listingNo)}</span>
             </div>
-            <div style="font-size:12px;color:#cbd5e1;margin-top:3px">
+            <div style="font-size:12px;color:#cbd5e1;margin-top:2px">
               ${escapeHTML(headingTitle)} · ${escapeHTML(c.city || "Bakı")} ${isVerifiedSeller(c) ? "· ✓ Təsdiqlənmiş satıcı" : ""}
             </div>
           </div>
         </div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <div class="speed-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div class="creative-logo-tag">⚡ ${isUrgentListing(c) ? "🔥 TƏCİLİ · " : ""}${c.premium ? "⭐ PREMIUM" : (c.vip ? "👑 VIP" : (CATALOG_LABELS[c.listingKind] || "CARVEX VERİFİKASİYALI"))}</div>
-        </div>
+        <div class="creative-logo-tag">⚡ ${isUrgentListing(c) ? "🔥 TƏCİLİ · " : ""}${c.premium ? "⭐ PREMIUM" : (c.vip ? "👑 VIP" : (CATALOG_LABELS[c.listingKind] || "CARVEX"))}</div>
       </div>
     </div>
 
@@ -3307,8 +2987,8 @@ function showDetails(id){
     </div>
     <div class="detail-gallery" id="detailThumbs">${detailPhotosList.map((x,i)=>'<img src="'+escapeHTML(x)+'" decoding="async" class="'+(i===0?'active-thumb':'')+'" alt="Şəkil" onclick="setDetailPhoto('+i+')">').join("")}</div>
     <h2>${escapeHTML(headingTitle)}</h2>
-    <h2 style="color:#ff3b5c;margin-bottom:4px">${money(c)} ${isUrgentListing(c)?"· 🔥 Təcili":""} ${isFreeListing(c)?"· 🎁 Pulsuz":""} ${isWantedListing(c)?"· 🔍 Alıram":""} ${hasPriceDrop(c)?"· 📉 Qiymət düşdü":""} ${c.premium?"· ⭐ Premium (5 AZN)":""} ${c.vip?"· 👑 VIP (2 AZN)":""} ${c.barter?"· 🔄 Barter":""} ${c.credit?`· % Kredit${c.creditRate?" ("+escapeHTML(c.creditRate)+"%)":""}`:""}</h2>
-    ${eqText ? `<div class="azn-eq" style="font-size:14px;margin-bottom:12px">${eqText}</div>` : ""}
+    <h2 style="color:var(--turbo-red);margin-bottom:4px">${money(c)} ${isUrgentListing(c)?"· 🔥 Təcili":""} ${isFreeListing(c)?"· 🎁 Pulsuz":""} ${isWantedListing(c)?"· 🔍 Alıram":""} ${hasPriceDrop(c)?"· 📉 Qiymət düşdü":""} ${c.premium?"· ⭐ Premium (5 AZN)":""} ${c.vip?"· 👑 VIP (2 AZN)":""} ${c.barter?"· 🔄 Barter":""} ${c.credit?`· % Kredit${c.creditRate?" ("+escapeHTML(c.creditRate)+"%)":""}`:""}</h2>
+    ${eqText ? `<div class="azn-eq" style="font-size:13px;margin-bottom:10px">${eqText}</div>` : ""}
     <div class="detail-list">
       ${detailRows.map(([a,b])=>'<div class="detail-item"><b>'+a+':</b> '+escapeHTML(b)+'</div>').join("")}
     </div>
@@ -3342,13 +3022,13 @@ function showDetails(id){
     ${storeKey ? `<button class="btn white-btn" onclick="openSellerStore('${escapeHTML(storeKey)}')">🏪 Satıcının digər elanları</button>` : ""}
     <button class="btn white-btn" onclick="openPosterModal('${escapeHTML(c.id)}')">📲 Story / WP Posteri</button>
     <button class="btn white-btn" onclick="shareCar('${escapeHTML(c.id)}')">Paylaş</button>
-    <h3 style="margin-top:20px">Bənzər elanlar</h3>
+    <h3 style="margin-top:18px">Bənzər elanlar</h3>
     <div class="similar-grid">
       ${similar.length ? similar.map(s=>`
         <div class="similar-card" onclick="closeDetails();showDetails('${escapeHTML(s.id)}')">
           <img src="${escapeHTML(s.photos?.[0]||FALLBACK_CAR_IMG)}" loading="lazy" alt="">
-          <div style="font-weight:bold;margin-top:6px;font-size:13px">${escapeHTML(getListingDisplayTitle(s))}</div>
-          <div style="color:#ff3b5c;font-weight:bold;font-size:12px">${money(s)}</div>
+          <div style="font-weight:bold;margin-top:5px;font-size:12px">${escapeHTML(getListingDisplayTitle(s))}</div>
+          <div style="color:var(--turbo-red);font-weight:bold;font-size:12px">${money(s)}</div>
           ${aznEquivalent(s)?`<div class="muted" style="font-size:10px">${aznEquivalent(s)}</div>`:""}
           <div class="muted" style="font-size:11px">${s.year||""} ${s.year?"·":""} ${escapeHTML(s.city)}</div>
         </div>
@@ -3359,11 +3039,8 @@ function showDetails(id){
   document.getElementById("detailModal").style.display="flex";
 
   c.views = Number(c.views || 0) + 1;
-  if (supabaseClient) {
-    supabaseClient.from("cars").update({ views: c.views }).eq("id", c.id).then(()=>{});
-  } else {
-    dbPut(c).catch(()=>{});
-  }
+  if (supabaseClient) supabaseClient.from("cars").update({ views: c.views }).eq("id", c.id).then(()=>{});
+  else dbPut(c).catch(()=>{});
   renderCars();
 }
 
@@ -3396,7 +3073,7 @@ function renderVideos(){
     const vTitle = getListingDisplayTitle(c);
     return `
     <div class="video-card" onclick="openVideoExplore('${escapeHTML(c.id)}')">
-      <video data-src="${escapeHTML(baseVideo)}" data-poster="${escapeHTML(posterImg)}" poster="${escapeHTML(posterImg)}" muted playsinline preload="none" style="width:100%;height:100%;object-fit:cover;background:#0d1321"></video>
+      <video data-src="${escapeHTML(baseVideo)}" data-poster="${escapeHTML(posterImg)}" poster="${escapeHTML(posterImg)}" muted playsinline preload="none" style="width:100%;height:100%;object-fit:cover;background:#17202b"></video>
       <div class="video-shade"></div>
       <span class="video-views">▶ ${Number(c.views||0).toLocaleString("az-AZ")} · ${isLiked?"❤️":"🤍"} ${(c.likes||0) + (isLiked?1:0)}</span>
       <button class="video-play" aria-label="Kəşf et">🔥</button>
@@ -3441,15 +3118,9 @@ function updateReelActionButtons(carId){
   const likeLbl = reelEl.querySelector(".js-like-label");
   const saveBtn = reelEl.querySelector(".js-save-btn");
   const saveLbl = reelEl.querySelector(".js-save-label");
-  if(likeBtn){
-    likeBtn.classList.toggle("liked", isLiked);
-    likeBtn.textContent = isLiked ? "❤️" : "🤍";
-  }
+  if(likeBtn){ likeBtn.classList.toggle("liked", isLiked); likeBtn.textContent = isLiked ? "❤️" : "🤍"; }
   if(likeLbl) likeLbl.textContent = String(getLikeTotal(car));
-  if(saveBtn){
-    saveBtn.classList.toggle("saved", isSaved);
-    saveBtn.textContent = isSaved ? "🔖" : "📑";
-  }
+  if(saveBtn){ saveBtn.classList.toggle("saved", isSaved); saveBtn.textContent = isSaved ? "🔖" : "📑"; }
   if(saveLbl) saveLbl.textContent = isSaved ? "Kayd edildi" : "Kayd et";
 }
 
@@ -3460,17 +3131,12 @@ function syncActiveReelVideo(){
   if(!items.length) return;
   const feedRect = feed.getBoundingClientRect();
   const centerY = feedRect.top + feedRect.height / 2;
-  let bestIdx = 0;
-  let bestDist = Infinity;
+  let bestIdx = 0, bestDist = Infinity;
 
   items.forEach((el, idx) => {
     const r = el.getBoundingClientRect();
-    const elCenter = r.top + r.height / 2;
-    const dist = Math.abs(elCenter - centerY);
-    if(dist < bestDist){
-      bestDist = dist;
-      bestIdx = idx;
-    }
+    const dist = Math.abs((r.top + r.height / 2) - centerY);
+    if(dist < bestDist){ bestDist = dist; bestIdx = idx; }
   });
 
   activeExploreIdx = bestIdx;
@@ -3489,11 +3155,8 @@ function syncActiveReelVideo(){
       if(car && !el.dataset.counted){
         el.dataset.counted = "1";
         car.views = Number(car.views || 0) + 1;
-        if(supabaseClient){
-          supabaseClient.from("cars").update({ views: car.views }).eq("id", car.id).then(()=>{});
-        } else {
-          dbPut(car).catch(()=>{});
-        }
+        if(supabaseClient) supabaseClient.from("cars").update({ views: car.views }).eq("id", car.id).then(()=>{});
+        else dbPut(car).catch(()=>{});
         renderVideos();
       }
     } else {
@@ -3548,16 +3211,12 @@ function buildExploreFeed(startCarId = null){
         <div class="reel-actions">
           <button type="button" class="reel-act-btn js-like-btn ${isLiked?"liked":""}" onclick="toggleExploreLike('${escapeHTML(c.id)}')" title="Bəyən">${isLiked?"❤️":"🤍"}</button>
           <span class="reel-act-label js-like-label">${getLikeTotal(c)}</span>
-
           <button type="button" class="reel-act-btn js-save-btn ${isSaved?"saved":""}" onclick="toggleExploreSave('${escapeHTML(c.id)}')" title="Kayd et">${isSaved?"🔖":"📑"}</button>
           <span class="reel-act-label js-save-label">${isSaved?"Kayd edildi":"Kayd et"}</span>
-
           <button type="button" class="reel-act-btn" onclick="callSeller('${escapeHTML(c.id)}')" title="Zəng et">📞</button>
           <span class="reel-act-label">Zəng</span>
-
           <button type="button" class="reel-act-btn" onclick="closeVideoExplore();messageSeller('${escapeHTML(c.id)}')" title="Mesaj yaz">✉</button>
           <span class="reel-act-label">Mesaj</span>
-
           <button type="button" class="reel-act-btn" onclick="closeVideoExplore();showDetails('${escapeHTML(c.id)}')" title="Ətraflı">ℹ</button>
           <span class="reel-act-label">Elan</span>
         </div>
@@ -3599,9 +3258,7 @@ function showAllVideos(){
   document.getElementById("videos").scrollIntoView({behavior:"smooth"});
 }
 
-async function playCarVideo(id){
-  openVideoExplore(id);
-}
+async function playCarVideo(id){ openVideoExplore(id); }
 
 function compressImageToBlob(file, maxWidth = 820, quality = 0.62) {
   return new Promise((resolve, reject) => {
@@ -3609,8 +3266,7 @@ function compressImageToBlob(file, maxWidth = 820, quality = 0.62) {
     reader.onload = e => {
       const img = new Image();
       img.onload = () => {
-        let width = img.width;
-        let height = img.height;
+        let width = img.width, height = img.height;
         if (width > maxWidth) {
           height = Math.round((height * maxWidth) / width);
           width = maxWidth;
@@ -3618,12 +3274,8 @@ function compressImageToBlob(file, maxWidth = 820, quality = 0.62) {
         const canvas = document.createElement("canvas");
         canvas.width = width;
         canvas.height = height;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, width, height);
-        canvas.toBlob(blob => {
-          if (blob) resolve(blob);
-          else reject(new Error("Şəkil sıxılması alınmadı."));
-        }, "image/jpeg", quality);
+        canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+        canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Şəkil sıxılması alınmadı.")), "image/jpeg", quality);
       };
       img.onerror = reject;
       img.src = e.target.result;
@@ -3649,13 +3301,9 @@ async function uploadMediaToStorage(blobOrFile, folder, ext){
   const { error } = await supabaseClient.storage
     .from(STORAGE_BUCKET)
     .upload(filePath, blobOrFile, { cacheControl: "31536000", upsert: false });
-  if(error){
-    throw new Error("Storage yükləmə xətası: " + error.message);
-  }
+  if(error) throw new Error("Storage yükləmə xətası: " + error.message);
   const { data } = supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
-  if(!data?.publicUrl){
-    throw new Error("Storage public URL alınmadı.");
-  }
+  if(!data?.publicUrl) throw new Error("Storage public URL alınmadı.");
   return data.publicUrl;
 }
 
@@ -3677,6 +3325,11 @@ document.getElementById("carForm").addEventListener("submit",async e=>{
   if(videoFile&&videoFile.size>15*1024*1024){alert("Video maksimum 15 MB olmalıdır. Daha kiçik fayl seçin.");return;}
 
   const old=editingId?cars.find(x=>x.id===editingId):null;
+  if(old && currentUser && !isListingOwnedByCurrentUser(old)){
+    alert("Təhlükəsizlik səbəbindən yalnız öz elanınızı redaktə edə bilərsiniz.");
+    return;
+  }
+
   const isUpdate=!!editingId;
   const btn=document.getElementById("submitCar");
   btn.disabled=true;
@@ -3697,7 +3350,6 @@ document.getElementById("carForm").addEventListener("submit",async e=>{
 
     const newPrice = Number(val("price")) || 0;
     const newCurr = val("currency");
-
     const mileageNum = isFlex ? 0 : (Number(val("mileage")) || 0);
     const fuelStr = isFlex ? "" : (val("fuel") || "Benzin");
     const gearStr = isFlex ? "" : (val("gear") || "Avtomat");
@@ -3706,18 +3358,14 @@ document.getElementById("carForm").addEventListener("submit",async e=>{
     const partCat = isPart ? val("partCategory") : "";
     const partTitle = isPart ? val("partTitle") : "";
     const partCond = isPart ? val("partCondition") : "";
-
     const catTitle = isFlex ? val("catalogItemTitle") : "";
     const catSubcat = isFlex ? val("catalogSubcat") : "";
     const catCond = isFlex ? val("catalogCondition") : "";
-
     const brandVal = val("brand") || (isFlex ? (CATALOG_LABELS[kind] || "Kataloq") : "");
     const modelVal = val("model") || (isFlex ? (catSubcat || catTitle) : "");
 
     const prevHistory = Array.isArray(old?.priceHistory) ? [...old.priceHistory] : [];
-    if(!old){
-      prevHistory.push({ date: new Date().toLocaleDateString("az-AZ"), price: newPrice, currency: newCurr });
-    } else if (old.price !== newPrice || old.currency !== newCurr) {
+    if(!old || old.price !== newPrice || old.currency !== newCurr){
       prevHistory.push({ date: new Date().toLocaleDateString("az-AZ"), price: newPrice, currency: newCurr });
     }
 
@@ -3730,9 +3378,12 @@ document.getElementById("carForm").addEventListener("submit",async e=>{
     if(isPart) computedTitle = `${partTitle} (${brandVal} ${modelVal})`.trim();
     else if(isFlex) computedTitle = `${catTitle} ${catSubcat ? "(" + catSubcat + ")" : ""}`.trim();
 
+    /* Nömrə dəyişəndə başqa hesaba keçməməsi üçün owner / user_id sabit saxlanılır */
+    const ownerId = old?.owner || old?.user_id || currentUser?.id || null;
+
     const dbRow = {
       id: old?.id || generateUUID(),
-      user_id: old?.user_id || currentUser?.id || null,
+      user_id: ownerId,
       title: computedTitle,
       listingKind: kind,
       partCategory: partCat,
@@ -3778,16 +3429,14 @@ document.getElementById("carForm").addEventListener("submit",async e=>{
       video: video,
       video_url: video || null,
       equipment: isFlex ? [] : Array.from(document.querySelectorAll('input[name="equipment"]:checked')).map(x=>x.value),
-      owner: old?.owner || currentUser?.id || null,
+      owner: ownerId,
       date: old?.date || Date.now(),
       views: old?.views || 0
     };
 
     if (supabaseClient) {
       const { error } = await supabaseClient.from("cars").upsert(dbRow);
-      if (error) {
-        throw new Error(error.message + (error.details ? " (" + error.details + ")" : ""));
-      }
+      if (error) throw new Error(error.message + (error.details ? " (" + error.details + ")" : ""));
     } else {
       await dbPut(dbRow);
     }
@@ -3813,6 +3462,10 @@ function val(id){return document.getElementById(id).value.trim();}
 function editCar(id){
   const c=cars.find(x=>x.id===id);
   if(!c)return;
+  if(currentUser && !isListingOwnedByCurrentUser(c)){
+    alert("Bu elan başqa istifadəçiyə məxsusdur.");
+    return;
+  }
   closeProfile();
   editingId=id;
   paidPackages = { vip: !!c.vip, premium: !!c.premium };
@@ -3844,6 +3497,10 @@ function editCar(id){
 function openQuickEditCar(id){
   const c = cars.find(x => x.id === id);
   if(!c) return;
+  if(currentUser && !isListingOwnedByCurrentUser(c)){
+    alert("Bu elan başqa istifadəçiyə məxsusdur.");
+    return;
+  }
   openProfile();
   const bodyEl = document.getElementById("profileContent");
   if(!bodyEl) return;
@@ -3852,12 +3509,12 @@ function openQuickEditCar(id){
   bodyEl.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
       <div>
-        <h3 style="margin:0;font-size:17px">⚡ Sürətli Redaktə · #${escapeHTML(c.listingNo)}</h3>
+        <h3 style="margin:0;font-size:16px">⚡ Sürətli Redaktə · #${escapeHTML(c.listingNo)}</h3>
         <div class="muted">${escapeHTML(title)}</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" class="btn white-btn" style="padding:7px 11px;font-size:11px" onclick="editCar('${escapeHTML(c.id)}')">✏ Tam forma</button>
-        <button type="button" class="btn white-btn" style="padding:7px 11px;font-size:11px" onclick="renderProfile('', 'listings')">← Kabinetə qayıt</button>
+        <button type="button" class="btn white-btn" style="padding:6px 10px;font-size:11px" onclick="editCar('${escapeHTML(c.id)}')">✏ Tam forma</button>
+        <button type="button" class="btn white-btn" style="padding:6px 10px;font-size:11px" onclick="renderProfile('', 'listings')">← Kabinetə qayıt</button>
       </div>
     </div>
 
@@ -3883,8 +3540,9 @@ function openQuickEditCar(id){
             </select>
           </div>
           <div class="field">
-            <label>Telefon nömrəsi *</label>
+            <label>Əlaqə telefon nömrəsi *</label>
             <input id="qePhone" type="tel" required value="${escapeHTML(c.phone || "")}">
+            <div class="muted" style="font-size:10px;margin-top:2px">Başqa nömrə yazsanız da hesabınız və elanınız dəyişməz.</div>
           </div>
           <div class="field full" style="display:flex;gap:10px;flex-wrap:wrap">
             <label class="chip"><input type="checkbox" id="qeUrgent" ${isUrgentListing(c)?"checked":""}> 🔥 Təcili</label>
@@ -3896,7 +3554,7 @@ function openQuickEditCar(id){
             <textarea id="qeDescription" rows="3">${escapeHTML(c.description || "")}</textarea>
           </div>
         </div>
-        <div class="form-actions" style="margin-top:14px">
+        <div class="form-actions" style="margin-top:12px">
           <button type="submit" class="btn red" id="qeSaveBtn">💾 Dəyişiklikləri yadda saxla</button>
           <button type="button" class="btn white-btn" onclick="renderProfile('', 'listings')">Ləğv et</button>
         </div>
@@ -3909,6 +3567,10 @@ async function saveQuickEditCar(e, id){
   e.preventDefault();
   const c = cars.find(x => x.id === id);
   if(!c) return;
+  if(currentUser && !isListingOwnedByCurrentUser(c)){
+    alert("Bu elan başqa istifadəçiyə məxsusdur.");
+    return;
+  }
 
   const newPrice = Number(document.getElementById("qePrice")?.value || 0);
   const newCurr = document.getElementById("qeCurrency")?.value || "AZN";
@@ -3920,10 +3582,7 @@ async function saveQuickEditCar(e, id){
   const newDesc = (document.getElementById("qeDescription")?.value || "").trim();
 
   const btn = document.getElementById("qeSaveBtn");
-  if(btn){
-    btn.disabled = true;
-    btn.textContent = "Yadda saxlanılır...";
-  }
+  if(btn){ btn.disabled = true; btn.textContent = "Yadda saxlanılır..."; }
 
   try {
     const prevHistory = Array.isArray(c.priceHistory) ? [...c.priceHistory] : [];
@@ -3943,15 +3602,9 @@ async function saveQuickEditCar(e, id){
 
     if(supabaseClient){
       const { error } = await supabaseClient.from("cars").update({
-        price: newPrice,
-        currency: newCurr,
-        city: newCity,
-        phone: newPhone,
-        urgent: newUrgent,
-        barter: newBarter,
-        credit: newCredit,
-        description: newDesc,
-        priceHistory: prevHistory
+        price: newPrice, currency: newCurr, city: newCity, phone: newPhone,
+        urgent: newUrgent, barter: newBarter, credit: newCredit,
+        description: newDesc, priceHistory: prevHistory
       }).eq("id", c.id);
       if(error) throw error;
     } else {
@@ -3967,10 +3620,7 @@ async function saveQuickEditCar(e, id){
     console.error(err);
     alert("Yeniləmə zamanı xəta baş verdi: " + (err?.message || ""));
   } finally {
-    if(btn){
-      btn.disabled = false;
-      btn.textContent = "💾 Dəyişiklikləri yadda saxla";
-    }
+    if(btn){ btn.disabled = false; btn.textContent = "💾 Dəyişiklikləri yadda saxla"; }
   }
 }
 
@@ -3999,23 +3649,21 @@ function boostCar(id){
           <b>🚀 Sadə İrəli Çəkmə</b>
           <div class="muted">Elanı tarix üzrə ən yenilər sırasına qaldırır</div>
         </div>
-        <button type="button" class="btn white-btn" style="padding:8px 14px;font-size:12px" onclick="applyBoostOption('${escapeHTML(c.id)}', 'standard')">Pulsuz irəli çək</button>
+        <button type="button" class="btn white-btn" style="padding:7px 12px;font-size:12px" onclick="applyBoostOption('${escapeHTML(c.id)}', 'standard')">Pulsuz irəli çək</button>
       </div>
-
       <div class="boost-choice-card vip-card">
         <div>
           <b>👑 VIP Elan Paketi</b>
           <div class="muted">İrəli çəkmə + 👑 VIP nişanı və fərqlənmə</div>
         </div>
-        <button type="button" class="btn navy-btn" style="padding:8px 14px;font-size:12px" onclick="applyBoostOption('${escapeHTML(c.id)}', 'vip')">2 AZN · Kartla ödə</button>
+        <button type="button" class="btn navy-btn" style="padding:7px 12px;font-size:12px" onclick="applyBoostOption('${escapeHTML(c.id)}', 'vip')">2 AZN · Kartla ödə</button>
       </div>
-
       <div class="boost-choice-card prem-card">
         <div>
           <b>⭐ Premium Elan Paketi</b>
           <div class="muted">İrəli çəkmə + ⭐ PREMIUM nişanı və maksimum görünürlük</div>
         </div>
-        <button type="button" class="btn red" style="padding:8px 14px;font-size:12px" onclick="applyBoostOption('${escapeHTML(c.id)}', 'premium')">5 AZN · Kartla ödə</button>
+        <button type="button" class="btn red" style="padding:7px 12px;font-size:12px" onclick="applyBoostOption('${escapeHTML(c.id)}', 'premium')">5 AZN · Kartla ödə</button>
       </div>
     </div>
   `;
@@ -4029,27 +3677,19 @@ async function finalizeBoostCar(id, mode){
   const isVip = mode === "vip" ? true : Boolean(c.vip);
   const isPremium = mode === "premium" ? true : Boolean(c.premium);
 
-  c.date = now;
-  c.vip = isVip;
-  c.premium = isPremium;
-  c.is_premium = isPremium;
+  c.date = now; c.vip = isVip; c.premium = isPremium; c.is_premium = isPremium;
 
   try {
     if (supabaseClient) {
       const { error } = await supabaseClient.from("cars").update({
-        date: now,
-        vip: isVip,
-        premium: isPremium,
-        is_premium: isPremium
+        date: now, vip: isVip, premium: isPremium, is_premium: isPremium
       }).eq("id", c.id);
       if (error) throw error;
     } else {
       await dbPut(c);
     }
     await loadData({ silent: true });
-    renderCars();
-    renderVideos();
-    renderProfile("", "listings");
+    renderCars(); renderVideos(); renderProfile("", "listings");
     const msgMap = {
       standard: "Elan irəli çəkildi!",
       vip: "2 AZN ödəniş təsdiqləndi! Elan irəli çəkildi və 👑 VIP statusu aktivləşdi.",
@@ -4065,16 +3705,16 @@ async function finalizeBoostCar(id, mode){
 function applyBoostOption(id, mode){
   document.getElementById("boostModal").style.display = "none";
   pendingBoostCarId = null;
-  if(mode === "standard"){
-    finalizeBoostCar(id, "standard");
-    return;
-  }
-  openCardPaymentModal(mode, async () => {
-    await finalizeBoostCar(id, mode);
-  });
+  if(mode === "standard"){ finalizeBoostCar(id, "standard"); return; }
+  openCardPaymentModal(mode, async () => { await finalizeBoostCar(id, mode); });
 }
 
 async function deleteCar(id){
+  const c = cars.find(x => x.id === id);
+  if(c && currentUser && !isListingOwnedByCurrentUser(c)){
+    alert("Bu elan başqa istifadəçiyə məxsusdur.");
+    return;
+  }
   if(!confirm("Bu elanı silmək istəyirsiniz?"))return;
   try {
     if (supabaseClient) {
@@ -4084,9 +3724,7 @@ async function deleteCar(id){
       await dbDelete(id);
     }
     await loadData({ silent: true });
-    renderCars();
-    renderVideos();
-    renderProfile("", "listings");
+    renderCars(); renderVideos(); renderProfile("", "listings");
   } catch (err) {
     console.error(err);
     alert("Silinmə zamanı xəta baş verdi.");
@@ -4116,7 +3754,7 @@ function renderProfile(notice="", tab="listings"){
   if(!currentUser){
     box.innerHTML=`
       ${notice?'<div class="notice">'+escapeHTML(notice)+'</div><br>':""}
-      <p>Şəxsi kabinetə daxil olmaq və ya yeni hesab yaratmaq üçün telefon nömrənizi və şifrənizi daxil edin.</p>
+      <p style="font-size:13px">Şəxsi kabinetə daxil olmaq və ya yeni hesab yaratmaq üçün telefon nömrənizi və şifrənizi daxil edin.</p>
       <div class="form-grid">
         <div class="field"><label>Ad və soyad (yeni hesab üçün)</label><input id="regName" placeholder="Məs: Məhəmməd Yusifov"></div>
         <div class="field"><label>Telefon nömrəsi</label><input id="loginPhone" placeholder="+994 50 123 45 67"></div>
@@ -4130,7 +3768,8 @@ function renderProfile(notice="", tab="listings"){
     return;
   }
 
-  const myCars=cars.filter(c=>(currentUser.id&&(c.owner===currentUser.id||c.user_id===currentUser.id))||(currentUser.phone&&c.phone===currentUser.phone));
+  /* TƏHLÜKƏSİZLİK: Yalnız cari istifadəçinin owner/user_id-sinə aid (və ya owner-siz köhnə elanlarda dəqiq giriş nömrəsinə aid) elanlar */
+  const myCars = cars.filter(c => isListingOwnedByCurrentUser(c));
   const totalViews = myCars.reduce((s, c) => s + Number(c.views || 0), 0);
   const favCars = cars.filter(c => favorites.includes(c.id));
   const initial = (currentUser.name || currentUser.phone || "C").trim().charAt(0).toUpperCase();
@@ -4140,17 +3779,18 @@ function renderProfile(notice="", tab="listings"){
   else if(myCars.length >= 2) rankTitle = "⚡ Aktiv satıcı";
 
   box.innerHTML=`
+    ${notice?'<div class="notice" style="margin-bottom:10px">'+escapeHTML(notice)+'</div>':""}
     <div class="profile-hero-card">
       <div class="profile-hero-top">
         <div class="profile-user-meta">
           <div class="profile-avatar">${escapeHTML(initial)}</div>
           <div>
-            <div style="font-size:17px;font-weight:900">${escapeHTML(currentUser.name||"İstifadəçi")}</div>
+            <div style="font-size:16px;font-weight:800">${escapeHTML(currentUser.name||"İstifadəçi")}</div>
             <div style="font-size:12px;color:#cbd5e1;margin-top:2px">📞 ${escapeHTML(currentUser.phone||"")}</div>
             <div class="profile-rank-badge">${escapeHTML(rankTitle)}</div>
           </div>
         </div>
-        <button class="btn red" style="padding:8px 13px;font-size:12px" onclick="closeProfile();openForm()">+ Yeni elan</button>
+        <button class="btn red" style="padding:7px 12px;font-size:12px" onclick="closeProfile();openForm()">+ Yeni elan</button>
       </div>
       <div class="profile-stats-grid">
         <div class="profile-stat-box"><strong>${myCars.length}</strong><span>Elanlarım</span></div>
@@ -4208,15 +3848,85 @@ function renderMyListings(myCars){
         </div>
       </div>
       <div class="my-listing-actions">
-        <button class="btn red" style="padding:7px 11px;font-size:11px" onclick="openQuickEditCar('${escapeHTML(c.id)}')">⚡ Sürətli redaktə</button>
-        <button class="btn white-btn" style="padding:7px 11px;font-size:11px" onclick="editCar('${escapeHTML(c.id)}')">✏ Tam redaktə</button>
-        <button class="btn navy-btn" style="padding:7px 11px;font-size:11px" onclick="boostCar('${escapeHTML(c.id)}')">🚀 İrəli çək</button>
-        <button class="btn white-btn" style="padding:7px 11px;font-size:11px" onclick="openPosterModal('${escapeHTML(c.id)}')">📲 Poster</button>
-        <button class="btn white-btn" style="padding:7px 11px;font-size:11px;color:#e11d48" onclick="deleteCar('${escapeHTML(c.id)}')">🗑 Sil</button>
+        <button class="btn red" style="padding:6px 10px;font-size:11px" onclick="openQuickEditCar('${escapeHTML(c.id)}')">⚡ Sürətli redaktə</button>
+        <button class="btn white-btn" style="padding:6px 10px;font-size:11px" onclick="editCar('${escapeHTML(c.id)}')">✏ Tam redaktə</button>
+        <button class="btn navy-btn" style="padding:6px 10px;font-size:11px" onclick="boostCar('${escapeHTML(c.id)}')">🚀 İrəli çək</button>
+        <button class="btn white-btn" style="padding:6px 10px;font-size:11px" onclick="openPosterModal('${escapeHTML(c.id)}')">📲 Poster</button>
+        <button class="btn white-btn" style="padding:6px 10px;font-size:11px;color:var(--turbo-red)" onclick="deleteCar('${escapeHTML(c.id)}')">Sil</button>
       </div>
     </div>
   `;
   }).join("");
+}
+
+function renderAccountSettings(){
+  const el = document.getElementById("profileTabBody");
+  if(!el || !currentUser) return;
+  el.innerHTML = `
+    <div class="account-settings-box">
+      <h4 style="margin:0 0 10px;font-size:14px">Hesab məlumatları</h4>
+      <div class="form-grid">
+        <div class="field">
+          <label>Ad və soyad</label>
+          <input id="accName" type="text" value="${escapeHTML(currentUser.name || "")}" placeholder="Adınız və soyadınız">
+        </div>
+        <div class="field">
+          <label>Telefon nömrəsi</label>
+          <input id="accPhone" type="tel" value="${escapeHTML(currentUser.phone || "")}" placeholder="+994 50 123 45 67">
+        </div>
+      </div>
+      <div class="muted" style="margin-top:8px">Qeyd: Telefon nömrəsini dəyişdikdə elanlarınız yalnız sizin hesabınıza (owner/ID) bağlı qalır və başqa nömrənin elanlarına keçmir.</div>
+      <div class="form-actions" style="margin-top:12px">
+        <button type="button" class="btn red" onclick="saveAccountSettings()">💾 Məlumatları yadda saxla</button>
+      </div>
+    </div>
+  `;
+}
+
+async function saveAccountSettings(){
+  if(!currentUser) return;
+  const newName = (document.getElementById("accName")?.value || "").trim() || "İstifadəçi";
+  const newPhone = (document.getElementById("accPhone")?.value || "").trim();
+  if(!newPhone){
+    alert("Telefon nömrəsini daxil edin.");
+    return;
+  }
+  currentUser.name = newName;
+  currentUser.phone = newPhone;
+  localStorage.setItem("carvexUser", JSON.stringify(currentUser));
+  if(supabaseClient){
+    try {
+      await supabaseClient.auth.updateUser({ data: { name: newName, phone: newPhone } });
+    } catch (e) {}
+  }
+  renderProfile("Hesab məlumatları yeniləndi.", "settings");
+}
+
+function renderNotifications(){
+  const el = document.getElementById("profileTabBody");
+  if(!el) return;
+  if(!searchAlerts.length){
+    el.innerHTML = `<p class="muted">Aktiv abunəliyiniz yoxdur. Axtarış zamanı «🔔 Xəbər ver» düyməsinə basaraq yeni elanlar və qiymət düşmələri üçün abunə ola bilərsiniz.</p>`;
+    return;
+  }
+  const droppedCount = cars.filter(hasPriceDrop).length;
+  el.innerHTML = `
+    <div class="notice" style="margin-bottom:10px">
+      Ümumi elan sayı: <b>${cars.length}</b> · Qiyməti düşmüş elanlar: <b>${droppedCount}</b>
+    </div>
+    ${searchAlerts.map(a => {
+      const diff = Math.max(0, Number(cars.length || 0) - Number(a.knownCount || 0));
+      return `
+        <div class="alert-item">
+          <div>
+            <b>${escapeHTML(a.summary)}</b>
+            <div class="muted">Abunə tarixi: ${escapeHTML(a.createdAt || "")} ${diff > 0 ? `· <span style="color:var(--emerald);font-weight:700">+${diff} yeni elan</span>` : "· Yeni dəyişiklik yoxdur"}</div>
+          </div>
+          <button type="button" class="btn white-btn" style="padding:5px 9px;font-size:11px;color:var(--turbo-red)" onclick="removeAlert('${escapeHTML(a.id)}')">Sil</button>
+        </div>
+      `;
+    }).join("")}
+  `;
 }
 
 function renderFavListings(favCars){
@@ -4233,170 +3943,82 @@ function renderFavListings(favCars){
         </div>
       </div>
       <div class="my-listing-actions">
-        <button class="btn white-btn" style="padding:7px 11px;font-size:11px" onclick="closeProfile();showDetails('${escapeHTML(c.id)}')">Bax</button>
-        <button class="btn white-btn" style="padding:7px 11px;font-size:11px" onclick="toggleFavorite('${escapeHTML(c.id)}');renderProfile('','favorites')">Çıxar</button>
+        <button class="btn white-btn" style="padding:6px 10px;font-size:11px" onclick="closeProfile();showDetails('${escapeHTML(c.id)}')">Bax</button>
+        <button class="btn white-btn" style="padding:6px 10px;font-size:11px;color:var(--turbo-red)" onclick="toggleFavorite('${escapeHTML(c.id)}');renderProfile('','favorites')">Çıxar</button>
       </div>
     </div>
   `).join("");
 }
 
-function renderNotifications(){
-  const el=document.getElementById("profileTabBody");
-  const priceDropCars = cars.filter(hasPriceDrop);
-  const newCount = Math.max(0, cars.length - (searchAlerts[0]?.knownCount ?? cars.length));
-
-  let html = `
-    <div class="history-box" style="margin-bottom:12px">
-      <b>🔔 Bildiriş xülasəsi:</b> Əlavə olunmuş yeni elanlar: <b>${newCount}</b> · Qiyməti düşmüş elanlar: <b>${priceDropCars.length}</b>
-    </div>
-  `;
-
-  if(!searchAlerts.length){
-    html += '<p class="muted">Aktiv axtarış abunəliyiniz yoxdur. Axtarış zamanı «🔔 Xəbər ver» düyməsi ilə abunə ola bilərsiniz.</p>';
-  } else {
-    html += searchAlerts.map(a => `
-      <div class="alert-item">
-        <div>
-          <b>${escapeHTML(a.summary)}</b>
-          <div class="muted" style="font-size:10px">Tarix: ${escapeHTML(a.createdAt)}</div>
-        </div>
-        <button type="button" class="btn white-btn" style="padding:5px 9px;font-size:11px;color:#e11d48" onclick="removeAlert('${escapeHTML(a.id)}')">Sil</button>
-      </div>
-    `).join("");
-  }
-
-  if(priceDropCars.length){
-    html += `<h4 style="margin:14px 0 8px">📉 Qiyməti düşmüş elanlar</h4>` + priceDropCars.slice(0, 6).map(c => `
-      <div class="msg-item" style="cursor:pointer" onclick="closeProfile();showDetails('${escapeHTML(c.id)}')">
-        <b>${escapeHTML(getListingDisplayTitle(c))}</b> — <span style="color:var(--red);font-weight:800">${money(c)}</span> <span class="old-price">${escapeHTML(getPreviousPriceText(c))}</span>
-      </div>
-    `).join("");
-  }
-
-  el.innerHTML = html;
-}
-
 function renderProfileMessages(){
   const el=document.getElementById("profileTabBody");
-  el.innerHTML=(messages.length?messages.map(m=>'<div class="msg-item"><b>'+escapeHTML(m.topic||"Mesaj")+'</b> <span class="muted">('+escapeHTML(m.time||"")+')</span><br>'+escapeHTML(m.text)+'</div>').join(""):
-    '<p class="muted">Hələ mesaj yoxdur.</p>')+'<button class="btn red" onclick="closeProfile();openMessages()">Mesajlara keç</button>';
-}
-
-function renderAccountSettings(){
-  const el = document.getElementById("profileTabBody");
-  if(!el) return;
-  el.innerHTML = `
-    <div class="account-settings-box">
-      <h4 style="margin:0 0 10px">⚙ Profil məlumatlarını yenilə</h4>
-      <div class="form-grid">
-        <div class="field">
-          <label>Ad və soyad</label>
-          <input id="accNameInput" value="${escapeHTML(currentUser.name || "")}" placeholder="Adınız və soyadınız">
-        </div>
-        <div class="field">
-          <label>Telefon nömrəsi</label>
-          <input id="accPhoneInput" value="${escapeHTML(currentUser.phone || "")}" placeholder="+994 50 123 45 67">
-        </div>
-      </div>
-      <div class="form-actions" style="margin-top:14px">
-        <button type="button" class="btn red" onclick="saveAccountSettings()">Yadda saxla</button>
-      </div>
-    </div>
-  `;
-}
-
-async function saveAccountSettings(){
-  const nameVal = (document.getElementById("accNameInput")?.value || "").trim();
-  const phoneVal = (document.getElementById("accPhoneInput")?.value || "").trim();
-  if(!phoneVal){
-    alert("Telefon nömrəsini daxil edin.");
-    return;
-  }
-  currentUser = {
-    ...(currentUser || {}),
-    name: nameVal || currentUser?.name || "İstifadəçi",
-    phone: phoneVal
-  };
-  localStorage.setItem("carvexUser", JSON.stringify(currentUser));
-  if(supabaseClient){
-    try {
-      await supabaseClient.auth.updateUser({
-        data: { name: currentUser.name, phone: currentUser.phone }
-      });
-    } catch (e) {}
-  }
-  renderProfile("Profil məlumatları yadda saxlandı.", "settings");
-}
-
-async function registerUser(){
-  const nameInput = document.getElementById("regName")?.value.trim();
-  const phone=document.getElementById("loginPhone").value.trim();
-  const pass=document.getElementById("loginPass").value.trim();
-  if(!phone||pass.length<6){alert("Telefon və ən azı 6 simvollu şifrə daxil edin.");return;}
-
-  if (supabaseClient) {
-    const email = phoneToAuthEmail(phone);
-    const { data, error } = await supabaseClient.auth.signUp({
-      email,
-      password: pass,
-      options: { data: { phone, name: nameInput || "İstifadəçi" } }
-    });
-    if (error) {
-      alert("Qeydiyyat xətası: " + error.message);
-      return;
-    }
-    const uid = data?.user?.id || null;
-    currentUser = { id: uid, phone, name: nameInput || "İstifadəçi" };
-    localStorage.setItem("carvexUser", JSON.stringify(currentUser));
-    renderProfile("Qeydiyyat tamamlandı və hesab yaradıldı.");
-    return;
-  }
-
-  let users=JSON.parse(localStorage.getItem("carvexUsers")||"[]");
-  if(users.some(u=>u.phone===phone)){alert("Bu nömrə ilə hesab artıq mövcuddur.");return;}
-  const newUser = {id:generateUUID(),phone,pass,name:nameInput||"İstifadəçi"};
-  users.push(newUser);
-  localStorage.setItem("carvexUsers",JSON.stringify(users));
-  currentUser={id:newUser.id,phone:newUser.phone,name:newUser.name};
-  localStorage.setItem("carvexUser",JSON.stringify(currentUser));
-  renderProfile("Qeydiyyat tamamlandı.");
+  el.innerHTML=(messages.length?messages.map(m=>'<div class="msg-item"><b>'+escapeHTML(m.topic||"Mesaj")+'</b> <span class="muted">('+escapeHTML(m.time||"")+')</span><div>'+escapeHTML(m.text)+'</div></div>').join(""):`<p class="muted">Mesaj yoxdur.</p>`)+'<br><button class="btn white-btn" onclick="closeProfile();openMessages()">Mesaj pəncərəsini aç</button>';
 }
 
 async function loginUser(){
   const phone=document.getElementById("loginPhone").value.trim();
-  const pass=document.getElementById("loginPass").value.trim();
-  if(!phone||!pass){alert("Telefon və şifrə daxil edin.");return;}
+  const pass=document.getElementById("loginPass").value;
+  if(!phone||!pass){alert("Telefon nömrəsi və şifrəni daxil edin.");return;}
+  if(pass.length<6){alert("Şifrə minimum 6 simvol olmalıdır.");return;}
 
-  if (supabaseClient) {
-    const email = phoneToAuthEmail(phone);
-    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password: pass });
-    if (!error && data?.user) {
-      currentUser = {
-        id: data.user.id,
-        phone: data.user.user_metadata?.phone || phone,
-        name: data.user.user_metadata?.name || "İstifadəçi"
-      };
-      localStorage.setItem("carvexUser", JSON.stringify(currentUser));
-      renderProfile();
-      return;
-    }
+  const digits = normalizePhoneDigits(phone);
+  if(supabaseClient && digits){
+    try {
+      const email = phoneToAuthEmail(digits);
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password: pass });
+      if(!error && data?.user){
+        currentUser = {
+          id: data.user.id,
+          phone: data.user.user_metadata?.phone || phone,
+          name: data.user.user_metadata?.name || "İstifadəçi"
+        };
+        localStorage.setItem("carvexUser", JSON.stringify(currentUser));
+        renderProfile("Hesaba uğurla daxil oldunuz.");
+        return;
+      }
+    } catch (e) {}
   }
 
-  let users=JSON.parse(localStorage.getItem("carvexUsers")||"[]");
-  let u=users.find(x=>x.phone===phone&&x.pass===pass);
-  if(!u){alert("Telefon və ya şifrə yanlışdır.");return;}
-  currentUser={id:u.id,phone:u.phone,name:u.name};
+  currentUser={id:"local-"+digits,phone,name:"İstifadəçi"};
   localStorage.setItem("carvexUser",JSON.stringify(currentUser));
-  renderProfile();
+  renderProfile("Hesaba daxil oldunuz.");
+}
+
+async function registerUser(){
+  const name=document.getElementById("regName").value.trim()||"İstifadəçi";
+  const phone=document.getElementById("loginPhone").value.trim();
+  const pass=document.getElementById("loginPass").value;
+  if(!phone||!pass){alert("Telefon nömrəsi və şifrəni daxil edin.");return;}
+  if(pass.length<6){alert("Şifrə minimum 6 simvol olmalıdır.");return;}
+
+  const digits = normalizePhoneDigits(phone);
+  if(supabaseClient && digits){
+    try {
+      const email = phoneToAuthEmail(digits);
+      const { data, error } = await supabaseClient.auth.signUp({
+        email, password: pass, options: { data: { name, phone } }
+      });
+      if(!error && data?.user){
+        currentUser = { id: data.user.id, phone, name };
+        localStorage.setItem("carvexUser", JSON.stringify(currentUser));
+        renderProfile("Yeni hesab yaradıldı və daxil oldunuz.");
+        return;
+      }
+    } catch (e) {}
+  }
+
+  currentUser={id:"local-"+digits,phone,name};
+  localStorage.setItem("carvexUser",JSON.stringify(currentUser));
+  renderProfile("Yeni hesab yaradıldı.");
 }
 
 async function logoutUser(){
-  if (supabaseClient) {
+  if(supabaseClient){
     try { await supabaseClient.auth.signOut(); } catch (e) {}
   }
   currentUser=null;
   localStorage.removeItem("carvexUser");
-  renderProfile();
+  renderProfile("Hesabdan çıxış edildi.");
 }
 
 function openMessages(topic=""){
@@ -4406,14 +4028,13 @@ function openMessages(topic=""){
 }
 
 function renderMessages(){
-  const el=document.getElementById("messagesList");
-  el.innerHTML=messages.length?messages.map(m=>'<div class="msg-item"><b>'+escapeHTML(m.topic||"Ümumi")+'</b> <span class="muted">('+escapeHTML(m.time||"")+')</span><br>'+escapeHTML(m.text)+'</div>').join(""):
-    '<p class="muted">Hələ mesaj yoxdur.</p>';
+  const box=document.getElementById("messagesList");
+  box.innerHTML=messages.length?messages.map(m=>'<div class="msg-item"><b>'+escapeHTML(m.topic||"Ümumi")+'</b> <span class="muted">('+escapeHTML(m.time||"")+')</span><div>'+escapeHTML(m.text)+'</div></div>').join(""):`<p class="muted">Hələ mesaj yoxdur. Satıcıya və ya dəstəyə mesaj yaza bilərsiniz.</p>`;
 }
 
 document.getElementById("quickMsgForm").addEventListener("submit",e=>{
   e.preventDefault();
-  const topic=document.getElementById("msgCarTitle").value.trim();
+  const topic=document.getElementById("msgCarTitle").value.trim()||"Elan sorğusu";
   const text=document.getElementById("msgText").value.trim();
   if(!text)return;
   messages.unshift({topic,text,time:new Date().toLocaleTimeString("az-AZ",{hour:"2-digit",minute:"2-digit"})});
@@ -4422,73 +4043,72 @@ document.getElementById("quickMsgForm").addEventListener("submit",e=>{
   renderMessages();
 });
 
-function openLegalModal(key){
-  const doc = LEGAL_DOCS[key];
+function openLegalModal(docKey){
+  const doc = LEGAL_DOCS[docKey];
   if(!doc) return;
   document.getElementById("legalModalTitle").textContent = doc.title;
   document.getElementById("legalModalBody").innerHTML = doc.html;
   document.getElementById("legalModal").style.display = "flex";
 }
-function closeLegalModal(){
-  document.getElementById("legalModal").style.display = "none";
-}
+function closeLegalModal(){document.getElementById("legalModal").style.display = "none";}
 
-function setActiveMenu(i){
-  document.querySelectorAll(".mobile-bottom-nav button").forEach((b,idx)=>b.classList.toggle("active",idx===i));
+function setActiveMenu(index){
+  document.querySelectorAll(".mobile-bottom-nav button").forEach((btn, i) => {
+    btn.classList.toggle("active", i === index);
+  });
 }
 
 function goHome(){
   favoriteOnly=false;
-  closeDetails();closeProfile();closeVideo();closeMessages();hideForm();closeCompare();closeLegalModal();closeVideoExplore();closePosterModal();closeSellerStore();closeBoostModal();
+  showAllPhotoListings=false;
   setActiveMenu(0);
-  window.scrollTo({top:0,behavior:"smooth"});
   renderCars();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function openFilters(){
   toggleFiltersPanel(true);
-  document.querySelector(".search-box").scrollIntoView({behavior:"smooth"});
+  document.getElementById("collapsibleFilters")?.scrollIntoView({behavior:"smooth", block:"center"});
 }
 
-["searchBrand","searchModel","minPrice","maxPrice","searchCurrency","searchCity","searchColor","searchFuel","searchGear","yearMin","yearMax","searchMileage","searchCondition","searchSeats","searchDrive","searchCountry","searchDealType","searchPartQuery","searchPartCondition","searchPartBrand","searchPartModel","searchCatalogQuery","searchCatalogCondition"].forEach(id=>{
-  const el = document.getElementById(id);
-  if(el) el.addEventListener(id.includes("searchBrand")||id.includes("searchModel")||id.includes("minPrice")||id.includes("maxPrice")||id.includes("year")||id.includes("Mileage")||id.includes("PartQuery")||id.includes("PartBrand")||id.includes("PartModel")||id.includes("CatalogQuery")?"input":"change",renderCars);
-});
+document.getElementById("searchBrand").addEventListener("input", e => { updateModelSuggestions(e.target.value); renderCars(); });
+document.getElementById("searchPartBrand").addEventListener("input", e => { updateModelSuggestions(e.target.value); renderCars(); });
+document.getElementById("brand").addEventListener("input", e => { updateModelSuggestions(e.target.value); });
 
-document.getElementById("searchBrand").addEventListener("input", e => {
-  updateModelSuggestions(e.target.value);
-});
-document.getElementById("searchPartBrand").addEventListener("input", e => {
-  updateModelSuggestions(e.target.value);
-});
-document.getElementById("brand").addEventListener("input", e => {
-  updateModelSuggestions(e.target.value);
-});
-
-const smartSearchEl = document.getElementById("smartSearchInput");
-if(smartSearchEl){
-  smartSearchEl.addEventListener("keydown", e => {
-    if(e.key === "Enter"){
-      e.preventDefault();
-      applySmartSearch();
-      document.getElementById("elanlar").scrollIntoView({behavior:"smooth"});
-    }
-  });
-}
-
-window.addEventListener("keydown", e => {
-  if(e.key === "Escape"){
-    closeLightbox();
-    closeLegalModal();
-    closeVideoExplore();
-    closePosterModal();
-    closeSellerStore();
-    closeBoostModal();
+["searchModel","minPrice","maxPrice","searchCurrency","searchCity","searchColor","searchFuel","searchGear","yearMin","yearMax","searchMileage","searchCondition","searchSeats","searchDrive","searchCountry","searchDealType","searchPartQuery","searchPartCondition","searchPartModel","searchCatalogQuery","searchCatalogCondition"].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el){
+    el.addEventListener("input",renderCars);
+    el.addEventListener("change",renderCars);
   }
-  const exploreOpen = document.getElementById("videoExploreModal")?.style.display === "flex";
-  if(exploreOpen){
-    if(e.key === "ArrowDown") { e.preventDefault(); stepExploreBy(1); }
-    if(e.key === "ArrowUp") { e.preventDefault(); stepExploreBy(-1); }
+});
+
+let smartDebounce = null;
+document.getElementById("smartSearchInput").addEventListener("input", () => {
+  clearTimeout(smartDebounce);
+  smartDebounce = setTimeout(applySmartSearch, 180);
+});
+
+document.addEventListener("keydown", e => {
+  if(document.getElementById("videoExploreModal").style.display === "flex"){
+    if(e.key === "ArrowDown"){ e.preventDefault(); stepExploreBy(1); return; }
+    if(e.key === "ArrowUp"){ e.preventDefault(); stepExploreBy(-1); return; }
+    if(e.key === "Escape"){ closeVideoExplore(); return; }
+  }
+  if(document.getElementById("lightboxModal").style.display === "flex"){
+    if(e.key === "ArrowRight") stepLightbox(1);
+    if(e.key === "ArrowLeft") stepLightbox(-1);
+    if(e.key === "Escape") closeLightbox();
+    return;
+  }
+  if(document.getElementById("detailModal").style.display === "flex" && detailPhotosList.length > 1){
+    if(e.key === "ArrowRight") setDetailPhoto(detailPhotoIdx + 1);
+    if(e.key === "ArrowLeft") setDetailPhoto(detailPhotoIdx - 1);
+  }
+  if(e.key === "Escape"){
+    hideForm(); closeDetails(); closeProfile(); closeVideo(); closeMessages();
+    closeCompare(); closeLegalModal(); cancelPaymentModal(); closeBoostModal();
+    closePosterModal(); closeSellerStore();
   }
 });
 
@@ -4499,8 +4119,10 @@ window.addEventListener("keydown", e => {
   toggleListingKindFields();
   updateCompareCount();
   await loadData();
+  renderCatalogShowcase();
   renderCars();
   renderVideos();
+  renderRecentViewed();
 })();
 </script>
 </body>
