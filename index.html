@@ -103,7 +103,7 @@
     border-bottom:3px solid var(--turbo-red);
   }
   .top{max-width:1240px;margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .logo-wrap{display:flex;align-items:center;gap:8px}
+  .logo-wrap{display:flex;align-items:center;gap:10px}
   .menu-trigger-btn{
     background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
     color:#fff;border-radius:6px;width:36px;height:36px;font-size:18px;
@@ -111,43 +111,25 @@
   }
   .menu-trigger-btn:hover{background:rgba(255,255,255,.16)}
 
-  /* Şəkildəki CarVex sport-avtomobil loqo stili */
-  @keyframes carEmblemGlow{
-    0%,100%{filter:drop-shadow(0 0 4px rgba(255,42,50,.28))}
-    50%{filter:drop-shadow(0 0 10px rgba(255,42,50,.62))}
-  }
   .cv-creative-brand{
-    display:inline-flex;align-items:center;gap:8px;
+    display:inline-flex;align-items:center;
     font-weight:900;letter-spacing:.2px;line-height:1;
     user-select:none;cursor:pointer;
-  }
-  .cv-emblem-frame{
-    position:relative;display:inline-flex;align-items:center;justify-content:center;
-    background:linear-gradient(145deg,#1d242e 0%,#0b0d11 65%,#24070a 100%);
-    border:1px solid rgba(255,255,255,.14);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 2px 8px rgba(0,0,0,.35);
-    overflow:hidden;flex:none;
-    animation:carEmblemGlow 3s ease-in-out infinite;
-  }
-  .cv-emblem-frame::after{
-    content:"";position:absolute;inset:0;
-    background:linear-gradient(125deg,rgba(255,255,255,.12) 0%,transparent 48%,rgba(239,24,36,.22) 100%);
-    pointer-events:none;
+    background:none;border:0;padding:0;box-shadow:none;
   }
   .cv-wordmark{
     position:relative;display:inline-flex;align-items:baseline;
     font-style:italic;font-weight:900;letter-spacing:-.4px;
+    background:none;border:0;padding:0;box-shadow:none;
   }
   .cv-wordmark .cv-car{
-    background:linear-gradient(180deg,#ffffff 0%,#e2e8f0 52%,#94a3b8 100%);
+    background:linear-gradient(180deg,#ffffff 0%,#e2e8f0 55%,#cbd5e1 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 1px 1px rgba(0,0,0,.45));
   }
   .cv-wordmark .cv-vex{
     display:inline-block;margin-left:1px;
-    background:linear-gradient(180deg,#ff5a60 0%,#ef1824 55%,#9e070e 100%);
+    background:linear-gradient(180deg,#ff5a60 0%,#ef1824 58%,#b90b12 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 0 6px rgba(239,24,36,.42));
   }
 
   .nav{display:flex;gap:16px}
@@ -292,10 +274,22 @@
     display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.14);
     padding:3px 8px;border-radius:4px;font-size:11px;font-weight:700;color:#fde68a;margin-top:4px;
   }
+  .customer-id-pill{
+    display:inline-flex;align-items:center;gap:6px;background:rgba(37,99,235,.22);
+    border:1px solid rgba(147,197,253,.4);color:#dbeafe;padding:3px 9px;border-radius:5px;
+    font-size:11px;font-weight:800;margin-top:6px;letter-spacing:.3px;
+  }
   .profile-stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .profile-stat-box{background:rgba(255,255,255,.08);border-radius:6px;padding:8px;text-align:center}
   .profile-stat-box strong{display:block;font-size:15px;color:#fff}
   .profile-stat-box span{font-size:10px;color:#cbd5e1}
+
+  .auth-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .auth-mode-btn{
+    padding:9px 12px;border-radius:6px;border:1px solid var(--line);
+    background:#f8fafc;color:var(--text);font-weight:700;font-size:13px;
+  }
+  .auth-mode-btn.active{background:var(--turbo-red);color:#fff;border-color:var(--turbo-red)}
 
   .my-listing-card{
     display:flex;gap:10px;align-items:center;justify-content:space-between;
@@ -711,8 +705,8 @@
   </div>
 
   <div class="drawer-section">
-    <button type="button" class="drawer-item" onclick="closeSideDrawer();openProfile()"><span>Daxil ol</span></button>
-    <button type="button" class="drawer-item" onclick="closeSideDrawer();openProfile()"><span>Qeydiyyat</span></button>
+    <button type="button" class="drawer-item" onclick="closeSideDrawer();openProfile('login')"><span>Daxil ol</span></button>
+    <button type="button" class="drawer-item" onclick="closeSideDrawer();openProfile('register')"><span>Qeydiyyat</span></button>
   </div>
 
   <div class="drawer-section">
@@ -765,7 +759,6 @@
       <button type="button" class="btn white-btn" onclick="clearSmartSearch()">Təmizlə</button>
     </div>
 
-    <!-- "Bütün markalar" və "Filtrlər" açılan bölmələri -->
     <div class="quick-hub-cards">
       <button type="button" class="hub-action-row" id="allBrandsHubBtn" onclick="toggleAllBrandsPanel()">
         <span class="hub-action-left"><span>🚘</span><span>Bütün markalar (A–Z)</span></span>
@@ -886,7 +879,6 @@
           </div>
         </div>
 
-        <!-- Seçilən kataloqa uyğun xüsusi filtr sahələri (Axtarışda) -->
         <div class="dynamic-cat-filters-box" id="searchDynamicCatalogBox" style="display:none">
           <div class="dynamic-cat-filters-title">
             <span id="searchDynamicCatalogTitle">Kataloqa uyğun əlavə filtrlər</span>
@@ -1203,6 +1195,9 @@
   </div>
 </div>
 
+<datalist id="brandSuggestionsList"></datalist>
+<datalist id="modelSuggestionsList"></datalist>
+
 <div class="modal" id="formModal">
   <div class="modal-box">
     <div class="modal-head">
@@ -1255,7 +1250,6 @@
           </select>
         </div>
 
-        <!-- Seçilən kataloqa uyğun əlavə filtr sahələri (Elan paylaşma formasında) -->
         <div class="field full dynamic-cat-filters-box" id="formDynamicCatalogBox" style="display:none">
           <div class="dynamic-cat-filters-title">
             <span id="formDynamicCatalogTitle">Kataloqa uyğun xüsusi parametrlər</span>
@@ -1289,8 +1283,15 @@
           </select>
         </div>
 
-        <div class="field" id="brandFieldWrap"><label id="brandLabel">Marka * (A–Z seçin)</label><select id="brand" required></select></div>
-        <div class="field" id="modelFieldWrap"><label id="modelLabel">Model * (A–Z seçin)</label><select id="model" required></select></div>
+        <div class="field" id="brandFieldWrap">
+          <label id="brandLabel">Marka * (seçin və ya özünüz yazın)</label>
+          <input id="brand" type="text" list="brandSuggestionsList" autocomplete="off" placeholder="Məs: BMW, Toyota və ya öz markanızı yazın..." required>
+        </div>
+        <div class="field" id="modelFieldWrap">
+          <label id="modelLabel">Model * (seçin və ya özünüz yazın)</label>
+          <input id="model" type="text" list="modelSuggestionsList" autocomplete="off" placeholder="Məs: X5, Camry və ya öz modelinizi yazın..." required>
+        </div>
+
         <div class="field"><label id="priceLabel">Qiymət (Pulsuz üçün 0 yaza bilərsiniz) *</label><input id="price" type="number" min="0" required></div>
         <div class="field"><label>Valyuta *</label><select id="currency" required><option>AZN</option><option>USD</option><option>EUR</option></select></div>
         <div class="field" id="yearFieldWrap"><label id="yearLabel">Buraxılış ili *</label><input id="year" type="number" min="1950" max="2100" required></div>
@@ -1410,6 +1411,7 @@ const FALLBACK_CAR_IMG = "https://images.unsplash.com/photo-1492144534655-ae79c9
 const CACHE_KEY = "carvexCarsCache_v6";
 const RECENT_KEY = "carvexRecentViewed_v1";
 const ALERTS_KEY = "carvexSearchAlerts_v1";
+const ACCOUNTS_KEY = "carvexCustomerAccounts_v1";
 const LIST_COLUMNS = "id,user_id,owner,title,listingKind,partCategory,partTitle,partCondition,catalogTitle,catalogSubcat,catalogCondition,catalogExtra,listingNo,brand,model,price,currency,urgent,barter,credit,creditRate,year,mileage,mileage_km,city,color,gear,transmission,drive,engine,fuel,fuel_type,horsepower,seats,condition,country,phone,seller_type,sellerType,status,vip,premium,is_premium,image_urls,video_url,description,equipment,date,created_at,views,likes";
 
 const ALL_KINDS = [
@@ -1459,7 +1461,6 @@ const CATALOG_META = [
   { key: "wanted_buy", icon: "🔍", name: "Alıram", sub: "Tələb elanları" }
 ];
 
-/* Hər kataloqa uyğun xüsusi filtr konfiqurasiyası */
 const CATALOG_SPECIFIC_FILTERS = {
   perfume_personal: {
     title: "🧴 Ətir və Şəxsi Əşyalar üzrə Filtrlər",
@@ -1585,13 +1586,12 @@ let videoStripObserver = null;
 let activeExploreCategory = "";
 let smartKeywordFilter = "";
 let brandQuickSearchText = "";
+let authModalMode = "login"; // "login" | "register"
 
-/* Əlifba sırası helper funksiyası */
 function compareAlphaAZ(a, b){
   return String(a || "").trim().localeCompare(String(b || "").trim(), "az", { sensitivity: "base" });
 }
 
-/* Yan menyu (Drawer) funksiyaları */
 function openSideDrawer(){
   document.getElementById("sideDrawerBackdrop")?.classList.add("open");
   document.getElementById("sideDrawer")?.classList.add("open");
@@ -1606,7 +1606,6 @@ function setDrawerLang(btn, lang){
   document.documentElement.lang = lang;
 }
 
-/* "Bütün markalar" paneli və marka axtarışı */
 function toggleAllBrandsPanel(){
   const panel = document.getElementById("allBrandsPanel");
   const btn = document.getElementById("allBrandsHubBtn");
@@ -1665,7 +1664,44 @@ function normalizePhoneDigits(p){
   return String(p || "").replace(/\D/g, "");
 }
 
-/* Şəxsi ID və hesab qorunması */
+function hashPasswordSimple(password, salt = "carvex_salt_2026"){
+  const str = `${salt}::${String(password || "")}`;
+  let h1 = 0x811c9dc5;
+  let h2 = 0x01000193;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 ^= ch;
+    h1 = Math.imul(h1, 0x01000193);
+    h2 ^= (ch + i);
+    h2 = Math.imul(h2, 0x85ebca6b);
+  }
+  return ("00000000" + (h1 >>> 0).toString(16)).slice(-8) + ("00000000" + (h2 >>> 0).toString(16)).slice(-8);
+}
+
+function buildCustomerIdCode(digits){
+  const clean = String(digits || "").replace(/\D/g, "");
+  let sum = 0;
+  for (let i = 0; i < clean.length; i++) {
+    sum = (sum * 31 + clean.charCodeAt(i)) % 8999;
+  }
+  const chk = String(1000 + sum);
+  const tail = clean.slice(-4).padStart(4, "0");
+  return `CV-${tail}-${chk}`;
+}
+
+function getStoredCustomerAccounts(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "{}");
+    return (raw && typeof raw === "object") ? raw : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveStoredCustomerAccounts(map){
+  localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(map || {}));
+}
+
 function isListingOwnedByCurrentUser(listing){
   if(!currentUser || !currentUser.id || !listing) return false;
   const userId = String(currentUser.id).trim();
@@ -1715,51 +1751,10 @@ function initVideoStripObserver(){
   vids.forEach(v => videoStripObserver.observe(v));
 }
 
-/* Şəkildəki sport-avtomobil siluetli CarVex loqosu (SVG + gümüşü Car / qırmızı Vex) */
-function getCarEmblemSVG(frameW = 46, frameH = 30){
-  const uid = "cvGrad_" + frameW + "_" + frameH + "_" + Math.random().toString(36).slice(2, 6);
-  return `
-    <span class="cv-emblem-frame" style="width:${frameW}px;height:${frameH}px;border-radius:7px" aria-hidden="true">
-      <svg width="${Math.round(frameW * 0.92)}" height="${Math.round(frameH * 0.88)}" viewBox="0 0 64 38" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="${uid}_silver" x1="12" y1="6" x2="52" y2="26" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="55%" stop-color="#cbd5e1"/>
-            <stop offset="100%" stop-color="#64748b"/>
-          </linearGradient>
-          <linearGradient id="${uid}_red" x1="8" y1="12" x2="58" y2="30" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#ff5a60"/>
-            <stop offset="55%" stop-color="#ef1824"/>
-            <stop offset="100%" stop-color="#8f060d"/>
-          </linearGradient>
-        </defs>
-        <!-- Arxa fon işıq xətti -->
-        <path d="M6 27C18 25 46 25 58 27" stroke="url(#${uid}_red)" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
-        <!-- Sport avtomobil damı və şüşə xətti -->
-        <path d="M17 18.5C22.5 11.2 31.5 9.2 41.5 11.6C46.8 12.9 50.8 15.6 54.5 18.2" stroke="url(#${uid}_silver)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M22.5 17.5C26.2 13.4 32.5 12.2 39.5 13.7L43.2 17.5H22.5Z" fill="#0f172a" stroke="#94a3b8" stroke-width="1.1"/>
-        <!-- Qırmızı aerodinamik kəskin xətt -->
-        <path d="M10.5 22.8C22.5 18.4 37.5 17.4 56.5 19.6C45.5 20.6 31.5 21.8 15.5 25.2C13.2 25.7 11.4 24.4 10.5 22.8Z" fill="url(#${uid}_red)"/>
-        <!-- Arxa fənər parıltısı -->
-        <path d="M51.5 18.8L56.8 19.3L54.2 21.3L50.8 20.5Z" fill="#ff7b80"/>
-        <!-- Ön parıltı -->
-        <circle cx="14.5" cy="22.5" r="1.4" fill="#ffffff"/>
-        <!-- Təkər izləri -->
-        <path d="M16.5 24.2C18.5 22.4 22.5 22.4 24.5 24.2" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M41.5 24.2C43.5 22.4 47.5 22.4 49.5 24.2" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round"/>
-      </svg>
-    </span>
-  `;
-}
-
 function renderCreativeBrandLogo(opts = {}){
   const sizePx = opts.sizePx || 23;
-  const frameW = opts.frameW || Math.max(32, Math.round(sizePx * 1.85));
-  const frameH = opts.frameH || Math.max(22, Math.round(sizePx * 1.2));
-
   return `
     <span class="cv-creative-brand">
-      ${getCarEmblemSVG(frameW, frameH)}
       <span class="cv-wordmark" style="font-size:${sizePx}px">
         <span class="cv-car">Car</span><span class="cv-vex">Vex</span>
       </span>
@@ -1769,9 +1764,9 @@ function renderCreativeBrandLogo(opts = {}){
 
 function mountCreativeBrands(){
   const headerSlot = document.getElementById("headerBrandSlot");
-  if(headerSlot) headerSlot.innerHTML = renderCreativeBrandLogo({ sizePx: 23, frameW: 44, frameH: 28 });
+  if(headerSlot) headerSlot.innerHTML = renderCreativeBrandLogo({ sizePx: 24 });
   const footerSlot = document.getElementById("footerBrandSlot");
-  if(footerSlot) footerSlot.innerHTML = renderCreativeBrandLogo({ sizePx: 21, frameW: 40, frameH: 26 });
+  if(footerSlot) footerSlot.innerHTML = renderCreativeBrandLogo({ sizePx: 22 });
 }
 
 const BRANDS=["Khazar","Saipa","Acura","Aion","Aixam","Alfa Romeo","Alpina","Aston Martin","Aurus","Audi","Avatr","BAIC","Baojun","Bentley","Bestune","BMW","Borgward","Brilliance","Bugatti","Buick","BYD","Cadillac","Changan","Chery","Chevrolet","Chrysler","Citroën","Cupra","Dacia","Daewoo","Daihatsu","Datsun","Deepal","Denza","Dodge","Dongfeng","DS Automobiles","FAW","Ferrari","Fiat","Fisker","Ford","Foton","GAC","Geely","Genesis","GMC","Great Wall","Haval","HiPhi","Honda","Hongqi","Hummer","Hyundai","Infiniti","Isuzu","JAC","Jaecoo","Jaguar","Jeep","Jetour","Jetta","Karma","KGM","Kia","Koenigsegg","Lada","Lamborghini","Lancia","Land Rover","Leapmotor","Lexus","Li Auto","Lincoln","Lotus","Lucid","Lynk & Co","Mahindra","Maruti Suzuki","Maserati","Maxus","Maybach","Mazda","McLaren","Mercedes-Benz","Mercury","MG","Mini","Mitsubishi","Mitsuoka","Neta","Nio","Nissan","Oldsmobile","Opel","Pagani","Perodua","Peugeot","Plymouth","Polestar","Pontiac","Porsche","Proton","RAM","Ravon","Renault","Rimac","Rivian","Rolls-Royce","Rover","Saab","Saleen","Saturn","Scion","Seat","Seres","Škoda","Smart","Soueast","SsangYong","Subaru","Suzuki","Tata","Tesla","Theon","Toyota","VinFast","Volkswagen","Volvo","Voyah","Wey","Wuling","Xiaomi","Xpeng","Yangwang","Zeekr","Zotye","ZAZ","АЗЛК (Moskvich)","ГАЗ","ЗИЛ","ЛуАЗ","Москвич","УАЗ","Chery Exeed","Evolute","Forthing","Ineos","INEOS Grenadier","Livan","Omoda","Onvo","Ora","Rox","Skywell","SWM","Togg","Vauxhall","Wiesmann"].sort(compareAlphaAZ);
@@ -1865,7 +1860,7 @@ const LEGAL_DOCS = {
     title: "B) Məxfilik Siyasəti – CarVex (carvex.com.az)",
     html: `
       <h3>1. Hesab təhlükəsizliyi</h3>
-      <p>Hər bir istifadəçi hesabı unikal ID ilə qorunur və elanlar yalnız həmin ID-yə məxsus olduqda redaktə və ya silinə bilər.</p>
+      <p>Hər bir istifadəçi hesabı unikal ID kodu və şifrə ilə qorunur; elanlar yalnız həmin hesab ID-sinə məxsus olduqda redaktə və ya silinə bilər.</p>
       <h3>2. Bank kartı məlumatları</h3>
       <p>Bank kartı nömrələri və CVV kodları CarVex serverlərində saxlanılmır.</p>
     `
@@ -1890,7 +1885,6 @@ let onPaymentSuccessCallback = null;
 let exploreItems = [], activeExploreIdx = 0, exploreScrollTimer = null;
 const DB_NAME="CarVexDB", STORE="cars";
 
-/* Kataloqa uyğun dinamik filtrləri render etmək (Form və Axtarış üçün) */
 function renderDynamicCatalogFilters(kind, existingExtra = {}){
   const cfg = CATALOG_SPECIFIC_FILTERS[kind];
   const formBox = document.getElementById("formDynamicCatalogBox");
@@ -2242,7 +2236,7 @@ function renderLiveLogoStrip(){
   const repeated = [...badges, ...badges];
   track.innerHTML = repeated.map(text => `
     <div class="mini-logo-pill">
-      <span>${renderCreativeBrandLogo({ sizePx: 12, frameW: 24, frameH: 15 })} · ${escapeHTML(text)}</span>
+      <span>${renderCreativeBrandLogo({ sizePx: 12 })} · ${escapeHTML(text)}</span>
     </div>
   `).join("");
 }
@@ -2942,20 +2936,31 @@ function fillSelect(id,items,first="Seçin",sortAlpha=false){
   el.innerHTML='<option value="">'+first+'</option>'+list.map(x=>'<option value="'+escapeHTML(x)+'">'+escapeHTML(x)+'</option>').join("");
 }
 
-/* Markaya uyğun modelləri əlifba sırası ilə avtomatik select-ə doldurmaq */
+function fillDatalist(datalistId, items){
+  const dl = document.getElementById(datalistId);
+  if(!dl) return;
+  const list = [...items].sort(compareAlphaAZ);
+  dl.innerHTML = list.map(x => `<option value="${escapeHTML(x)}"></option>`).join("");
+}
+
 function updateModelSelect(selectId, brandName, firstLabel="Bütün modellər", selectedValue=""){
   const el = document.getElementById(selectId);
-  if(!el) return;
   const matchedBrand = BRANDS.find(b => b.toLowerCase() === String(brandName || "").trim().toLowerCase()) || brandName;
   const rawList = matchedBrand && MODELS_BY_BRAND[matchedBrand] ? MODELS_BY_BRAND[matchedBrand] : ALL_MODELS;
   const list = [...rawList].sort(compareAlphaAZ);
-  el.innerHTML = `<option value="">${escapeHTML(firstLabel)}</option>` + list.map(m => `<option value="${escapeHTML(m)}" ${m===selectedValue?"selected":""}>${escapeHTML(m)}</option>`).join("");
+
+  if(el && el.tagName === "SELECT"){
+    el.innerHTML = `<option value="">${escapeHTML(firstLabel)}</option>` + list.map(m => `<option value="${escapeHTML(m)}" ${m===selectedValue?"selected":""}>${escapeHTML(m)}</option>`).join("");
+  }
+  if(selectId === "model"){
+    fillDatalist("modelSuggestionsList", list);
+  }
 }
 
 function fillAll(){
   fillSelect("searchBrand", BRANDS, "Bütün markalar", true);
   fillSelect("searchPartBrand", BRANDS, "Bütün markalar", true);
-  fillSelect("brand", BRANDS, "Marka seçin", true);
+  fillDatalist("brandSuggestionsList", BRANDS);
 
   renderAllBrandsGrid(brandQuickSearchText);
 
@@ -3265,7 +3270,6 @@ function renderCars(){
   else if(sort==="year")list.sort((a,b)=>b.year-a.year);
   else if(sort==="new")list.sort((a,b)=>b.date-a.date);
   else {
-    /* VIP və Premium elanlar avtomatik yuxarı qalxır */
     list.sort((a,b)=>{
       const pDiff = getPromoPriorityRank(b) - getPromoPriorityRank(a);
       if(pDiff !== 0) return pDiff;
@@ -3491,7 +3495,7 @@ function showDetails(id){
           <div class="creative-emblem-ring"><div class="creative-emblem-inner">${emblemIcon}</div></div>
           <div>
             <div class="creative-brand-title">
-              ${renderCreativeBrandLogo({ sizePx: 18, frameW: 36, frameH: 23 })} <span style="font-size:11px;background:rgba(255,255,255,0.12);padding:2px 8px;border-radius:4px">ELAN #${escapeHTML(c.listingNo)}</span>
+              ${renderCreativeBrandLogo({ sizePx: 18 })} <span style="font-size:11px;background:rgba(255,255,255,0.12);padding:2px 8px;border-radius:4px">ELAN #${escapeHTML(c.listingNo)}</span>
             </div>
             <div style="font-size:12px;color:#cbd5e1;margin-top:2px">
               ${escapeHTML(headingTitle)} · ${escapeHTML(c.city || "Bakı")} ${isVerifiedSeller(c) ? "· ✓ Təsdiqlənmiş satıcı" : ""}
@@ -3796,7 +3800,7 @@ function compressImageFile(file, maxSide = 900, quality = 0.72) {
       img.onload = () => {
         let { width, height } = img;
         if (width > maxSide || height > maxSide) {
-          if (width > height) { height = Math.round((height * maxSide) / width); width = maxSide; }
+          if (width >= height) { height = Math.round((height * maxSide) / width); width = maxSide; }
           else { width = Math.round((width * maxSide) / height); height = maxSide; }
         }
         const canvas = document.createElement("canvas");
@@ -3809,278 +3813,652 @@ function compressImageFile(file, maxSide = 900, quality = 0.72) {
           else reject(new Error("Şəkil sıxılması alınmadı"));
         }, "image/jpeg", quality);
       };
-      img.onerror = reject;
+      img.onerror = () => reject(new Error("Şəkil oxunmadı"));
       img.src = reader.result;
     };
-    reader.onerror = reject;
+    reader.onerror = () => reject(new Error("Fayl oxunmadı"));
     reader.readAsDataURL(file);
   });
 }
 
-async function uploadPhotoToStorage(file, userId) {
-  if (!supabaseClient) return null;
-  const ownerFolder = userId || "guest";
-  const compressed = await compressImageFile(file, 900, 0.72);
-  const filePath = `${ownerFolder}/photos/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.jpg`;
-  const { error } = await supabaseClient.storage.from(STORAGE_BUCKET).upload(filePath, compressed, { contentType: "image/jpeg", upsert: false });
-  if (error) return null;
-  const { data } = supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
-  return data?.publicUrl || null;
+async function uploadCompressedPhotos(files, existingPhotos = []) {
+  const arr = Array.from(files || []).slice(0, 10);
+  if (!arr.length) return existingPhotos;
+  if (!supabaseClient) {
+    return await Promise.all(arr.map(async f => {
+      const blob = await compressImageFile(f);
+      return await new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result);
+        r.onerror = rej;
+        r.readAsDataURL(blob);
+      });
+    }));
+  }
+  const urls = [];
+  for (let i = 0; i < arr.length; i++) {
+    const compressedBlob = await compressImageFile(arr[i]);
+    const path = `photos/${Date.now()}_${i}_${Math.random().toString(36).slice(2, 8)}.jpg`;
+    const { error } = await supabaseClient.storage.from(STORAGE_BUCKET).upload(path, compressedBlob, { contentType: "image/jpeg", upsert: false });
+    if (error) throw new Error("Şəkil Storage-ə yüklənmədi: " + error.message);
+    const { data } = supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+    if (data?.publicUrl) urls.push(data.publicUrl);
+  }
+  return urls.length ? urls : existingPhotos;
 }
 
-async function uploadVideoToStorage(file, userId) {
-  if (!supabaseClient) return null;
-  const ownerFolder = userId || "guest";
+async function uploadVideoFile(file, existingVideo = "") {
+  if (!file) return existingVideo;
+  const maxBytes = 15 * 1024 * 1024;
+  if (file.size > maxBytes) throw new Error("Video ölçüsü 15 MB-dan böyük ola bilməz.");
+  if (!supabaseClient) {
+    return await new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result);
+      r.onerror = rej;
+      r.readAsDataURL(file);
+    });
+  }
   const ext = (file.name.split(".").pop() || "mp4").toLowerCase().replace(/[^a-z0-9]/g, "") || "mp4";
-  const filePath = `${ownerFolder}/videos/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
-  const { error } = await supabaseClient.storage.from(STORAGE_BUCKET).upload(filePath, file, { contentType: file.type || "video/mp4", upsert: false });
-  if (error) return null;
-  const { data } = supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
-  return data?.publicUrl || null;
+  const path = `videos/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const { error } = await supabaseClient.storage.from(STORAGE_BUCKET).upload(path, file, { contentType: file.type || "video/mp4", upsert: false });
+  if (error) throw new Error("Video Storage-ə yüklənmədi: " + error.message);
+  const { data } = supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+  return data?.publicUrl || existingVideo;
 }
 
-async function ensureAuthForListing(phoneVal) {
-  if (!supabaseClient) return { user: currentUser };
-  const { data: sessData } = await supabaseClient.auth.getSession();
-  if (sessData?.session?.user) {
-    currentUser = { id: sessData.session.user.id, phone: currentUser?.phone || phoneVal || sessData.session.user.phone || "", email: sessData.session.user.email || "" };
-    return { user: currentUser };
-  }
-  const email = phoneToAuthEmail(phoneVal);
-  if (!email) return { error: "Elan yerləşdirmək üçün düzgün telefon nömrəsi daxil edin." };
-  const secretPass = "CV_" + normalizePhoneDigits(phoneVal) + "_2026!";
-  let { data: signInData, error: signInErr } = await supabaseClient.auth.signInWithPassword({ email, password: secretPass });
-  if (signInErr) {
-    const { data: signUpData, error: signUpErr } = await supabaseClient.auth.signUp({ email, password: secretPass, options: { data: { phone: phoneVal } } });
-    if (signUpErr) {
-      const retry = await supabaseClient.auth.signInWithPassword({ email, password: secretPass });
-      if (retry.error) return { error: "Hesab avtorizasiyası alınmadı: " + retry.error.message };
-      signInData = retry.data;
-    } else signInData = signUpData;
-  }
-  const u = signInData?.user || signInData?.session?.user;
-  if (!u) return { error: "İstifadəçi sessiyası yaradıla bilmədi." };
-  currentUser = { id: u.id, phone: phoneVal, email: u.email || email };
-  return { user: currentUser };
-}
-
-document.getElementById("carForm").addEventListener("submit",async e=>{
+document.getElementById("carForm").addEventListener("submit", async e=>{
   e.preventDefault();
   const submitBtn = document.getElementById("submitCar");
-  const originalBtnText = submitBtn.textContent;
   submitBtn.disabled = true;
-  submitBtn.textContent = "Yüklənir...";
 
   try {
+    const existingItem = editingId ? cars.find(x => x.id === editingId) : null;
+    if(existingItem && !isListingOwnedByCurrentUser(existingItem)){
+      alert("Bu elan başqa müştəri ID-sinə məxsusdur və redaktə edilə bilməz.");
+      return;
+    }
+
     const listingKind = document.getElementById("listingKind").value || "car";
     const isPart = listingKind === "part";
     const isFlex = FLEX_TITLE_KINDS.includes(listingKind);
 
-    const files = Array.from(document.getElementById("photos").files || []).slice(0, 10);
-    const videoInput = document.getElementById("videoFile").files[0];
-    if(videoInput && videoInput.size > 15 * 1024 * 1024){
-      alert("Video ölçüsü maksimum 15 MB ola bilər.");
-      return;
-    }
+    const partCategory = document.getElementById("partCategory").value.trim();
+    const partTitle = document.getElementById("partTitle").value.trim();
+    const partCondition = document.getElementById("partCondition").value.trim();
 
-    const phoneVal = document.getElementById("phone").value.trim();
-    const authRes = await ensureAuthForListing(phoneVal);
-    if (authRes.error) { alert(authRes.error); return; }
-    const activeUserId = authRes.user?.id || currentUser?.id;
-
-    let photoUrls = [];
-    for (const f of files) {
-      const url = await uploadPhotoToStorage(f, activeUserId);
-      if (url) photoUrls.push(url);
-    }
-
-    let videoUrl = "";
-    if (videoInput) {
-      const vUrl = await uploadVideoToStorage(videoInput, activeUserId);
-      if (!vUrl) { alert("Video Storage-ə yüklənə bilmədi."); return; }
-      videoUrl = vUrl;
-    }
-
-    const old = editingId ? cars.find(x => x.id === editingId) : null;
-    if (editingId && old && !isListingOwnedByCurrentUser(old)) {
-      alert("Bu elan başqa şəxsi ID-yə məxsusdur və yalnız sahibi tərəfindən redaktə edilə bilər.");
-      return;
-    }
-
-    if (!photoUrls.length && old?.photos?.length) photoUrls = [...old.photos];
-    if (!photoUrls.length) photoUrls = [FALLBACK_CAR_IMG];
-    if (!videoUrl && old?.video) videoUrl = old.video;
-
-    const eq = Array.from(document.querySelectorAll('input[name="equipment"]:checked')).map(x=>x.value);
-    const newPrice = Number(document.getElementById("price").value);
-    const newCurrency = document.getElementById("currency").value;
-    const prevHistory = Array.isArray(old?.priceHistory) ? [...old.priceHistory] : [];
-    if (!old) prevHistory.push({ date: new Date().toLocaleDateString("az-AZ"), price: newPrice, currency: newCurrency });
-    else if (Number(old.price) !== newPrice || old.currency !== newCurrency) prevHistory.push({ date: new Date().toLocaleDateString("az-AZ"), price: newPrice, currency: newCurrency });
-
-    const partCategory = isPart ? document.getElementById("partCategory").value : "";
-    const partTitle = isPart ? document.getElementById("partTitle").value.trim() : "";
-    const partCondition = isPart ? document.getElementById("partCondition").value : "";
-
-    const catalogTitle = isFlex ? document.getElementById("catalogItemTitle").value.trim() : "";
-    const catalogSubcat = isFlex ? document.getElementById("catalogSubcat").value.trim() : "";
-    const catalogCondition = isFlex ? document.getElementById("catalogCondition").value : "";
+    const catalogTitle = document.getElementById("catalogItemTitle").value.trim();
+    const catalogSubcat = document.getElementById("catalogSubcat").value.trim();
+    const catalogCondition = document.getElementById("catalogCondition").value.trim();
     const catalogExtra = collectFormCatalogExtra();
 
-    const rawBrand = document.getElementById("brand").value.trim();
-    const rawModel = document.getElementById("model").value.trim();
+    const brandInputVal = document.getElementById("brand").value.trim();
+    const modelInputVal = document.getElementById("model").value.trim();
+    const brand = brandInputVal || (isFlex ? (CATALOG_LABELS[listingKind] || "Kataloq") : "");
+    const model = modelInputVal || (isFlex ? (catalogTitle || "Elan") : "");
 
-    const brand = rawBrand || (isFlex ? (CATALOG_LABELS[listingKind] || "Kataloq").replace(/^[^\s]+\s/, "") : "CarVex");
-    const model = rawModel || catalogTitle || catalogSubcat || "Elan";
+    const price = Number(document.getElementById("price").value || 0);
+    const currency = document.getElementById("currency").value;
+    const year = isFlex ? 0 : Number(document.getElementById("year").value);
+    const mileage = isFlex ? 0 : Number(document.getElementById("mileage").value);
+    const city = document.getElementById("city").value;
+    const color = document.getElementById("color").value || "Digər";
+    const gear = isFlex ? "Yoxdur" : document.getElementById("gear").value;
+    const drive = isFlex ? "Yoxdur" : document.getElementById("drive").value;
+    const engine = isFlex ? "" : document.getElementById("engine").value.trim();
+    const fuel = isFlex ? "Yoxdur" : document.getElementById("fuel").value;
+    const horsepower = isFlex ? "" : document.getElementById("horsepower").value;
+    const seats = isFlex ? "" : document.getElementById("seats").value;
+    const condition = isPart ? (partCondition || document.getElementById("condition").value) : (isFlex ? (catalogCondition || document.getElementById("condition").value) : document.getElementById("condition").value);
+    const country = isFlex ? "" : document.getElementById("country").value;
+    const phone = document.getElementById("phone").value.trim();
+    const sellerType = document.getElementById("sellerType").value;
+    const creditRate = document.getElementById("creditRate").value.trim();
+    const urgent = document.getElementById("isUrgent").checked;
+    const barter = document.getElementById("allowBarter").checked;
+    const credit = document.getElementById("allowCredit").checked;
+    const equipment = isFlex ? [] : [...document.querySelectorAll('input[name="equipment"]:checked')].map(x=>x.value);
+    const description = document.getElementById("description").value.trim();
+    const vip = document.getElementById("isVip").checked;
+    const premium = document.getElementById("isPremium").checked;
 
-    const computedTitle = isPart
-      ? `${partTitle} (${brand} ${model})`.trim()
+    const photoFiles = document.getElementById("photos").files;
+    const photos = await uploadCompressedPhotos(photoFiles, existingItem?.photos || []);
+
+    const videoInput = document.getElementById("videoFile");
+    const videoFile = videoInput.files && videoInput.files[0] ? videoInput.files[0] : null;
+    const video = await uploadVideoFile(videoFile, existingItem?.video || "");
+
+    const prevHistory = Array.isArray(existingItem?.priceHistory) && existingItem.priceHistory.length
+      ? existingItem.priceHistory
+      : (existingItem ? [{ date: new Date(existingItem.date || Date.now()).toLocaleDateString("az-AZ"), price: existingItem.price, currency: existingItem.currency || "AZN" }] : []);
+    const lastHist = prevHistory[prevHistory.length - 1];
+    const updatedHistory = (!lastHist || Number(lastHist.price) !== price || lastHist.currency !== currency)
+      ? [...prevHistory, { date: new Date().toLocaleDateString("az-AZ"), price, currency }]
+      : prevHistory;
+
+    const displayTitle = isPart
+      ? (partTitle || `${brand} ${model}`.trim())
       : (isFlex ? (catalogTitle || `${brand} ${model}`.trim()) : `${brand} ${model}`.trim());
 
-    const urgentChecked = document.getElementById("isUrgent").checked;
-    const vipChecked = document.getElementById("isVip").checked && paidPackages.vip;
-    const premChecked = document.getElementById("isPremium").checked && paidPackages.premium;
-    const resolvedCondition = isPart ? (partCondition || document.getElementById("condition").value) : (isFlex ? (catalogCondition || document.getElementById("condition").value) : document.getElementById("condition").value);
+    const activeUserId = currentUser?.id || existingItem?.owner || existingItem?.user_id || generateUUID();
+    const itemId = editingId || generateUUID();
 
-    const recordId = editingId ? String(editingId) : generateUUID();
-    const listingNo = old?.listingNo || ("CV-" + Math.floor(100000 + Math.random() * 900000));
-    const ts = old?.date || Date.now();
-    const sellerTypeVal = document.getElementById("sellerType").value;
-
-    const payload = {
-      id: recordId,
-      user_id: activeUserId,
+    const record = {
+      ...(existingItem || {}),
+      id: itemId,
       owner: activeUserId,
-      title: computedTitle,
+      user_id: activeUserId,
+      title: displayTitle,
       listingKind,
-      partCategory,
-      partTitle,
-      partCondition,
-      catalogTitle,
-      catalogSubcat,
-      catalogCondition,
-      catalogExtra,
-      listingNo,
-      brand,
-      model,
-      price: newPrice,
-      currency: newCurrency,
-      urgent: urgentChecked,
-      year: Number(document.getElementById("year").value || 0),
-      mileage: Number(document.getElementById("mileage").value || 0),
-      mileage_km: Number(document.getElementById("mileage").value || 0),
-      city: document.getElementById("city").value,
-      color: document.getElementById("color").value,
-      gear: document.getElementById("gear").value || "Avtomat",
-      transmission: document.getElementById("gear").value || "Avtomat",
-      drive: document.getElementById("drive").value || "Ön",
-      engine: document.getElementById("engine").value.trim(),
-      fuel: document.getElementById("fuel").value || "Benzin",
-      fuel_type: document.getElementById("fuel").value || "Benzin",
-      horsepower: Number(document.getElementById("horsepower").value || 0),
-      seats: document.getElementById("seats").value,
-      condition: resolvedCondition,
-      country: document.getElementById("country").value,
-      phone: phoneVal,
-      seller_type: sellerTypeVal,
-      sellerType: sellerTypeVal,
-      status: "published",
-      barter: document.getElementById("allowBarter").checked,
-      credit: document.getElementById("allowCredit").checked,
-      creditRate: document.getElementById("creditRate").value,
-      vip: vipChecked,
-      premium: premChecked,
-      is_premium: premChecked,
-      priceHistory: prevHistory,
-      image_urls: photoUrls,
-      photos: photoUrls,
-      video: videoUrl,
-      video_url: videoUrl,
-      equipment: eq,
-      description: document.getElementById("description").value.trim(),
-      date: ts,
-      views: old?.views || 0,
-      likes: old?.likes || 0
+      partCategory: isPart ? partCategory : "",
+      partTitle: isPart ? partTitle : "",
+      partCondition: isPart ? partCondition : "",
+      catalogTitle: isFlex ? catalogTitle : "",
+      catalogSubcat: isFlex ? catalogSubcat : "",
+      catalogCondition: isFlex ? catalogCondition : "",
+      catalogExtra: isFlex ? catalogExtra : {},
+      listingNo: existingItem?.listingNo || ("CV-" + Math.floor(100000 + Math.random() * 900000)),
+      brand, model, price, currency, urgent, barter, credit, creditRate,
+      year, mileage, mileage_km: mileage,
+      city, color, gear, transmission: gear, drive, engine,
+      fuel, fuel_type: fuel, horsepower, seats, condition, country, phone,
+      sellerType, seller_type: sellerType,
+      status: "published", vip, premium, is_premium: premium,
+      priceHistory: updatedHistory,
+      photos, image_urls: photos,
+      video, video_url: video,
+      equipment, description,
+      date: existingItem?.date || Date.now(),
+      views: existingItem?.views || 0,
+      likes: existingItem?.likes || 0
     };
 
     if (supabaseClient) {
-      let { error } = await supabaseClient.from("cars").upsert(payload, { onConflict: "id" });
+      let { error } = await supabaseClient.from("cars").upsert(record);
       if (error) {
-        const cleanPayload = { ...payload };
-        delete cleanPayload.photos;
-        delete cleanPayload.video;
-        delete cleanPayload.mileage;
-        delete cleanPayload.fuel;
-        delete cleanPayload.gear;
-        delete cleanPayload.sellerType;
-        delete cleanPayload.premium;
-        delete cleanPayload.listingKind;
-        delete cleanPayload.partCategory;
-        delete cleanPayload.partTitle;
-        delete cleanPayload.partCondition;
-        delete cleanPayload.catalogTitle;
-        delete cleanPayload.catalogSubcat;
-        delete cleanPayload.catalogCondition;
-        delete cleanPayload.catalogExtra;
-        delete cleanPayload.listingNo;
-        delete cleanPayload.creditRate;
-        delete cleanPayload.priceHistory;
-        delete cleanPayload.date;
-        const retryRes = await supabaseClient.from("cars").upsert(cleanPayload, { onConflict: "id" });
-        if (retryRes.error) { alert("Elan bazaya yazıla bilmədi: " + retryRes.error.message); return; }
+        const cleanPayload = {
+          id: record.id,
+          title: record.title,
+          brand: record.brand,
+          model: record.model,
+          price: record.price,
+          currency: record.currency,
+          year: record.year,
+          mileage_km: record.mileage_km,
+          city: record.city,
+          color: record.color,
+          transmission: record.transmission,
+          drive: record.drive,
+          engine: record.engine,
+          fuel_type: record.fuel_type,
+          horsepower: record.horsepower ? Number(record.horsepower) : null,
+          condition: record.condition,
+          phone: record.phone,
+          seller_type: record.seller_type,
+          status: "published",
+          is_premium: record.premium,
+          image_urls: record.image_urls,
+          video_url: record.video_url || null,
+          description: record.description
+        };
+        const retry = await supabaseClient.from("cars").upsert(cleanPayload);
+        if (retry.error) throw new Error(retry.error.message);
       }
       await loadData({ silent: true });
     } else {
-      await dbPut(payload);
-      await loadData({ silent: true });
+      await dbPut(record);
+      const idx = cars.findIndex(x => x.id === itemId);
+      if(idx >= 0) cars[idx] = normalizeCar(record);
+      else cars.unshift(normalizeCar(record));
+      updatePromoStats();
+      renderCatalogShowcase();
+      saveCarsCache(cars);
     }
 
     hideForm();
     renderCars();
     renderVideos();
-    alert(editingId ? "Elan yeniləndi!" : "Elan uğurla yerləşdirildi!");
+    alert("Elan uğurla yadda saxlanıldı!");
   } catch (err) {
     console.error(err);
-    alert("Xəta baş verdi: " + (err?.message || "yenidən cəhd edin"));
+    alert("Elan yadda saxlanarkən xəta baş verdi: " + (err?.message || err));
   } finally {
     submitBtn.disabled = false;
-    submitBtn.textContent = originalBtnText;
   }
 });
+
+function setAuthModalMode(mode){
+  authModalMode = (mode === "register") ? "register" : "login";
+  openProfile(authModalMode);
+}
+
+function openProfile(preferredMode = null){
+  if (preferredMode === "login" || preferredMode === "register") {
+    authModalMode = preferredMode;
+  }
+  const box=document.getElementById("profileContent");
+  if(!currentUser){
+    const isRegister = authModalMode === "register";
+    box.innerHTML=`
+      <div class="auth-mode-switch">
+        <button type="button" class="auth-mode-btn ${!isRegister ? "active" : ""}" onclick="setAuthModalMode('login')">🔑 Daxil ol</button>
+        <button type="button" class="auth-mode-btn ${isRegister ? "active" : ""}" onclick="setAuthModalMode('register')">📝 Qeydiyyat</button>
+      </div>
+
+      ${!isRegister ? `
+        <div class="notice" style="margin-bottom:10px">
+          <b>Daxil ol:</b> Müştəri telefon nömrənizi və şifrənizi yazaraq hesabınıza daxil olun. Hər müştərinin unikal ID kodu var və hesabınız şifrə ilə qorunur.
+        </div>
+        <form id="loginForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label>Müştəri telefon nömrəsi *</label>
+              <input id="loginPhone" type="tel" required placeholder="+994 50 123 45 67">
+            </div>
+            <div class="field full">
+              <label>Şifrə *</label>
+              <input id="loginPassword" type="password" required placeholder="Şifrənizi daxil edin">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn red" type="submit">Daxil ol</button>
+            <button type="button" class="btn white-btn" onclick="setAuthModalMode('register')">Qeydiyyatdan keç</button>
+          </div>
+        </form>
+      ` : `
+        <div class="notice" style="margin-bottom:10px">
+          <b>Qeydiyyat:</b> Ad və soyadınızı, telefon nömrənizi və şifrənizi yazın. Sistem sizə avtomatik unikal <b>Müştəri ID kodu</b> təyin edəcək.
+        </div>
+        <form id="registerForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label>Ad və soyad *</label>
+              <input id="regFullName" type="text" required placeholder="Məs: Orxan Məmmədov">
+            </div>
+            <div class="field full">
+              <label>Telefon nömrəsi *</label>
+              <input id="regPhone" type="tel" required placeholder="+994 50 123 45 67">
+            </div>
+            <div class="field full">
+              <label>Şifrə (ən azı 4 simvol) *</label>
+              <input id="regPassword" type="password" minlength="4" required placeholder="Şifrə yaradın">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn red" type="submit">Qeydiyyat et</button>
+            <button type="button" class="btn white-btn" onclick="setAuthModalMode('login')">Artıq hesabım var</button>
+          </div>
+        </form>
+      `}
+    `;
+    document.getElementById("profileModal").style.display="flex";
+
+    const loginFormEl = document.getElementById("loginForm");
+    if(loginFormEl){
+      loginFormEl.addEventListener("submit", async e=>{
+        e.preventDefault();
+        const rawPhone = document.getElementById("loginPhone").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        const digits = normalizePhoneDigits(rawPhone);
+        if(digits.length < 7){ alert("Düzgün müştəri telefon nömrəsi daxil edin."); return; }
+        if(!password || password.length < 4){ alert("Şifrənizi daxil edin (ən azı 4 simvol)."); return; }
+
+        const passHash = hashPasswordSimple(password);
+        const accounts = getStoredCustomerAccounts();
+        const existingAcc = accounts[digits];
+
+        if(existingAcc){
+          if(existingAcc.passwordHash !== passHash){
+            alert("Telefon nömrəsi və ya şifrə yanlışdır! Başqasının hesabına giriş məhdudlaşdırılıb.");
+            return;
+          }
+          currentUser = {
+            id: existingAcc.id,
+            customerCode: existingAcc.customerCode,
+            fullName: existingAcc.fullName,
+            phone: existingAcc.phone || rawPhone,
+            isSalon: Boolean(existingAcc.isSalon),
+            salonName: existingAcc.salonName || ""
+          };
+          localStorage.setItem("carvexUser", JSON.stringify(currentUser));
+          openProfile();
+          return;
+        }
+
+        if(supabaseClient){
+          try {
+            const authEmail = phoneToAuthEmail(rawPhone);
+            const { data, error } = await supabaseClient.auth.signInWithPassword({ email: authEmail, password });
+            if(!error && data?.user){
+              const code = buildCustomerIdCode(digits);
+              currentUser = {
+                id: data.user.id,
+                customerCode: code,
+                fullName: data.user.user_metadata?.full_name || ("Müştəri " + digits.slice(-4)),
+                phone: rawPhone,
+                isSalon: false,
+                salonName: ""
+              };
+              accounts[digits] = {
+                id: currentUser.id,
+                customerCode: currentUser.customerCode,
+                fullName: currentUser.fullName,
+                phone: currentUser.phone,
+                passwordHash: passHash,
+                isSalon: false,
+                salonName: ""
+              };
+              saveStoredCustomerAccounts(accounts);
+              localStorage.setItem("carvexUser", JSON.stringify(currentUser));
+              openProfile();
+              return;
+            }
+          } catch (err) {}
+        }
+
+        alert("Bu nömrə ilə qeydiyyat tapılmadı və ya şifrə yanlışdır. Əvvəlcə «Qeydiyyat» bölməsindən qeydiyyatdan keçin.");
+      });
+    }
+
+    const registerFormEl = document.getElementById("registerForm");
+    if(registerFormEl){
+      registerFormEl.addEventListener("submit", async e=>{
+        e.preventDefault();
+        const fullName = document.getElementById("regFullName").value.trim();
+        const rawPhone = document.getElementById("regPhone").value.trim();
+        const password = document.getElementById("regPassword").value;
+        const digits = normalizePhoneDigits(rawPhone);
+
+        if(fullName.length < 2){ alert("Zəhmət olmasa ad və soyadınızı yazın."); return; }
+        if(digits.length < 7){ alert("Düzgün telefon nömrəsi daxil edin."); return; }
+        if(!password || password.length < 4){ alert("Şifrə ən azı 4 simvoldan ibarət olmalıdır."); return; }
+
+        const accounts = getStoredCustomerAccounts();
+        if(accounts[digits]){
+          alert("Bu telefon nömrəsi ilə artıq hesab qeydiyyatdan keçib! «Daxil ol» bölməsindən nömrə və şifrə ilə daxil olun.");
+          setAuthModalMode("login");
+          return;
+        }
+
+        const passHash = hashPasswordSimple(password);
+        const customerCode = buildCustomerIdCode(digits);
+        let userId = generateUUID();
+
+        if(supabaseClient){
+          try {
+            const authEmail = phoneToAuthEmail(rawPhone);
+            const { data, error } = await supabaseClient.auth.signUp({
+              email: authEmail,
+              password,
+              options: { data: { full_name: fullName, phone: rawPhone, customer_code: customerCode } }
+            });
+            if(!error && data?.user?.id){
+              userId = data.user.id;
+            }
+          } catch (err) {}
+        }
+
+        currentUser = {
+          id: userId,
+          customerCode,
+          fullName,
+          phone: rawPhone,
+          isSalon: false,
+          salonName: ""
+        };
+        accounts[digits] = {
+          id: userId,
+          customerCode,
+          fullName,
+          phone: rawPhone,
+          passwordHash: passHash,
+          isSalon: false,
+          salonName: ""
+        };
+        saveStoredCustomerAccounts(accounts);
+        localStorage.setItem("carvexUser", JSON.stringify(currentUser));
+        alert(`Qeydiyyat tamamlandı! Unikal Müştəri ID kodunuz: ${customerCode}`);
+        openProfile();
+      });
+    }
+    return;
+  }
+
+  const customerCode = currentUser.customerCode || buildCustomerIdCode(normalizePhoneDigits(currentUser.phone || currentUser.id));
+  const myCars=cars.filter(c=>isListingOwnedByCurrentUser(c));
+  const totalViews = myCars.reduce((sum, x) => sum + Number(x.views || 0), 0);
+  const promoCount = myCars.filter(x => x.vip || x.premium).length;
+  const initials = (currentUser.fullName || "M").trim().slice(0,2).toUpperCase();
+  const accountRank = myCars.length >= 5 ? "Peşəkar Satıcı" : (myCars.length >= 1 ? "Aktiv İstifadəçi" : "Yeni Üzv");
+
+  box.innerHTML=`
+    <div class="profile-hero-card">
+      <div class="profile-hero-top">
+        <div class="profile-user-meta">
+          <div class="profile-avatar">${escapeHTML(initials)}</div>
+          <div>
+            <div style="font-size:16px;font-weight:800">${escapeHTML(currentUser.fullName || "Müştəri")}</div>
+            <div style="font-size:12px;color:#cbd5e1">📞 ${escapeHTML(currentUser.phone || "")}</div>
+            <div class="customer-id-pill">🆔 Müştəri ID: ${escapeHTML(customerCode)}</div>
+            <div class="profile-rank-badge">🏅 ${accountRank}</div>
+          </div>
+        </div>
+        <button class="btn red" onclick="closeProfile();openForm()">+ Yeni elan</button>
+      </div>
+      <div class="profile-stats-grid">
+        <div class="profile-stat-box"><strong>${myCars.length}</strong><span>Elanlarım</span></div>
+        <div class="profile-stat-box"><strong>${totalViews.toLocaleString("az-AZ")}</strong><span>Ümumi baxış</span></div>
+        <div class="profile-stat-box"><strong>${promoCount}</strong><span>VIP / Premium</span></div>
+      </div>
+    </div>
+    <div class="tabbar" id="profileTabs">
+      <button class="active" onclick="switchTab(0)">Elanlarım (${myCars.length})</button>
+      <button onclick="switchTab(1)">Seçilmişlər (${favorites.length})</button>
+      <button onclick="switchTab(2)">Mesajlar (${messages.length})</button>
+      <button onclick="switchTab(3)">Bildirişlər (${searchAlerts.length})</button>
+      <button onclick="switchTab(4)">Tənzimləmələr</button>
+    </div>
+    <div id="tabBody"></div>
+    <button class="btn logout-btn" onclick="logout()">Hesabdan çıx</button>
+  `;
+  switchTab(0);
+  document.getElementById("profileModal").style.display="flex";
+}
+
+function renderMyListingsTab(){
+  const myCars=cars.filter(c=>isListingOwnedByCurrentUser(c));
+  if(!myCars.length){
+    return '<div class="empty"><h3>Sizin hələ elanınız yoxdur</h3><p>İlk elanınızı yerləşdirmək üçün yuxarıdakı "+ Yeni elan" düyməsinə basın.</p></div>';
+  }
+  return myCars.map(c=>{
+    const thumb = c.photos?.[0] || FALLBACK_CAR_IMG;
+    const promoBadges = `${c.premium?'<span class="premium">⭐ PREMIUM (5 AZN)</span> ':""}${c.vip?'<span class="vip-badge">👑 VIP (2 AZN)</span> ':""}${isUrgentListing(c)?'<span class="urgent-badge">🔥 Təcili</span>':""}`;
+    const title = getListingDisplayTitle(c);
+    return `
+      <div class="my-listing-card">
+        <div class="my-listing-left">
+          <img class="my-listing-thumb" src="${escapeHTML(thumb)}" loading="lazy" alt="${escapeHTML(title)}">
+          <div style="min-width:0">
+            <div class="my-listing-title">${escapeHTML(title)}</div>
+            <div class="my-listing-price">${money(c)}</div>
+            <div class="my-listing-sub">
+              <span>#${escapeHTML(c.listingNo)}</span>
+              <span>📍 ${escapeHTML(c.city || "Bakı")}</span>
+              <span>👁 ${Number(c.views||0)}</span>
+              ${promoBadges}
+            </div>
+          </div>
+        </div>
+        <div class="my-listing-actions">
+          <button class="btn navy-btn" onclick="openBoostModal('${escapeHTML(c.id)}')">🚀 İrəli çək</button>
+          <button class="btn white-btn" onclick="openPosterModal('${escapeHTML(c.id)}')">📲 Poster</button>
+          <button class="btn white-btn" onclick="editCar('${escapeHTML(c.id)}')">Redaktə</button>
+          <button class="btn red" onclick="deleteCar('${escapeHTML(c.id)}')">Sil</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderNotifications(){
+  if(!searchAlerts.length){
+    return '<div class="empty"><h3>Aktiv axtarış və qiymət bildirişi yoxdur</h3><p>Axtarış zamanı «🔔 Bu axtarışa / qiymət düşməsinə abunə ol» düyməsi ilə abunə ola bilərsiniz.</p></div>';
+  }
+  return searchAlerts.map(a => {
+    const newMatches = cars.filter(c => {
+      if(a.cat && c.listingKind !== a.cat) return false;
+      if(a.brand && !String(c.brand||"").toLowerCase().includes(a.brand.toLowerCase())) return false;
+      if(a.maxPrice && Number(c.price || 0) > Number(a.maxPrice)) return false;
+      if(a.query){
+        const hay = `${c.title||""} ${c.brand||""} ${c.model||""} ${c.partTitle||""} ${c.catalogTitle||""}`.toLowerCase();
+        if(!hay.includes(a.query.toLowerCase())) return false;
+      }
+      return true;
+    }).length;
+
+    return `
+      <div class="alert-item">
+        <div>
+          <b>🔔 ${escapeHTML(a.summary)}</b>
+          <div class="muted">Tarix: ${escapeHTML(a.createdAt)} · Uyğun elan sayı: <b>${newMatches}</b></div>
+        </div>
+        <button type="button" class="btn white-btn" style="padding:5px 9px;font-size:11px" onclick="removeAlert('${escapeHTML(a.id)}')">Sil</button>
+      </div>
+    `;
+  }).join("");
+}
+
+function switchTab(i){
+  document.querySelectorAll("#profileTabs button").forEach((b,idx)=>b.classList.toggle("active",idx===i));
+  const body=document.getElementById("tabBody");
+  if(i===0)body.innerHTML=renderMyListingsTab();
+  else if(i===1){
+    const favCars=cars.filter(c=>favorites.includes(c.id));
+    body.innerHTML=favCars.length?favCars.map(c=>`<div class="my-listing-card"><div class="my-listing-left"><img class="my-listing-thumb" src="${escapeHTML(c.photos?.[0]||FALLBACK_CAR_IMG)}" loading="lazy" alt=""><div><div class="my-listing-title">${escapeHTML(getListingDisplayTitle(c))}</div><div class="my-listing-price">${money(c)}</div><div class="my-listing-sub"><span>📍 ${escapeHTML(c.city)}</span><span>#${escapeHTML(c.listingNo)}</span></div></div></div><div class="my-listing-actions"><button class="btn navy-btn" onclick="closeProfile();showDetails('${escapeHTML(c.id)}')">Bax</button><button class="btn white-btn" onclick="toggleFavorite('${escapeHTML(c.id)}');switchTab(1)">Çıxar</button></div></div>`).join(""):'<p class="muted">Seçilmiş elan yoxdur.</p>';
+  } else if(i===2)body.innerHTML=messages.length?messages.map(m=>`<div class="msg-item"><b>${escapeHTML(m.topic)}</b> (${escapeHTML(m.time)})<br>${escapeHTML(m.text)}</div>`).join(""): '<p class="muted">Mesaj yoxdur.</p>';
+  else if(i===3)body.innerHTML=renderNotifications();
+  else {
+    const customerCode = currentUser?.customerCode || buildCustomerIdCode(normalizePhoneDigits(currentUser?.phone || currentUser?.id));
+    body.innerHTML=`
+      <form id="accForm" class="account-settings-box">
+        <div class="muted" style="margin-bottom:8px">🆔 Unikal Müştəri ID: <b>${escapeHTML(customerCode)}</b></div>
+        <div class="form-grid">
+          <div class="field"><label>Ad və soyad</label><input id="accName" value="${escapeHTML(currentUser.fullName||"")}" required></div>
+          <div class="field"><label>Telefon</label><input id="accPhone" value="${escapeHTML(currentUser.phone||"")}" required></div>
+          <div class="field"><label>Salon adı</label><input id="accSalon" value="${escapeHTML(currentUser.salonName||"")}"></div>
+          <div class="field" style="display:flex;align-items:flex-end"><label class="chip"><input type="checkbox" id="accIsSalon" ${currentUser.isSalon?"checked":""}> Avtosalon hesabı</label></div>
+        </div>
+        <div class="form-actions"><button class="btn red" type="submit">Yadda saxla</button></div>
+      </form>
+    `;
+    document.getElementById("accForm").addEventListener("submit",e=>{
+      e.preventDefault();
+      const oldDigits = normalizePhoneDigits(currentUser.phone || "");
+      const newPhone = document.getElementById("accPhone").value.trim();
+      const newDigits = normalizePhoneDigits(newPhone);
+      currentUser={
+        ...currentUser,
+        customerCode: currentUser.customerCode || buildCustomerIdCode(newDigits || oldDigits),
+        fullName:document.getElementById("accName").value.trim(),
+        phone:newPhone,
+        salonName:document.getElementById("accSalon").value.trim(),
+        isSalon:document.getElementById("accIsSalon").checked
+      };
+      localStorage.setItem("carvexUser",JSON.stringify(currentUser));
+      const accounts = getStoredCustomerAccounts();
+      const key = newDigits || oldDigits;
+      if(key && accounts[key]){
+        accounts[key] = { ...accounts[key], fullName: currentUser.fullName, phone: currentUser.phone, salonName: currentUser.salonName, isSalon: currentUser.isSalon };
+        saveStoredCustomerAccounts(accounts);
+      }
+      alert("Hesab məlumatları yadda saxlanıldı.");
+      openProfile();
+    });
+  }
+}
+
+function openBoostModal(id){
+  const c=cars.find(x=>x.id===id);
+  if(!c)return;
+  if(!isListingOwnedByCurrentUser(c)){
+    alert("Bu elan sizin müştəri ID-nizə məxsus deyil.");
+    return;
+  }
+  pendingBoostCarId = id;
+  document.getElementById("boostModalBody").innerHTML=`
+    <p style="margin-top:0"><b>${escapeHTML(getListingDisplayTitle(c))}</b> · ${money(c)} · #${escapeHTML(c.listingNo)}</p>
+    <div class="muted">İrəli çəkmə paketini seçin:</div>
+    <div class="boost-choice-grid">
+      <div class="boost-choice-card vip-card">
+        <div><b>👑 VIP elan</b><div class="muted">Yuxarı sıralama və VIP nişanı</div></div>
+        <button type="button" class="btn navy-btn" onclick="startBoostPayment('vip')">2 AZN ödə</button>
+      </div>
+      <div class="boost-choice-card prem-card">
+        <div><b>⭐ Premium elan</b><div class="muted">Ən üst prioritet və Premium nişanı</div></div>
+        <button type="button" class="btn red" onclick="startBoostPayment('premium')">5 AZN ödə</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("boostModal").style.display="flex";
+}
+
+function closeBoostModal(){
+  document.getElementById("boostModal").style.display="none";
+  pendingBoostCarId = null;
+}
+
+function startBoostPayment(tier){
+  const carId = pendingBoostCarId;
+  if(!carId) return;
+  openCardPaymentModal(tier, async (paidTier) => {
+    const c = cars.find(x => x.id === carId);
+    if(!c || !isListingOwnedByCurrentUser(c)) return;
+    const isPrem = paidTier === "premium";
+    c.premium = isPrem;
+    c.is_premium = isPrem;
+    c.vip = !isPrem;
+    c.date = Date.now();
+    if(supabaseClient){
+      await supabaseClient.from("cars").update({ vip: c.vip, premium: c.premium, is_premium: c.is_premium }).eq("id", c.id);
+      await loadData({ silent: true });
+    } else {
+      await dbPut(c);
+      saveCarsCache(cars);
+    }
+    updatePromoStats();
+    renderCars();
+    closeBoostModal();
+    if(document.getElementById("profileModal").style.display === "flex") switchTab(0);
+    alert(`${isPrem ? "Premium (5 AZN)" : "VIP (2 AZN)"} statusu aktivləşdirildi və elan irəli çəkildi!`);
+  });
+}
 
 function editCar(id){
   const c=cars.find(x=>x.id===id);
   if(!c)return;
   if(!isListingOwnedByCurrentUser(c)){
-    alert("Bu elan başqa şəxsi ID-yə məxsusdur və yalnız sahibi tərəfindən redaktə edilə bilər.");
+    alert("Bu elan başqa müştəri ID-sinə məxsusdur və redaktə edilə bilməz.");
     return;
   }
-  openForm();
   editingId=id;
-  document.getElementById("formModalTitle").textContent = "Elanı redaktə et";
   paidPackages = { vip: Boolean(c.vip), premium: Boolean(c.premium) };
-  updatePaidStatusNote();
-
-  const kind = detectListingKind(c);
-  document.getElementById("listingKind").value = kind;
+  pendingPaymentTier = null;
+  closeProfile();
+  document.getElementById("formModalTitle").textContent = "Elanı redaktə et";
+  document.getElementById("listingKind").value = c.listingKind || "car";
   toggleListingKindFields(c.catalogExtra || {});
-
-  if(kind === "part"){
-    document.getElementById("partCategory").value = c.partCategory || "";
-    document.getElementById("partTitle").value = c.partTitle || "";
-    document.getElementById("partCondition").value = c.partCondition || "";
-  }
-  if(FLEX_TITLE_KINDS.includes(kind)){
-    document.getElementById("catalogItemTitle").value = c.catalogTitle || c.title || "";
-    document.getElementById("catalogSubcat").value = c.catalogSubcat || "";
-    document.getElementById("catalogCondition").value = c.catalogCondition || "";
-  }
-
+  document.getElementById("partCategory").value = c.partCategory || "";
+  document.getElementById("partTitle").value = c.partTitle || "";
+  document.getElementById("partCondition").value = c.partCondition || "";
+  document.getElementById("catalogItemTitle").value = c.catalogTitle || c.title || "";
+  document.getElementById("catalogSubcat").value = c.catalogSubcat || "";
+  document.getElementById("catalogCondition").value = c.catalogCondition || "";
   document.getElementById("brand").value=c.brand||"";
-  updateModelSelect("model", c.brand || "", "Model seçin", c.model || "");
+  updateModelSelect("model", c.brand||"", "Model seçin", c.model||"");
+  document.getElementById("model").value=c.model||"";
   document.getElementById("price").value=c.price;
   document.getElementById("currency").value=c.currency||"AZN";
-  document.getElementById("isUrgent").checked=Boolean(c.urgent);
   document.getElementById("year").value=c.year||"";
   document.getElementById("mileage").value=c.mileage||"";
   document.getElementById("city").value=c.city||"";
@@ -4096,328 +4474,63 @@ function editCar(id){
   document.getElementById("phone").value=c.phone||"";
   document.getElementById("sellerType").value=c.sellerType||"Şəxsi";
   document.getElementById("creditRate").value=c.creditRate||"";
+  document.getElementById("isUrgent").checked=Boolean(c.urgent);
   document.getElementById("allowBarter").checked=Boolean(c.barter);
   document.getElementById("allowCredit").checked=Boolean(c.credit);
   document.getElementById("description").value=c.description||"";
   document.getElementById("isVip").checked=Boolean(c.vip);
   document.getElementById("isPremium").checked=Boolean(c.premium);
+  updatePaidStatusNote();
   document.querySelectorAll('input[name="equipment"]').forEach(x=>x.checked=(c.equipment||[]).includes(x.value));
-  document.getElementById("submitCar").textContent="Yadda saxla";
-  closeProfile();
+  document.getElementById("submitCar").textContent="Dəyişiklikləri yadda saxla";
+  document.getElementById("formModal").style.display="flex";
 }
 
 async function deleteCar(id){
-  const target = cars.find(x => x.id === id);
+  const target = cars.find(c => c.id === id);
   if(!target || !isListingOwnedByCurrentUser(target)){
-    alert("Bu elan başqa şəxsi ID-yə məxsusdur və yalnız sahibi tərəfindən silinə bilər.");
+    alert("Bu elanı silmək icazəniz yoxdur.");
     return;
   }
-  if(!confirm("Elanı silmək istəyirsiniz?"))return;
+  if(!confirm("Bu elanı silmək istədiyinizə əminsiniz?"))return;
   if (supabaseClient) {
-    const { error } = await supabaseClient.from("cars").delete().eq("id", id).eq("user_id", currentUser.id);
-    if (error) { alert("Elan bazadan silinə bilmədi: " + error.message); return; }
+    const { error } = await supabaseClient.from("cars").delete().eq("id", id);
+    if (error) { alert("Silinmə zamanı xəta baş verdi: " + error.message); return; }
+    await loadData({ silent: true });
+  } else {
+    await dbDelete(id);
+    cars = cars.filter(x => x.id !== id);
+    updatePromoStats();
+    renderCatalogShowcase();
+    saveCarsCache(cars);
   }
-  await dbDelete(id).catch(()=>{});
-  cars=cars.filter(x=>x.id!==id);
-  favorites=favorites.filter(x=>x!==id);
-  compareIds=compareIds.filter(x=>x!==id);
-  saveCarsCache(cars);
-  saveFavorites();
-  updateFavoriteCount();
-  updateCompareCount();
-  updatePromoStats();
-  renderCatalogShowcase();
   renderCars();
   renderVideos();
-  openProfile();
+  if(document.getElementById("profileModal").style.display==="flex")openProfile();
 }
 
-function closeBoostModal(){
-  pendingBoostCarId = null;
-  const m = document.getElementById("boostModal");
-  if(m) m.style.display = "none";
-}
-
-function openBoostModal(carId){
-  const c = cars.find(x => x.id === carId);
-  if(!c) return;
-  if(!isListingOwnedByCurrentUser(c)){
-    alert("Yalnız öz şəxsi ID-nizə aid elanı irəli çəkə bilərsiniz.");
-    return;
-  }
-  pendingBoostCarId = carId;
-  const body = document.getElementById("boostModalBody");
-  body.innerHTML = `
-    <p class="muted" style="margin-top:0">Elan: <b>${escapeHTML(getListingDisplayTitle(c))}</b> (#${escapeHTML(c.listingNo)})</p>
-    <div class="boost-choice-grid">
-      <div class="boost-choice-card vip-card">
-        <div>
-          <b>👑 VIP status (2 AZN)</b>
-          <div class="muted">Elan axtarışda önə çəkilir və VIP nişanı alır</div>
-        </div>
-        <button type="button" class="btn navy-btn" onclick="startBoostPayment('${escapeHTML(c.id)}', 'vip')">2 AZN ödə</button>
-      </div>
-      <div class="boost-choice-card prem-card">
-        <div>
-          <b>⭐ Premium status (5 AZN)</b>
-          <div class="muted">Ən üst prioritet sıralama və xüsusi Premium nişanı</div>
-        </div>
-        <button type="button" class="btn red" onclick="startBoostPayment('${escapeHTML(c.id)}', 'premium')">5 AZN ödə</button>
-      </div>
-    </div>
-  `;
-  document.getElementById("boostModal").style.display = "flex";
-}
-
-function startBoostPayment(carId, tier){
-  openCardPaymentModal(tier, async (paidTier) => {
-    await applyBoostToListing(carId, paidTier);
-    closeBoostModal();
-  });
-}
-
-async function applyBoostToListing(carId, tier){
-  const target = cars.find(x => x.id === carId);
-  if(!target) return;
-  if(!isListingOwnedByCurrentUser(target)){
-    alert("Yalnız öz şəxsi ID-nizə aid elanı irəli çəkə bilərsiniz.");
-    return;
-  }
-  target.vip = tier === "vip" ? true : Boolean(target.vip);
-  target.premium = tier === "premium" ? true : Boolean(target.premium);
-  target.is_premium = target.premium;
-  target.date = Date.now();
-
-  if (supabaseClient) {
-    await supabaseClient.from("cars").update({
-      vip: target.vip,
-      premium: target.premium,
-      is_premium: target.is_premium,
-      date: target.date
-    }).eq("id", target.id).eq("user_id", currentUser.id);
-  }
-  await dbPut(target).catch(()=>{});
-  saveCarsCache(cars);
-  updatePromoStats();
-  renderCars();
-  renderProfile();
-  alert(`${tier === "vip" ? "👑 VIP (2 AZN)" : "⭐ Premium (5 AZN)"} statusu aktivləşdirildi və elan yuxarı qalxdı!`);
-}
-
-function openProfile(){
-  renderProfile();
-  document.getElementById("profileModal").style.display="flex";
-}
-
-function getSellerRankInfo(myCount){
-  if(myCount >= 10) return "🏆 Ekspert Satıcı";
-  if(myCount >= 3) return "⚡ Etibarlı Satıcı";
-  return "🌱 Yeni Satıcı";
-}
-
-function renderProfile(){
-  const box=document.getElementById("profileContent");
-  if(!currentUser){
-    box.innerHTML=`
-      <p class="muted">Telefon nömrənizlə şəxsi kabinetə daxil olun. Hər istifadəçi unikal ID ilə qorunur və elanlar yalnız həmin ID-yə məxsus olduqda idarə edilir.</p>
-      <div class="field"><label>Telefon nömrəsi</label><input id="loginPhone" type="tel" placeholder="+994 50 123 45 67"></div>
-      <div class="profile-row"><button class="btn red" onclick="loginUser()">Daxil ol</button></div>
-    `;
-    return;
-  }
-
-  const my=cars.filter(c => isListingOwnedByCurrentUser(c));
-  const totalViews = my.reduce((sum, c) => sum + Number(c.views || 0), 0);
-  const rankLabel = getSellerRankInfo(my.length);
-  const displayPhone = currentUser.phone || "Qeyd edilməyib";
-  const initialChar = (String(displayPhone).replace(/\D/g, "").slice(-1) || "C").toUpperCase();
-
-  box.innerHTML=`
-    <div class="profile-hero-card">
-      <div class="profile-hero-top">
-        <div class="profile-user-meta">
-          <div class="profile-avatar">${escapeHTML(initialChar)}</div>
-          <div>
-            <div style="font-size:16px;font-weight:800">${escapeHTML(displayPhone)}</div>
-            <div class="muted" style="color:#cbd5e1;font-size:11px">Şəxsi ID: ${escapeHTML(currentUser.id)}</div>
-            <div class="profile-rank-badge">${rankLabel}</div>
-          </div>
-        </div>
-        <button class="btn red" onclick="closeProfile();openForm()">+ Yeni elan</button>
-      </div>
-      <div class="profile-stats-grid">
-        <div class="profile-stat-box"><strong>${my.length}</strong><span>Aktiv elan</span></div>
-        <div class="profile-stat-box"><strong>${totalViews.toLocaleString("az-AZ")}</strong><span>Ümumi baxış</span></div>
-        <div class="profile-stat-box"><strong>${favorites.length}</strong><span>Seçilmiş</span></div>
-      </div>
-    </div>
-
-    <div class="tabbar" id="profileTabs">
-      <button type="button" class="active" onclick="switchProfileTab('listings', this)">Elanlarım (${my.length})</button>
-      <button type="button" onclick="switchProfileTab('saved', this)">Seçilmişlər (${favorites.length})</button>
-      <button type="button" onclick="switchProfileTab('alerts', this)">Bildirişlər (${searchAlerts.length})</button>
-      <button type="button" onclick="switchProfileTab('settings', this)">Hesab</button>
-    </div>
-
-    <div id="profileTabBody"></div>
-    <button class="btn logout-btn" onclick="logoutUser()">Hesabdan çıx</button>
-  `;
-  switchProfileTab("listings");
-}
-
-function switchProfileTab(tabName, btnEl = null){
-  const tabsWrap = document.getElementById("profileTabs");
-  if(tabsWrap){
-    tabsWrap.querySelectorAll("button").forEach(b => b.classList.remove("active"));
-    if(btnEl) btnEl.classList.add("active");
-    else {
-      const idxMap = { listings: 0, saved: 1, alerts: 2, settings: 3 };
-      const targetBtn = tabsWrap.querySelectorAll("button")[idxMap[tabName] ?? 0];
-      if(targetBtn) targetBtn.classList.add("active");
-    }
-  }
-  const body = document.getElementById("profileTabBody");
-  if(!body) return;
-
-  if(tabName === "saved"){
-    const favCars = cars.filter(c => favorites.includes(c.id));
-    if(!favCars.length){
-      body.innerHTML = '<p class="muted">Seçilmiş elanınız yoxdur.</p>';
-      return;
-    }
-    body.innerHTML = favCars.map(c => `
-      <div class="my-listing-card">
-        <div class="my-listing-left">
-          <img class="my-listing-thumb" src="${escapeHTML(c.photos?.[0]||FALLBACK_CAR_IMG)}" loading="lazy" alt="">
-          <div>
-            <div class="my-listing-title">${escapeHTML(getListingDisplayTitle(c))}</div>
-            <div class="my-listing-price">${money(c)}</div>
-            <div class="my-listing-sub"><span>📍 ${escapeHTML(c.city)}</span><span>👁 ${Number(c.views||0)}</span></div>
-          </div>
-        </div>
-        <div class="my-listing-actions">
-          <button class="btn white-btn" style="padding:6px 10px;font-size:11px" onclick="closeProfile();showDetails('${escapeHTML(c.id)}')">Bax</button>
-          <button class="btn white-btn" style="padding:6px 10px;font-size:11px" onclick="toggleFavorite('${escapeHTML(c.id)}');switchProfileTab('saved')">Sil</button>
-        </div>
-      </div>
-    `).join("");
-    return;
-  }
-
-  if(tabName === "alerts"){
-    if(!searchAlerts.length){
-      body.innerHTML = '<p class="muted">Aktiv axtarış abunəliyiniz yoxdur. Axtarış zamanı «🔔 Bu axtarışa abunə ol» düyməsinə basa bilərsiniz.</p>';
-      return;
-    }
-    body.innerHTML = searchAlerts.map(a => `
-      <div class="alert-item">
-        <div>
-          <b>🔔 ${escapeHTML(a.summary)}</b>
-          <div class="muted" style="font-size:11px">Tarix: ${escapeHTML(a.createdAt)}</div>
-        </div>
-        <button type="button" class="btn white-btn" style="padding:5px 9px;font-size:11px" onclick="removeAlert('${escapeHTML(a.id)}');switchProfileTab('alerts')">Sil</button>
-      </div>
-    `).join("");
-    return;
-  }
-
-  if(tabName === "settings"){
-    body.innerHTML = `
-      <div class="account-settings-box">
-        <div class="field" style="margin-bottom:10px">
-          <label>Əlaqə telefon nömrəsi</label>
-          <input id="profilePhoneEdit" type="tel" value="${escapeHTML(currentUser?.phone || "")}" placeholder="+994 50 123 45 67">
-        </div>
-        <div class="muted" style="margin-bottom:10px">Şəxsi ID: <b>${escapeHTML(currentUser?.id || "")}</b></div>
-        <button type="button" class="btn red" onclick="saveAccountPhone()">Yadda saxla</button>
-      </div>
-    `;
-    return;
-  }
-
-  const my = cars.filter(c => isListingOwnedByCurrentUser(c));
-  if(!my.length){
-    body.innerHTML = '<p class="muted">Sizin şəxsi ID-nizə aid elan hələ yoxdur.</p>';
-    return;
-  }
-  body.innerHTML = my.map(c=>`
-    <div class="my-listing-card">
-      <div class="my-listing-left">
-        <img class="my-listing-thumb" src="${escapeHTML(c.photos?.[0]||FALLBACK_CAR_IMG)}" loading="lazy" alt="">
-        <div>
-          <div class="my-listing-title">${escapeHTML(getListingDisplayTitle(c))}</div>
-          <div class="my-listing-price">${money(c)}</div>
-          <div class="my-listing-sub">
-            <span>📍 ${escapeHTML(c.city)}</span>
-            <span>👁 ${Number(c.views||0)}</span>
-            ${c.premium ? '<span class="premium">⭐ PREMIUM</span>' : ""}
-            ${c.vip ? '<span class="vip-badge">👑 VIP</span>' : ""}
-            ${isUrgentListing(c) ? '<span class="urgent-badge">🔥 Təcili</span>' : ""}
-          </div>
-        </div>
-      </div>
-      <div class="my-listing-actions">
-        <button class="btn emerald-btn" style="padding:6px 10px;font-size:11px" onclick="openBoostModal('${escapeHTML(c.id)}')">🚀 İrəli çək</button>
-        <button class="btn white-btn" style="padding:6px 10px;font-size:11px" onclick="editCar('${escapeHTML(c.id)}')">Redaktə</button>
-        <button class="btn white-btn" style="padding:6px 10px;font-size:11px" onclick="deleteCar('${escapeHTML(c.id)}')">Sil</button>
-      </div>
-    </div>
-  `).join("");
-}
-
-function saveAccountPhone(){
-  const inp = document.getElementById("profilePhoneEdit");
-  if(!inp || !currentUser) return;
-  const val = inp.value.trim();
-  if(!val){ alert("Telefon nömrəsini daxil edin."); return; }
-  currentUser.phone = val;
-  localStorage.setItem("carvexUser", JSON.stringify(currentUser));
-  renderProfile();
-  alert("Telefon nömrəsi yeniləndi.");
-}
-
-async function loginUser(){
-  const p=document.getElementById("loginPhone").value.trim();
-  if(!p){alert("Telefon nömrəsini daxil edin.");return;}
-  if (supabaseClient) {
-    const authRes = await ensureAuthForListing(p);
-    if (authRes.error) { alert(authRes.error); return; }
-    localStorage.setItem("carvexUser", JSON.stringify(currentUser));
-    renderProfile();
-    return;
-  }
-  currentUser={ id: generateUUID(), phone:p };
-  localStorage.setItem("carvexUser",JSON.stringify(currentUser));
-  renderProfile();
-}
-
-async function logoutUser(){
-  if (supabaseClient) await supabaseClient.auth.signOut().catch(()=>{});
+function logout(){
   currentUser=null;
   localStorage.removeItem("carvexUser");
-  renderProfile();
+  if(supabaseClient) supabaseClient.auth.signOut().catch(()=>{});
+  openProfile("login");
 }
 
 function openMessages(topic=""){
   document.getElementById("msgCarTitle").value=topic;
-  renderMessages();
+  document.getElementById("messagesList").innerHTML=messages.length?messages.map(m=>`<div class="msg-item"><b>${escapeHTML(m.topic||"Ümumi")}</b> (${escapeHTML(m.time)})<br>${escapeHTML(m.text)}</div>`).join(""):'<p class="muted">Hələ mesaj yoxdur.</p>';
   document.getElementById("messagesModal").style.display="flex";
-}
-
-function renderMessages(){
-  const el=document.getElementById("messagesList");
-  el.innerHTML=messages.length?messages.map(m=>'<div class="msg-item"><b>'+escapeHTML(m.topic||"Mesaj")+'</b> <span class="muted">('+escapeHTML(m.time)+')</span><div>'+escapeHTML(m.text)+'</div></div>').join(""):`<p class="muted">Hələ mesaj yoxdur.</p>`;
 }
 
 document.getElementById("quickMsgForm").addEventListener("submit",e=>{
   e.preventDefault();
-  const topic=document.getElementById("msgCarTitle").value.trim()||"Ümumi";
+  const topic=document.getElementById("msgCarTitle").value.trim()||"Ümumi sorğu";
   const text=document.getElementById("msgText").value.trim();
   if(!text)return;
   messages.unshift({topic,text,time:new Date().toLocaleTimeString("az-AZ",{hour:"2-digit",minute:"2-digit"})});
   saveMessages();
   document.getElementById("msgText").value="";
-  renderMessages();
+  openMessages(topic);
 });
 
 function openLegalModal(key){
@@ -4432,96 +4545,91 @@ function closeLegalModal(){
   document.getElementById("legalModal").style.display = "none";
 }
 
-function goHome(){
-  favoriteOnly=false;
-  showAllPhotoListings=false;
-  resetSearch();
-  setActiveMenu(0);
-  window.scrollTo({top:0,behavior:"smooth"});
-}
+function setActiveMenu(i){document.querySelectorAll(".mobile-bottom-nav button").forEach((b,idx)=>b.classList.toggle("active",idx===i));}
+function goHome(){favoriteOnly=false;setActiveMenu(0);renderCars();window.scrollTo({top:0,behavior:"smooth"});}
 function openFilters(){
   toggleFiltersPanel(true);
-  const el = document.getElementById("collapsibleFilters");
-  if(el) el.scrollIntoView({behavior:"smooth",block:"nearest"});
+  document.querySelector(".search-box").scrollIntoView({behavior:"smooth"});
 }
-function setActiveMenu(index){document.querySelectorAll(".mobile-bottom-nav button").forEach((b,i)=>b.classList.toggle("active",i===index));}
 
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){
-    closeSideDrawer();
-    ["formModal","detailModal","profileModal","videoModal","messagesModal","compareModal","paymentModal","boostModal","legalModal","posterModal","sellerStoreModal"].forEach(id=>{
-      const m=document.getElementById(id);
-      if(m)m.style.display="none";
-    });
-    closeVideoExplore();
-    closeLightbox();
+    closeSideDrawer();closeDetails();closeProfile();closeVideo();closeMessages();
+    closeCompare();closeLightbox();cancelPaymentModal();closeBoostModal();
+    closeVideoExplore();closeLegalModal();closePosterModal();closeSellerStore();hideForm();
+  }
+  if(document.getElementById("lightboxModal").style.display==="flex"){
+    if(e.key==="ArrowLeft") stepLightbox(-1);
+    if(e.key==="ArrowRight") stepLightbox(1);
+  }
+  if(document.getElementById("videoExploreModal").style.display==="flex"){
+    if(e.key==="ArrowDown" || e.key==="PageDown"){ e.preventDefault(); stepExploreBy(1); }
+    if(e.key==="ArrowUp" || e.key==="PageUp"){ e.preventDefault(); stepExploreBy(-1); }
   }
 });
 
-async function initApp(){
+(async function init(){
   mountCreativeBrands();
   renderLiveLogoStrip();
   fillAll();
-  toggleListingKindFields({});
-  updateCompareCount();
-  currentUser = JSON.parse(localStorage.getItem("carvexUser") || "null");
 
-  if (supabaseClient) {
-    const { data } = await supabaseClient.auth.getSession();
-    if (data?.session?.user) {
-      currentUser = {
-        id: data.session.user.id,
-        phone: currentUser?.phone || data.session.user.phone || "",
-        email: data.session.user.email || ""
-      };
-      localStorage.setItem("carvexUser", JSON.stringify(currentUser));
-    }
+  const savedUser = localStorage.getItem("carvexUser");
+  if(savedUser){
+    try {
+      const parsedUser = JSON.parse(savedUser);
+      if(parsedUser && parsedUser.id){
+        const d = normalizePhoneDigits(parsedUser.phone || "");
+        parsedUser.customerCode = parsedUser.customerCode || buildCustomerIdCode(d || parsedUser.id);
+        currentUser = parsedUser;
+      }
+    } catch(e){}
   }
 
-  await loadData();
-  renderCatalogShowcase();
-  renderRecentViewed();
+  document.getElementById("searchBrand").addEventListener("change", e => {
+    const val = e.target.value;
+    updateModelSelect("searchModel", val, "Bütün modellər");
+    document.querySelectorAll(".brand-pick-btn").forEach(b => b.classList.toggle("active", b.dataset.brand === val));
+    renderCars();
+  });
+  document.getElementById("searchModel").addEventListener("change", renderCars);
+
+  document.getElementById("brandQuickSearchInput")?.addEventListener("input", e => {
+    brandQuickSearchText = e.target.value;
+    renderAllBrandsGrid(brandQuickSearchText);
+  });
+
+  document.getElementById("searchPartBrand").addEventListener("change", e => {
+    updateModelSelect("searchPartModel", e.target.value, "Bütün modellər");
+    renderCars();
+  });
+  document.getElementById("searchPartModel").addEventListener("change", renderCars);
+  document.getElementById("searchPartQuery").addEventListener("input", renderCars);
+  document.getElementById("searchPartCondition").addEventListener("change", renderCars);
+  document.getElementById("searchCatalogQuery").addEventListener("input", renderCars);
+  document.getElementById("searchCatalogCondition").addEventListener("change", renderCars);
+
+  document.getElementById("brand").addEventListener("input", e => {
+    updateModelSelect("model", e.target.value, "Model seçin");
+  });
+
+  document.getElementById("smartSearchInput")?.addEventListener("keydown", e => {
+    if(e.key === "Enter"){
+      e.preventDefault();
+      applySmartSearch();
+      document.getElementById("elanlar")?.scrollIntoView({behavior:"smooth"});
+    }
+  });
+
+  ["minPrice","maxPrice","searchCurrency","searchCity","searchColor","searchFuel","searchGear","yearMin","yearMax","searchMileage","searchCondition","searchSeats","searchDrive","searchCountry","searchDealType"].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.addEventListener("change",renderCars);
+  });
+
+  await loadData({ silent: false });
+  updateCompareCount();
   renderCars();
   renderVideos();
-}
-
-document.getElementById("brand").addEventListener("change", e => {
-  updateModelSelect("model", e.target.value, "Model seçin");
-});
-document.getElementById("searchBrand").addEventListener("change", e => {
-  updateModelSelect("searchModel", e.target.value, "Bütün modellər");
-  document.querySelectorAll(".brand-pick-btn").forEach(b => {
-    b.classList.toggle("active", b.dataset.brand === e.target.value);
-  });
-  renderCars();
-});
-document.getElementById("searchPartBrand").addEventListener("change", e => {
-  updateModelSelect("searchPartModel", e.target.value, "Bütün modellər");
-  renderCars();
-});
-
-document.getElementById("brandQuickSearchInput")?.addEventListener("input", e => {
-  brandQuickSearchText = e.target.value;
-  renderAllBrandsGrid(brandQuickSearchText);
-});
-
-document.getElementById("smartSearchInput")?.addEventListener("keydown", e => {
-  if(e.key === "Enter"){
-    e.preventDefault();
-    applySmartSearch();
-    document.getElementById("elanlar")?.scrollIntoView({behavior:"smooth"});
-  }
-});
-
-["searchBrand","searchModel","minPrice","maxPrice","searchCurrency","searchCity","searchColor","searchFuel","searchGear","yearMin","yearMax","searchMileage","searchCondition","searchSeats","searchDrive","searchCountry","searchDealType","searchPartQuery","searchPartCondition","searchPartBrand","searchPartModel","searchCatalogQuery","searchCatalogCondition"].forEach(id=>{
-  const el=document.getElementById(id);
-  if(el){
-    el.addEventListener("input",renderCars);
-    el.addEventListener("change",renderCars);
-  }
-});
-
-initApp();
+})();
 </script>
 </body>
 </html>
