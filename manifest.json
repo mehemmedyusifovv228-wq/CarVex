@@ -1,33 +1,31 @@
 {
-  "id": "/",
-  "name": "CarVex",
+  "name": "CarVex - Avtomobil və Katalog Elanları",
   "short_name": "CarVex",
-  "description": "Carvex-Avtomobilin və Kataloq Elanları",
+  "description": "Avtomobil, ehtiyat hissələri və xidmətlər üçün elan platforması",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "any",
-  "dir": "ltr",
-  "background_color": "#ffffff",
-  "theme_color": "#0f172a",
+  "background_color": "#09090b",
+  "theme_color": "#dc2626",
+  "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "https://carvex.com.az/favicon.png",
+      "src": "/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://carvex.com.az/favicon.png",
+      "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://carvex.com.az/favicon.png",
-      "sizes": "1080x1080",
+      "src": "/icon-512.png",
+      "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "maskable"
     }
   ]
 }
