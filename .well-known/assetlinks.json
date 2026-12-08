@@ -3,6 +3,6 @@
       "target": {
         "namespace": "android_app",
         "package_name": "az.com.carvex.twa",
-        "sha256_cert_fingerprints": ["B7:09:7C:23:B0:3A:E0:CB:D4:AA:73:20:3E:4A:6A:C0:A1:47:05:4B:74:06:3A:A1:DE:E9:CF:C7:77:FB:B1:72"]
+        "sha256_cert_fingerprints": ["C9:21:7F:2F:40:8B:AB:C0:BD:79:EC:15:E1:CD:F0:F2:A2:80:56:B3:CC:92:42:7C:EE:DB:AE:4F:BE:81:1A:20"]
       }
     }]
