@@ -759,7 +759,209 @@
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body>
+<script id="cv-update">
+(() => {
+const $ = s => document.querySelector(s);
+
+/* ---------- Dizayn ---------- */
+const css = document.createElement("style");
+css.textContent = `
+footer{background:#0b0b0c;color:#d1d5db;border-top:3px solid var(--primary)}
+footer .footer-card{background:#17181b;border-color:#2c2e33}
+footer .footer-card h4,footer .footer-card div,footer b{color:#fff!important}
+footer .security-badge,footer .legal-link-btn{background:#17181b;color:#fff;border-color:#34363c}
+.cv-logo{width:30px;height:30px;border-radius:8px;margin-right:7px;object-fit:cover}
+
+.premium{background:#111!important;color:#ffd45a!important}
+.premium::before{content:"👑 "}
+.vip-badge{background:linear-gradient(135deg,#7b2ff7,#d6249f)!important;color:#fff!important}
+.vip-badge::before{content:"💎 "}
+.wanted-badge{background:#0f766e}
+.tariff-card:nth-child(1),.boost-choice-card.vip-card{border:2px solid #9b2fd6;background:#f7efff}
+.tariff-card:nth-child(2),.boost-choice-card.prem-card{border:2px solid #e8b323;background:#fff9e6}
+.car.promo-premium,.car.promo-vip{border:0;box-shadow:none}
+.car.promo-premium .car-image{outline:3px solid #e8b323;outline-offset:-3px}
+.car.promo-vip .car-image{outline:3px solid #9b2fd6;outline-offset:-3px}
+
+.car,.car:hover{background:transparent;border:0;box-shadow:none;transform:none}
+.car-image{border-radius:14px}
+.car-info{padding:8px 2px;cursor:pointer}
+.car-price{font-size:19px}
+.car-name{font-size:14px}
+.car-footer{background:none;padding:6px 2px}
+
+.catalog-showcase-grid{grid-template-columns:repeat(8,1fr)}
+.cat-showcase-card{align-items:center;text-align:center;border-radius:18px;padding:10px 4px}
+.cat-showcase-top{flex-direction:column}
+.cat-showcase-icon{width:52px;height:52px;border-radius:50% 50% 50% 14px;font-size:26px;
+  background:linear-gradient(140deg,hsl(var(--h) 85% 92%),hsl(var(--h) 80% 76%));box-shadow:inset 0 0 0 3px #fff,0 4px 10px hsl(var(--h) 60% 45%/.25)}
+.cat-showcase-name{font-size:12px}
+@media(max-width:850px){.catalog-showcase-grid{grid-template-columns:repeat(3,1fr)}}
+
+#profileModal,#detailModal,#formModal{padding:0}
+#profileModal .modal-box,#detailModal .modal-box,#formModal .modal-box{max-width:100%;height:100%;max-height:100%;border:0;border-radius:0}
+#profileContent,#detailContent,#carForm{max-width:760px;margin:auto}
+#profileModal .modal-box{background:#f3f4f6}
+.profile-hero-card{background:#fff;color:#16181b}
+.profile-hero-card div{color:#16181b!important}
+.profile-hero-card .profile-avatar{color:#fff!important}
+.profile-hero-card .customer-id-pill{background:#e8efff}
+.profile-stat-box{background:#f3f4f6}.profile-stat-box strong{color:#16181b}.profile-stat-box span{color:#6b7280}
+.tabbar{flex-wrap:nowrap;overflow-x:auto}.tabbar button{border-radius:99px;white-space:nowrap;padding:11px 18px}
+.cv-biz{display:block;width:100%;text-align:left;border:0;border-radius:20px;padding:18px;margin-bottom:12px;color:#fff;background:linear-gradient(120deg,#2563eb,#173f99)}
+
+.detail-image{height:min(48vh,420px)}
+.detail-list{grid-template-columns:1fr!important;gap:0}
+.detail-item{display:grid;grid-template-columns:45% 1fr;gap:8px;background:none;border:0;border-bottom:1px solid #eee;padding:12px 0;font-size:14px}
+.detail-item b{color:#6b7280;font-weight:500}
+.cv-bar{position:sticky;bottom:-20px;display:flex;gap:10px;background:#fff;padding:12px 0;border-top:1px solid #eee;z-index:5}
+.cv-bar button{flex:1;border:0;border-radius:14px;padding:15px;color:#fff;font-weight:800}
+
+.cv-kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.cv-kinds button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 3px;font-size:11px;font-weight:700}
+.cv-kinds button span{display:block;font-size:24px}
+.cv-kinds button.on{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+#carForm .field input:not([type=checkbox]),#carForm .field select,#carForm textarea{min-height:48px;border-radius:12px;font-size:16px}
+#photos,#videoFile{border:2px dashed var(--primary)!important;padding:14px;background:var(--primary-soft)}
+.cv-thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:8px}.cv-thumbs img{width:80px;height:64px;object-fit:cover;border-radius:10px}
+#carForm .form-actions{position:sticky;bottom:-20px;background:#fff;padding:12px 0;z-index:5}
+
+@media(max-width:850px){
+  .mobile-bottom-nav{left:10px;right:10px;bottom:10px;border-radius:34px;background:#33353a;border:0}
+  .mobile-bottom-nav button{color:#c9cbd0}.mobile-bottom-nav button.active{color:#fff}
+  .mobile-bottom-nav .add-nav{width:58px;height:58px;margin:-34px auto 0;color:#fff;position:relative;display:grid;place-items:center;padding:0}
+  .add-nav .bottom-icon{font-size:34px;line-height:1}
+  .add-nav::after{content:"YENİ ELAN";position:absolute;top:52px;white-space:nowrap;background:#22c55e;color:#fff;border-radius:99px;padding:4px 10px;font-size:10px}
+  .floating-filter{bottom:100px}
+}`;
+document.head.appendChild(css);
+
+/* ---------- Kataloqlar ---------- */
+[["electronics","📱","Elektronika"],["clothing","👕","Geyim"],["perfume_personal","⌚","Şəxsi əşyalar"],["home","🛋️","Ev və yaşayış"]]
+  .forEach(([key,icon,name]) => CATALOG_META.push({key,icon,name,sub:""}));
+const oldShowcase = renderCatalogShowcase;
+renderCatalogShowcase = () => {
+  oldShowcase();
+  document.querySelectorAll(".cat-showcase-card").forEach((c,i) => c.style.setProperty("--h", (i*47)%360));
+};
+
+/* ---------- Markalar və modellər ---------- */
+const extra = `Abarth:500,595,695;Acura:MDX,RDX,TLX;Cadillac:Escalade,CTS,XT5;Dacia:Duster,Logan,Sandero;Daewoo:Nexia,Matiz,Gentra,Lacetti;
+Dodge:Charger,Challenger,Durango;Fiat:500,Doblo,Linea,Tipo;GMC:Yukon,Sierra,Acadia;Geely:Coolray,Monjaro,Atlas,Emgrand;GAC:GS4,GS8,GN8;
+Haval:H6,Jolion,Dargo;Infiniti:Q50,QX50,QX60,QX80;Isuzu:D-Max,NPR;Jaguar:XE,XF,F-Pace;Jeep:Wrangler,Compass,Grand Cherokee;Jetour:X70,Dashing,T2;
+Li Auto:L6,L7,L9;Mazda:3,6,CX-5,CX-9;MG:ZS,HS,MG5;Mini:Cooper,Countryman;Mitsubishi:Lancer,Outlander,Pajero,L200;Opel:Astra,Vectra,Insignia,Zafira;
+Peugeot:206,301,308,3008,508;Renault:Logan,Megane,Duster,Clio;Seat:Leon,Ibiza;Škoda:Octavia,Superb,Kodiaq,Rapid;Subaru:Forester,Outback,Impreza;
+Suzuki:Swift,Vitara,Jimny;Tesla:Model 3,Model Y,Model S,Model X;Volvo:S60,S90,XC60,XC90;Zeekr:001,007,X;ГАЗ:Gazel,Volga,Sobol;УАЗ:Patriot,Hunter,469;
+Москвич:3,6,412;Iveco:Daily;MAN:TGX,TGS;Kamaz:5320,6520;DAF:XF,CF;Scania:R-series,G-series;Kaiyi:E5,X3`;
+extra.split(";").forEach(row => {
+  const [brand, models] = row.trim().split(":");
+  if (!BRANDS.includes(brand)) BRANDS.push(brand);
+  MODELS_BY_BRAND[brand] = models.split(",");
+  models.split(",").forEach(m => { if (!ALL_MODELS.includes(m)) ALL_MODELS.push(m); });
+});
+BRANDS.sort(compareAlphaAZ);
+
+/* ---------- Loqo və ₼ ---------- */
+renderCreativeBrandLogo = ({sizePx = 22} = {}) => `<span class="cv-creative-brand">${sizePx > 15
+  ? `<img class="cv-logo" src="/icons/icon-512.png" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/favicon.png'}else this.remove()">` : ""}<span class="cv-wordmark" style="font-size:${sizePx}px">CarVex.az</span></span>`;
+const oldMoney = money;
+money = c => oldMoney(c).replace(" AZN", " ₼");
+$(".drawer-top-red strong").innerHTML = '<img class="cv-logo" src="/icons/icon-512.png" alt="" style="vertical-align:middle" onerror="this.remove()">CarVex.az';
+
+/* ---------- Elana toxunanda aç ---------- */
+$("#carList").addEventListener("click", e => {
+  const info = e.target.closest(".car-info");
+  if (info && !e.target.closest("button")) showDetails(info.closest(".car").querySelector("[data-car-id]").dataset.carId);
+});
+
+/* ---------- Elan səhifəsi ---------- */
+const oldDetails = showDetails;
+showDetails = async id => {
+  await oldDetails(id);
+  const car = cars.find(c => c.id === id), box = $("#detailContent");
+  if (!car) return;
+  const fields = (CATALOG_SPECIFIC_FILTERS[car.listingKind] || {}).fields || [];
+  box.querySelectorAll(".detail-item b").forEach(b => {
+    const f = fields.find(x => x.key + ":" === b.textContent);
+    if (f) b.textContent = f.label + ":";
+  });
+  const bar = document.createElement("div");
+  bar.className = "cv-bar";
+  bar.innerHTML = '<button style="background:#22c55e">📞 Zəng et</button><button style="background:#3b82f6">💬 Mesaj yaz</button>';
+  bar.children[0].onclick = () => callSeller(car.phone);
+  bar.children[1].onclick = () => openWhatsAppDirect(id);
+  box.appendChild(bar);
+  box.parentElement.scrollTop = 0;
+};
+
+/* ---------- Şəxsi kabinet ---------- */
+const oldProfile = renderProfile;
+renderProfile = () => {
+  oldProfile();
+  const hero = $("#profileContent .profile-hero-card");
+  if (!hero) return;
+  const biz = document.createElement("button");
+  biz.className = "cv-biz";
+  biz.innerHTML = "<b style='font-size:18px'>🏪 Biznes hesabı</b><br>Salon, mağaza və ya əmlakçı adınızı əlavə edin ›";
+  biz.onclick = () => switchProfileTab("settings");
+  hero.after(biz);
+};
+
+/* ---------- Elan yerləşdirmə ---------- */
+const kinds = document.createElement("div");
+kinds.className = "cv-kinds";
+CATALOG_META.forEach(m => {
+  const b = document.createElement("button");
+  b.type = "button"; b.dataset.k = m.key;
+  b.innerHTML = `<span>${m.icon}</span>${m.name}`;
+  b.onclick = () => { $("#listingKind").value = m.key; toggleListingKindFields(); };
+  kinds.appendChild(b);
+});
+$("#carForm").prepend(kinds);
+$("#listingKind").closest(".field").style.display = "none";
+const oldToggle = toggleListingKindFields;
+toggleListingKindFields = (...args) => {
+  oldToggle(...args);
+  [...kinds.children].forEach(b => b.classList.toggle("on", b.dataset.k === $("#listingKind").value));
+};
+const thumbs = document.createElement("div");
+thumbs.className = "cv-thumbs";
+$("#photos").after(thumbs);
+$("#photos").addEventListener("change", e => {
+  thumbs.innerHTML = "";
+  [...e.target.files].slice(0, 10).forEach(f => {
+    const img = new Image();
+    img.onload = () => URL.revokeObjectURL(img.src);
+    img.src = URL.createObjectURL(f);
+    thumbs.appendChild(img);
+  });
+});
+$("#carForm").addEventListener("reset", () => thumbs.innerHTML = "");
+
+/* ---------- Mətnlər: Avto Hissələr, 2027 ---------- */
+const words = [[/Maşın zapçası|Maşın [Zz]apçasları/g,"Avto Hissələr"],[/Zapçasın/g,"Avto hissənin"],
+  [/zapçasları/g,"avto hissələri"],[/Zapças/g,"Avto Hissələr"],[/zapçası/g,"avto hissəsi"],[/zapças/g,"avto hissə"],[/AnalOq/g,"Analoq"],[/© 2026/g,"© 2027"]];
+const fix = s => words.reduce((t,[a,b]) => t.replace(a,b), s);
+const tidy = root => {
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let n = root.nodeType === 3 ? root : walk.nextNode();
+  while (n) {
+    if (!n.parentElement?.closest("script,style,textarea")) { const v = fix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+    n = walk.nextNode();
+  }
+  root.querySelectorAll?.("[placeholder]").forEach(el => el.placeholder = fix(el.placeholder));
+};
+new MutationObserver(list => list.forEach(m => m.type === "characterData" ? tidy(m.target) : m.addedNodes.forEach(tidy)))
+  .observe(document.body, {childList:true, subtree:true, characterData:true});
+
+/* ---------- Yenidən çək ---------- */
+mountCreativeBrands(); fillAll(); toggleListingKindFields(); renderCatalogShowcase(); updateHeaderAccountUI();
+if (cars.length) renderCars();
+$("#yearMax").placeholder = "2027";
+tidy(document.body);
+})();
+</script>
+  <body>
 <div class="scroll-progress" id="scrollProgress"></div>
 
 <div class="side-drawer-backdrop" id="sideDrawerBackdrop" onclick="closeSideDrawer()"></div>
