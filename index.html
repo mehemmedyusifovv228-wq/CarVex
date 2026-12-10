@@ -5139,6 +5139,215 @@ async function initApp(){
 }
 
 initApp();
+  (function carVexAvtoHisselerVeHesabQoruma() {
+  const ACC_STORAGE_KEY = "carvex_accounts_guard_v1";
+  const SES_STORAGE_KEY = "carvex_session_guard_v1";
+
+  function hashPass(val) {
+    const str = "cv_guard::" + String(val || "");
+    let h1 = 0x811c9dc5;
+    let h2 = 0x01000193;
+    for (let i = 0; i < str.length; i++) {
+      const c = str.charCodeAt(i);
+      h1 ^= c;
+      h1 = Math.imul(h1, 0x01000193);
+      h2 ^= (c + i * 13);
+      h2 = Math.imul(h2, 0x85ebca6b);
+    }
+    return ("00000000" + (h1 >>> 0).toString(16)).slice(-8) +
+           ("00000000" + (h2 >>> 0).toString(16)).slice(-8);
+  }
+
+  function normKey(raw) {
+    const s = String(raw || "").trim();
+    const digits = s.replace(/\D/g, "");
+    if (digits.length >= 7) return "tel:" + digits;
+    if (s.includes("@")) return "mail:" + s.toLowerCase();
+    return "acc:" + s.toLowerCase();
+  }
+
+  function getAccounts() {
+    try {
+      const d = JSON.parse(localStorage.getItem(ACC_STORAGE_KEY) || "{}");
+      return d && typeof d === "object" ? d : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function setAccounts(obj) {
+    try {
+      localStorage.setItem(ACC_STORAGE_KEY, JSON.stringify(obj || {}));
+    } catch (_) {}
+  }
+
+  // 1) Bütün "zapças" sözlərini "AvtoHissələr" et
+  function replaceZapcasEverywhere() {
+    if (!document.body) return;
+
+    if (typeof document.title === "string" && /zapças/i.test(document.title)) {
+      document.title = document.title.replace(/zapças/gi, "AvtoHissələr");
+    }
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const p = node.parentElement;
+      if (!p || p.closest("script, style")) continue;
+      if (node.nodeValue && /zapças/i.test(node.nodeValue)) {
+        node.nodeValue = node.nodeValue.replace(/zapças/gi, "AvtoHissələr");
+      }
+    }
+
+    document.querySelectorAll("option, input[placeholder], textarea[placeholder], [title], [aria-label]").forEach(el => {
+      if (el.tagName === "OPTION") {
+        if (/zapças/i.test(el.textContent)) {
+          el.textContent = el.textContent.replace(/zapças/gi, "AvtoHissələr");
+        }
+        if (/zapças/i.test(el.value)) {
+          el.value = el.value.replace(/zapças/gi, "AvtoHissələr");
+        }
+      }
+      ["placeholder", "title", "aria-label"].forEach(attr => {
+        const val = el.getAttribute(attr);
+        if (val && /zapças/i.test(val)) {
+          el.setAttribute(attr, val.replace(/zapças/gi, "AvtoHissələr"));
+        }
+      });
+    });
+  }
+
+  // 2) Hesab və səhifə oğurluğunun qarşısını al
+  function clearInvalidSession() {
+    try {
+      const u = JSON.parse(localStorage.getItem("carvexCurrentUser") || "null");
+      const s = JSON.parse(localStorage.getItem(SES_STORAGE_KEY) || "null");
+      const accs = getAccounts();
+      if (!u || !s || !u.ownerKey || s.ownerKey !== u.ownerKey || s.id !== u.id) {
+        if (typeof currentUser !== "undefined") currentUser = null;
+        localStorage.removeItem("carvexCurrentUser");
+        localStorage.removeItem(SES_STORAGE_KEY);
+        return;
+      }
+      const savedAcc = accs[u.ownerKey];
+      if (!savedAcc || savedAcc.passwordHash !== s.passwordHash || savedAcc.id !== u.id) {
+        if (typeof currentUser !== "undefined") currentUser = null;
+        localStorage.removeItem("carvexCurrentUser");
+        localStorage.removeItem(SES_STORAGE_KEY);
+      }
+    } catch (_) {}
+  }
+
+  window.isListingOwnedByCurrentUser = function (listing) {
+    if (typeof currentUser === "undefined" || !currentUser || !listing) return false;
+    const sess = (() => {
+      try { return JSON.parse(localStorage.getItem(SES_STORAGE_KEY) || "null"); } catch (_) { return null; }
+    })();
+    if (!sess || sess.ownerKey !== currentUser.ownerKey || sess.id !== currentUser.id) return false;
+
+    const myId = String(currentUser.id || "").trim();
+    const myKey = String(currentUser.ownerKey || "").trim();
+    const itemOwner = String(listing.owner || listing.user_id || "").trim();
+    const itemKey = String(listing.ownerKey || "").trim();
+
+    if (myKey && itemKey && myKey === itemKey) return true;
+    if (myId && itemOwner && myId === itemOwner) return true;
+    return false;
+  };
+
+  function protectLoginForm() {
+    const profileModal = document.getElementById("profileModal");
+    if (!profileModal) return;
+
+    const obs = new MutationObserver(() => {
+      const form = document.getElementById("loginForm");
+      if (!form || form.dataset.guardBound) return;
+      form.dataset.guardBound = "1";
+
+      let passInput = form.querySelector('input[type="password"]');
+      if (!passInput) {
+        passInput = document.createElement("input");
+        passInput.type = "password";
+        passInput.style.cssText = "width:100%;padding:9px;border:1px solid #c5cdd8;border-radius:6px;margin-top:8px";
+        const idInp = form.querySelector("input");
+        if (idInp) idInp.insertAdjacentElement("afterend", passInput);
+        else form.prepend(passInput);
+      }
+      passInput.required = true;
+      passInput.placeholder = "Şifrə (məcburi, min. 4 simvol)";
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        const idInput = form.querySelector("input:not([type='password'])");
+        const rawId = (idInput?.value || "").trim();
+        const rawPass = passInput.value || "";
+
+        if (!rawId) {
+          alert("Nömrə və ya e-poçt daxil edin.");
+          return;
+        }
+        if (rawPass.length < 4) {
+          alert("Şifrə ən azı 4 simvol olmalıdır.");
+          return;
+        }
+
+        const key = normKey(rawId);
+        const passHash = hashPass(rawPass);
+        const accounts = getAccounts();
+
+        if (accounts[key]) {
+          if (accounts[key].passwordHash !== passHash) {
+            alert("Şifrə səhvdir! Başqasının hesabına şifrəsiz girmək mümkün deyil.");
+            return;
+          }
+          currentUser = { ...accounts[key] };
+        } else {
+          const newId = "acc_" + hashPass(key + ":" + Date.now()).slice(0, 12);
+          const acc = {
+            id: newId,
+            ownerKey: key,
+            name: rawId.includes("@") ? rawId.split("@")[0] : ("İstifadəçi " + rawId.slice(-4)),
+            phone: key.startsWith("tel:") ? rawId : "",
+            email: key.startsWith("mail:") ? rawId.toLowerCase() : "",
+            passwordHash: passHash
+          };
+          accounts[key] = acc;
+          setAccounts(accounts);
+          currentUser = { ...acc };
+        }
+
+        try {
+          localStorage.setItem("carvexCurrentUser", JSON.stringify(currentUser));
+          localStorage.setItem(SES_STORAGE_KEY, JSON.stringify({
+            id: currentUser.id,
+            ownerKey: currentUser.ownerKey,
+            passwordHash: currentUser.passwordHash
+          }));
+        } catch (_) {}
+
+        if (typeof renderProfile === "function") renderProfile();
+      }, true);
+    });
+
+    obs.observe(profileModal, { childList: true, subtree: true });
+  }
+
+  if (typeof renderCars === "function") {
+    const _renderCars = renderCars;
+    window.renderCars = function (...args) {
+      const res = _renderCars.apply(this, args);
+      replaceZapcasEverywhere();
+      return res;
+    };
+  }
+
+  clearInvalidSession();
+  replaceZapcasEverywhere();
+  protectLoginForm();
+})();
+
 </script>
 </body>
 </html>
