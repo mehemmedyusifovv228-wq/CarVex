@@ -771,34 +771,30 @@ footer .footer-card{background:#17181b;border-color:#2c2e33}
 footer .footer-card h4,footer .footer-card div,footer b{color:#fff!important}
 footer .security-badge,footer .legal-link-btn{background:#17181b;color:#fff;border-color:#34363c}
 .cv-logo{width:30px;height:30px;border-radius:8px;margin-right:7px;object-fit:cover}
-.cv-creative-brand{align-items:center}
 
 .premium{background:#111!important;color:#ffd45a!important}
 .premium::before{content:"👑 "}
 .vip-badge{background:linear-gradient(135deg,#7b2ff7,#d6249f)!important;color:#fff!important}
 .vip-badge::before{content:"💎 "}
 .wanted-badge{background:#0f766e}
+.tariff-card:nth-child(1),.boost-choice-card.vip-card{border:2px solid #9b2fd6;background:#f7efff}
+.tariff-card:nth-child(2),.boost-choice-card.prem-card{border:2px solid #e8b323;background:#fff9e6}
 .car.promo-premium,.car.promo-vip{border:0;box-shadow:none}
 .car.promo-premium .car-image{outline:3px solid #e8b323;outline-offset:-3px}
 .car.promo-vip .car-image{outline:3px solid #9b2fd6;outline-offset:-3px}
 
-.car,.car:hover{background:transparent;border:0;box-shadow:none;transform:none;overflow:visible}
+.car,.car:hover{background:transparent;border:0;box-shadow:none;transform:none}
 .car-image{border-radius:14px}
 .car-info{padding:8px 2px;cursor:pointer}
 .car-price{font-size:19px}
 .car-name{font-size:14px}
-.quick-ask-row,.card-buttons,.seller-trust-row{display:none!important}
-.car-details{flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
-.detail-pill{background:none;padding:0}
-.detail-pill+.detail-pill::before{content:", "}
-.car-footer{background:none;border:0;padding:0 2px}
+.car-footer{background:none;padding:6px 2px}
 
 .catalog-showcase-grid{grid-template-columns:repeat(8,1fr)}
 .cat-showcase-card{align-items:center;text-align:center;border-radius:18px;padding:10px 4px}
 .cat-showcase-top{flex-direction:column}
 .cat-showcase-icon{width:52px;height:52px;border-radius:50% 50% 50% 14px;font-size:26px;
   background:linear-gradient(140deg,hsl(var(--h) 85% 92%),hsl(var(--h) 80% 76%));box-shadow:inset 0 0 0 3px #fff,0 4px 10px hsl(var(--h) 60% 45%/.25)}
-.cat-showcase-sub{display:none}
 .cat-showcase-name{font-size:12px}
 @media(max-width:850px){.catalog-showcase-grid{grid-template-columns:repeat(3,1fr)}}
 
@@ -808,12 +804,14 @@ footer .security-badge,footer .legal-link-btn{background:#17181b;color:#fff;bord
 #profileModal .modal-box{background:#f3f4f6}
 .profile-hero-card{background:#fff;color:#16181b}
 .profile-hero-card div{color:#16181b!important}
+.profile-hero-card .profile-avatar{color:#fff!important}
+.profile-hero-card .customer-id-pill{background:#e8efff}
 .profile-stat-box{background:#f3f4f6}.profile-stat-box strong{color:#16181b}.profile-stat-box span{color:#6b7280}
 .tabbar{flex-wrap:nowrap;overflow-x:auto}.tabbar button{border-radius:99px;white-space:nowrap;padding:11px 18px}
 .cv-biz{display:block;width:100%;text-align:left;border:0;border-radius:20px;padding:18px;margin-bottom:12px;color:#fff;background:linear-gradient(120deg,#2563eb,#173f99)}
 
 .detail-image{height:min(48vh,420px)}
-.detail-list{grid-template-columns:1fr;gap:0}
+.detail-list{grid-template-columns:1fr!important;gap:0}
 .detail-item{display:grid;grid-template-columns:45% 1fr;gap:8px;background:none;border:0;border-bottom:1px solid #eee;padding:12px 0;font-size:14px}
 .detail-item b{color:#6b7280;font-weight:500}
 .cv-bar{position:sticky;bottom:-20px;display:flex;gap:10px;background:#fff;padding:12px 0;border-top:1px solid #eee;z-index:5}
@@ -823,7 +821,7 @@ footer .security-badge,footer .legal-link-btn{background:#17181b;color:#fff;bord
 .cv-kinds button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 3px;font-size:11px;font-weight:700}
 .cv-kinds button span{display:block;font-size:24px}
 .cv-kinds button.on{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
-#carForm .field input,#carForm .field select,#carForm textarea{min-height:48px;border-radius:12px;font-size:16px}
+#carForm .field input:not([type=checkbox]),#carForm .field select,#carForm textarea{min-height:48px;border-radius:12px;font-size:16px}
 #photos,#videoFile{border:2px dashed var(--primary)!important;padding:14px;background:var(--primary-soft)}
 .cv-thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:8px}.cv-thumbs img{width:80px;height:64px;object-fit:cover;border-radius:10px}
 #carForm .form-actions{position:sticky;bottom:-20px;background:#fff;padding:12px 0;z-index:5}
@@ -847,7 +845,7 @@ renderCatalogShowcase = () => {
   document.querySelectorAll(".cat-showcase-card").forEach((c,i) => c.style.setProperty("--h", (i*47)%360));
 };
 
-/* ---------- Bütün markalar və modellər ---------- */
+/* ---------- Markalar və modellər ---------- */
 const extra = `Abarth:500,595,695;Acura:MDX,RDX,TLX;Cadillac:Escalade,CTS,XT5;Dacia:Duster,Logan,Sandero;Daewoo:Nexia,Matiz,Gentra,Lacetti;
 Dodge:Charger,Challenger,Durango;Fiat:500,Doblo,Linea,Tipo;GMC:Yukon,Sierra,Acadia;Geely:Coolray,Monjaro,Atlas,Emgrand;GAC:GS4,GS8,GN8;
 Haval:H6,Jolion,Dargo;Infiniti:Q50,QX50,QX60,QX80;Isuzu:D-Max,NPR;Jaguar:XE,XF,F-Pace;Jeep:Wrangler,Compass,Grand Cherokee;Jetour:X70,Dashing,T2;
@@ -885,7 +883,7 @@ showDetails = async id => {
   const fields = (CATALOG_SPECIFIC_FILTERS[car.listingKind] || {}).fields || [];
   box.querySelectorAll(".detail-item b").forEach(b => {
     const f = fields.find(x => x.key + ":" === b.textContent);
-    if (f) b.textContent = f.label;
+    if (f) b.textContent = f.label + ":";
   });
   const bar = document.createElement("div");
   bar.className = "cv-bar";
@@ -941,7 +939,7 @@ $("#photos").addEventListener("change", e => {
 $("#carForm").addEventListener("reset", () => thumbs.innerHTML = "");
 
 /* ---------- Mətnlər: Avto Hissələr, 2027 ---------- */
-const words = [[/Maşın zapçası|Maşın [Zz]apçasları/g,"Avto Hissələr"],[/Maşın zapças/g,"Avto hissə"],[/Zapçasın/g,"Avto hissənin"],
+const words = [[/Maşın zapçası|Maşın [Zz]apçasları/g,"Avto Hissələr"],[/Zapçasın/g,"Avto hissənin"],
   [/zapçasları/g,"avto hissələri"],[/Zapças/g,"Avto Hissələr"],[/zapçası/g,"avto hissəsi"],[/zapças/g,"avto hissə"],[/AnalOq/g,"Analoq"],[/© 2026/g,"© 2027"]];
 const fix = s => words.reduce((t,[a,b]) => t.replace(a,b), s);
 const tidy = root => {
@@ -957,7 +955,8 @@ new MutationObserver(list => list.forEach(m => m.type === "characterData" ? tidy
   .observe(document.body, {childList:true, subtree:true, characterData:true});
 
 /* ---------- Yenidən çək ---------- */
-mountCreativeBrands(); fillAll(); toggleListingKindFields(); renderCatalogShowcase(); renderCars(); updateHeaderAccountUI();
+mountCreativeBrands(); fillAll(); toggleListingKindFields(); renderCatalogShowcase(); updateHeaderAccountUI();
+if (cars.length) renderCars();
 $("#yearMax").placeholder = "2027";
 tidy(document.body);
 })();
@@ -5140,8 +5139,621 @@ async function initApp(){
 }
 
 initApp();
+  (function carVexAvtoHisselerVeHesabQoruma() {
+  const ACC_STORAGE_KEY = "carvex_accounts_guard_v1";
+  const SES_STORAGE_KEY = "carvex_session_guard_v1";
+
+  function hashPass(val) {
+    const str = "cv_guard::" + String(val || "");
+    let h1 = 0x811c9dc5;
+    let h2 = 0x01000193;
+    for (let i = 0; i < str.length; i++) {
+      const c = str.charCodeAt(i);
+      h1 ^= c;
+      h1 = Math.imul(h1, 0x01000193);
+      h2 ^= (c + i * 13);
+      h2 = Math.imul(h2, 0x85ebca6b);
+    }
+    return ("00000000" + (h1 >>> 0).toString(16)).slice(-8) +
+           ("00000000" + (h2 >>> 0).toString(16)).slice(-8);
+  }
+
+  function normKey(raw) {
+    const s = String(raw || "").trim();
+    const digits = s.replace(/\D/g, "");
+    if (digits.length >= 7) return "tel:" + digits;
+    if (s.includes("@")) return "mail:" + s.toLowerCase();
+    return "acc:" + s.toLowerCase();
+  }
+
+  function getAccounts() {
+    try {
+      const d = JSON.parse(localStorage.getItem(ACC_STORAGE_KEY) || "{}");
+      return d && typeof d === "object" ? d : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function setAccounts(obj) {
+    try {
+      localStorage.setItem(ACC_STORAGE_KEY, JSON.stringify(obj || {}));
+    } catch (_) {}
+  }
+
+  // 1) Bütün "zapças" sözlərini "AvtoHissələr" et
+  function replaceZapcasEverywhere() {
+    if (!document.body) return;
+
+    if (typeof document.title === "string" && /zapças/i.test(document.title)) {
+      document.title = document.title.replace(/zapças/gi, "AvtoHissələr");
+    }
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const p = node.parentElement;
+      if (!p || p.closest("script, style")) continue;
+      if (node.nodeValue && /zapças/i.test(node.nodeValue)) {
+        node.nodeValue = node.nodeValue.replace(/zapças/gi, "AvtoHissələr");
+      }
+    }
+
+    document.querySelectorAll("option, input[placeholder], textarea[placeholder], [title], [aria-label]").forEach(el => {
+      if (el.tagName === "OPTION") {
+        if (/zapças/i.test(el.textContent)) {
+          el.textContent = el.textContent.replace(/zapças/gi, "AvtoHissələr");
+        }
+        if (/zapças/i.test(el.value)) {
+          el.value = el.value.replace(/zapças/gi, "AvtoHissələr");
+        }
+      }
+      ["placeholder", "title", "aria-label"].forEach(attr => {
+        const val = el.getAttribute(attr);
+        if (val && /zapças/i.test(val)) {
+          el.setAttribute(attr, val.replace(/zapças/gi, "AvtoHissələr"));
+        }
+      });
+    });
+  }
+
+  // 2) Hesab və səhifə oğurluğunun qarşısını al
+  function clearInvalidSession() {
+    try {
+      const u = JSON.parse(localStorage.getItem("carvexCurrentUser") || "null");
+      const s = JSON.parse(localStorage.getItem(SES_STORAGE_KEY) || "null");
+      const accs = getAccounts();
+      if (!u || !s || !u.ownerKey || s.ownerKey !== u.ownerKey || s.id !== u.id) {
+        if (typeof currentUser !== "undefined") currentUser = null;
+        localStorage.removeItem("carvexCurrentUser");
+        localStorage.removeItem(SES_STORAGE_KEY);
+        return;
+      }
+      const savedAcc = accs[u.ownerKey];
+      if (!savedAcc || savedAcc.passwordHash !== s.passwordHash || savedAcc.id !== u.id) {
+        if (typeof currentUser !== "undefined") currentUser = null;
+        localStorage.removeItem("carvexCurrentUser");
+        localStorage.removeItem(SES_STORAGE_KEY);
+      }
+    } catch (_) {}
+  }
+
+  window.isListingOwnedByCurrentUser = function (listing) {
+    if (typeof currentUser === "undefined" || !currentUser || !listing) return false;
+    const sess = (() => {
+      try { return JSON.parse(localStorage.getItem(SES_STORAGE_KEY) || "null"); } catch (_) { return null; }
+    })();
+    if (!sess || sess.ownerKey !== currentUser.ownerKey || sess.id !== currentUser.id) return false;
+
+    const myId = String(currentUser.id || "").trim();
+    const myKey = String(currentUser.ownerKey || "").trim();
+    const itemOwner = String(listing.owner || listing.user_id || "").trim();
+    const itemKey = String(listing.ownerKey || "").trim();
+
+    if (myKey && itemKey && myKey === itemKey) return true;
+    if (myId && itemOwner && myId === itemOwner) return true;
+    return false;
+  };
+
+  function protectLoginForm() {
+    const profileModal = document.getElementById("profileModal");
+    if (!profileModal) return;
+
+    const obs = new MutationObserver(() => {
+      const form = document.getElementById("loginForm");
+      if (!form || form.dataset.guardBound) return;
+      form.dataset.guardBound = "1";
+
+      let passInput = form.querySelector('input[type="password"]');
+      if (!passInput) {
+        passInput = document.createElement("input");
+        passInput.type = "password";
+        passInput.style.cssText = "width:100%;padding:9px;border:1px solid #c5cdd8;border-radius:6px;margin-top:8px";
+        const idInp = form.querySelector("input");
+        if (idInp) idInp.insertAdjacentElement("afterend", passInput);
+        else form.prepend(passInput);
+      }
+      passInput.required = true;
+      passInput.placeholder = "Şifrə (məcburi, min. 4 simvol)";
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        const idInput = form.querySelector("input:not([type='password'])");
+        const rawId = (idInput?.value || "").trim();
+        const rawPass = passInput.value || "";
+
+        if (!rawId) {
+          alert("Nömrə və ya e-poçt daxil edin.");
+          return;
+        }
+        if (rawPass.length < 4) {
+          alert("Şifrə ən azı 4 simvol olmalıdır.");
+          return;
+        }
+
+        const key = normKey(rawId);
+        const passHash = hashPass(rawPass);
+        const accounts = getAccounts();
+
+        if (accounts[key]) {
+          if (accounts[key].passwordHash !== passHash) {
+            alert("Şifrə səhvdir! Başqasının hesabına şifrəsiz girmək mümkün deyil.");
+            return;
+          }
+          currentUser = { ...accounts[key] };
+        } else {
+          const newId = "acc_" + hashPass(key + ":" + Date.now()).slice(0, 12);
+          const acc = {
+            id: newId,
+            ownerKey: key,
+            name: rawId.includes("@") ? rawId.split("@")[0] : ("İstifadəçi " + rawId.slice(-4)),
+            phone: key.startsWith("tel:") ? rawId : "",
+            email: key.startsWith("mail:") ? rawId.toLowerCase() : "",
+            passwordHash: passHash
+          };
+          accounts[key] = acc;
+          setAccounts(accounts);
+          currentUser = { ...acc };
+        }
+
+        try {
+          localStorage.setItem("carvexCurrentUser", JSON.stringify(currentUser));
+          localStorage.setItem(SES_STORAGE_KEY, JSON.stringify({
+            id: currentUser.id,
+            ownerKey: currentUser.ownerKey,
+            passwordHash: currentUser.passwordHash
+          }));
+        } catch (_) {}
+
+        if (typeof renderProfile === "function") renderProfile();
+      }, true);
+    });
+
+    obs.observe(profileModal, { childList: true, subtree: true });
+  }
+
+  if (typeof renderCars === "function") {
+    const _renderCars = renderCars;
+    window.renderCars = function (...args) {
+      const res = _renderCars.apply(this, args);
+      replaceZapcasEverywhere();
+      return res;
+    };
+  }
+
+  clearInvalidSession();
+  replaceZapcasEverywhere();
+  protectLoginForm();
+})();
+
 </script>
-    <script id="cv-gmail-phone-account-addon">
+    <script id="carVexDuzelislerPaketi">
+(() => {
+  const ACCOUNTS_KEY = "carvexCustomerAccounts_v1";
+  const SESSION_KEY = "carvex_session_guard_v1";
+
+  function cleanDigits(v) {
+    return String(v || "").replace(/\D/g, "");
+  }
+
+  function cleanEmail(v) {
+    return String(v || "").trim().toLowerCase();
+  }
+
+  function makeHash(pass) {
+    let h1 = 0x811c9dc5;
+    let h2 = 0x01000193;
+    const s = "carvex_pass_v1::" + String(pass || "");
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      h1 ^= c;
+      h1 = Math.imul(h1, 0x01000193);
+      h2 ^= (c + i);
+      h2 = Math.imul(h2, 0x85ebca6b);
+    }
+    return ("00000000" + (h1 >>> 0).toString(16)).slice(-8) + ("00000000" + (h2 >>> 0).toString(16)).slice(-8);
+  }
+
+  function makeCustomerId(seed) {
+    const str = String(seed || "carvex");
+    const digits = str.replace(/\D/g, "");
+    let sum = 0;
+    for (let i = 0; i < str.length; i++) {
+      sum = (sum * 31 + str.charCodeAt(i)) % 8999;
+    }
+    const tail = digits.length >= 4 ? digits.slice(-4) : String(1000 + (sum % 9000));
+    return `CV-${tail.padStart(4, "0")}-${1000 + sum}`;
+  }
+
+  function getAccounts() {
+    try {
+      const d = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "{}");
+      return d && typeof d === "object" ? d : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function setAccounts(map) {
+    try {
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(map || {}));
+    } catch {}
+  }
+
+  function findAccount(query) {
+    const raw = String(query || "").trim();
+    if (!raw) return null;
+    const low = raw.toLowerCase();
+    const digits = cleanDigits(raw);
+    const accounts = getAccounts();
+
+    for (const [k, acc] of Object.entries(accounts)) {
+      if (!acc || typeof acc !== "object") continue;
+      const accDigits = cleanDigits(acc.phone || k);
+      const accEmail = cleanEmail(acc.email);
+      const accId = String(acc.customerId || "").trim().toLowerCase();
+      if (
+        (accId && accId === low) ||
+        (accEmail && accEmail === low) ||
+        (digits.length >= 6 && accDigits && accDigits === digits) ||
+        String(k).toLowerCase() === low
+      ) {
+        return { key: k, acc };
+      }
+    }
+    return null;
+  }
+
+  function saveSessionEverywhere(user) {
+    if (!user) return;
+    if (!user.customerId) {
+      user.customerId = makeCustomerId(user.id || user.email || user.phone || user.name);
+    }
+    try {
+      localStorage.setItem("carvexUser", JSON.stringify(user));
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ user, savedAt: Date.now() }));
+    } catch {}
+
+    const accounts = getAccounts();
+    const key = cleanDigits(user.phone) || cleanEmail(user.email) || user.customerId || user.id || "user";
+    accounts[key] = {
+      ...(accounts[key] || {}),
+      ...user,
+      phone: user.phone || "",
+      email: user.email || "",
+      salonName: user.salonName !== undefined ? user.salonName : ((accounts[key] || {}).salonName || ""),
+      passwordHash: user.passwordHash || (accounts[key] || {}).passwordHash || ""
+    };
+    setAccounts(accounts);
+  }
+
+  function readSavedSession() {
+    try {
+      const g = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      if (g && g.user && (g.user.id || g.user.phone || g.user.email)) return g.user;
+    } catch {}
+    try {
+      const u = JSON.parse(localStorage.getItem("carvexUser") || "null");
+      if (u && (u.id || u.phone || u.email)) return u;
+    } catch {}
+    return null;
+  }
+
+  window.isListingOwnedByCurrentUser = function (listing) {
+    if (!window.currentUser || !listing) return false;
+
+    const uid = String(window.currentUser.id || "").trim();
+    const oid = String(listing.owner || listing.user_id || "").trim();
+    if (uid && oid && uid === oid) return true;
+
+    const uPhone = cleanDigits(window.currentUser.phone);
+    const lPhone = cleanDigits(listing.phone);
+    if (uPhone.length >= 7 && lPhone.length >= 7 && uPhone === lPhone) return true;
+
+    const uEmail = cleanEmail(window.currentUser.email);
+    const lEmail = cleanEmail(listing.email || listing.sellerEmail);
+    if (uEmail && lEmail && uEmail === lEmail) return true;
+
+    const accounts = getAccounts();
+    const matchedAcc = Object.values(accounts).find(acc => {
+      if (!acc) return false;
+      const sameUser = (uid && acc.id === uid) ||
+        (uEmail && cleanEmail(acc.email) === uEmail) ||
+        (uPhone.length >= 7 && cleanDigits(acc.phone) === uPhone);
+      if (!sameUser) return false;
+      const accPhone = cleanDigits(acc.phone);
+      const accEmail = cleanEmail(acc.email);
+      return (accPhone.length >= 7 && lPhone === accPhone) || (accEmail && lEmail === accEmail);
+    });
+    if (matchedAcc) return true;
+
+    return false;
+  };
+
+  const origSync = typeof window.syncCurrentUserToStorage === "function" ? window.syncCurrentUserToStorage : null;
+  window.syncCurrentUserToStorage = function (userObj) {
+    if (origSync) origSync(userObj);
+    saveSessionEverywhere(userObj);
+  };
+
+  const origInitAuth = typeof window.initAuthSession === "function" ? window.initAuthSession : null;
+  window.initAuthSession = async function () {
+    if (!window.currentUser) {
+      const localUser = readSavedSession();
+      if (localUser) {
+        window.currentUser = localUser;
+        saveSessionEverywhere(window.currentUser);
+      }
+    }
+    if (origInitAuth) {
+      await origInitAuth();
+    }
+    if (!window.currentUser) {
+      const localUser = readSavedSession();
+      if (localUser) {
+        window.currentUser = localUser;
+        saveSessionEverywhere(window.currentUser);
+      }
+    } else {
+      saveSessionEverywhere(window.currentUser);
+    }
+    if (typeof window.updateHeaderAccountUI === "function") {
+      window.updateHeaderAccountUI();
+    }
+  };
+
+  function enhanceProfileUI() {
+    const content = document.getElementById("profileContent");
+    if (!content) return;
+
+    if (!window.currentUser) {
+      const regForm = document.getElementById("registerForm");
+      if (regForm && !regForm.dataset.cvBound) {
+        regForm.dataset.cvBound = "1";
+        regForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+
+          const name = (document.getElementById("regName")?.value || "").trim();
+          const phone = (document.getElementById("regPhone")?.value || "").trim();
+          const email = cleanEmail(document.getElementById("regEmail")?.value);
+          const pass = document.getElementById("regPass")?.value || "";
+          const salonName = (document.getElementById("regSalon")?.value || "").trim();
+
+          if (cleanDigits(phone).length < 7) {
+            alert("Zəhmət olmasa düzgün telefon nömrəsi yazın.");
+            return;
+          }
+          if (pass.length < 4) {
+            alert("Şifrə ən azı 4 simvoldan ibarət olmalıdır.");
+            return;
+          }
+
+          const existing = findAccount(phone) || (email ? findAccount(email) : null);
+          let userId = existing?.acc?.id || (typeof window.generateUUID === "function" ? window.generateUUID() : String(Date.now()));
+
+          if (window.supabaseClient) {
+            try {
+              const authEmail = email || `${cleanDigits(phone)}@carvex.local`;
+              const { data } = await window.supabaseClient.auth.signUp({
+                email: authEmail,
+                password: pass,
+                options: { data: { name, phone, salonName } }
+              });
+              if (data?.user?.id) userId = data.user.id;
+            } catch {}
+          }
+
+          window.currentUser = {
+            id: userId,
+            customerId: existing?.acc?.customerId || makeCustomerId(cleanDigits(phone) || email || name),
+            name,
+            phone,
+            email: email || existing?.acc?.email || "",
+            salonName: salonName || existing?.acc?.salonName || "",
+            provider: "phone_password",
+            passwordHash: makeHash(pass)
+          };
+          saveSessionEverywhere(window.currentUser);
+          if (typeof window.updateHeaderAccountUI === "function") window.updateHeaderAccountUI();
+          alert("Qeydiyyat uğurla tamamlandı!");
+          if (typeof window.renderProfile === "function") window.renderProfile();
+        }, true);
+      }
+
+      const loginForm = document.getElementById("loginForm");
+      if (loginForm && !loginForm.dataset.cvBound) {
+        loginForm.dataset.cvBound = "1";
+        loginForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+
+          const identifier = (document.getElementById("loginId")?.value || "").trim();
+          const pass = document.getElementById("loginPass")?.value || "";
+          if (!identifier || !pass) return;
+
+          const digits = cleanDigits(identifier);
+          const emailNorm = cleanEmail(identifier);
+          const found = findAccount(identifier);
+          const hash = makeHash(pass);
+
+          if (found?.acc) {
+            if (found.acc.passwordHash && found.acc.passwordHash !== hash) {
+              alert("Şifrə yanlışdır.");
+              return;
+            }
+            window.currentUser = {
+              ...found.acc,
+              id: found.acc.id || (typeof window.generateUUID === "function" ? window.generateUUID() : String(Date.now())),
+              customerId: found.acc.customerId || makeCustomerId(digits || emailNorm || identifier),
+              name: found.acc.name || "Müştəri",
+              phone: found.acc.phone || (digits.length >= 7 ? identifier : ""),
+              email: found.acc.email || (emailNorm.includes("@") ? emailNorm : ""),
+              passwordHash: found.acc.passwordHash || hash
+            };
+            saveSessionEverywhere(window.currentUser);
+            if (typeof window.updateHeaderAccountUI === "function") window.updateHeaderAccountUI();
+            if (typeof window.renderProfile === "function") window.renderProfile();
+            return;
+          }
+
+          let signedId = typeof window.generateUUID === "function" ? window.generateUUID() : String(Date.now());
+          const authEmail = emailNorm.includes("@") ? emailNorm : (digits.length >= 7 ? `${digits}@carvex.local` : "");
+
+          if (window.supabaseClient && authEmail) {
+            try {
+              const { data } = await window.supabaseClient.auth.signInWithPassword({
+                email: authEmail,
+                password: pass
+              });
+              if (data?.user?.id) signedId = data.user.id;
+            } catch {}
+          }
+
+          window.currentUser = {
+            id: signedId,
+            customerId: makeCustomerId(digits || authEmail || identifier),
+            name: emailNorm.includes("@") ? emailNorm.split("@")[0] : `Müştəri ${digits.slice(-4) || ""}`,
+            phone: digits.length >= 7 ? identifier : "",
+            email: emailNorm.includes("@") ? emailNorm : "",
+            salonName: "",
+            provider: "phone_password",
+            passwordHash: hash
+          };
+          saveSessionEverywhere(window.currentUser);
+          if (typeof window.updateHeaderAccountUI === "function") window.updateHeaderAccountUI();
+          if (typeof window.renderProfile === "function") window.renderProfile();
+        }, true);
+      }
+      return;
+    }
+
+    const settingsForm = document.getElementById("accountSettingsForm");
+    if (settingsForm && !settingsForm.dataset.cvPassAdded) {
+      settingsForm.dataset.cvPassAdded = "1";
+      const submitBtn = settingsForm.querySelector('button[type="submit"]');
+      const passRow = document.createElement("div");
+      passRow.className = "field full";
+      passRow.style.display = "grid";
+      passRow.style.gridTemplateColumns = "1fr 1fr";
+      passRow.style.gap = "10px";
+      passRow.innerHTML = `
+        <div class="field">
+          <label>Yeni şifrə (istəyə bağlı)</label>
+          <input id="cvSettingsNewPass" type="password" minlength="4" placeholder="Yeni şifrə">
+        </div>
+        <div class="field">
+          <label>Yeni şifrəni təsdiqlə</label>
+          <input id="cvSettingsConfirmPass" type="password" minlength="4" placeholder="Şifrəni təkrar yazın">
+        </div>
+      `;
+      if (submitBtn && submitBtn.parentElement) {
+        submitBtn.parentElement.insertAdjacentElement("beforebegin", passRow);
+      } else {
+        settingsForm.appendChild(passRow);
+      }
+
+      settingsForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        const accName = (document.getElementById("accName")?.value || "").trim();
+        const accPhone = (document.getElementById("accPhone")?.value || "").trim();
+        const accEmail = cleanEmail(document.getElementById("accEmail")?.value);
+        const accSalon = (document.getElementById("accSalon")?.value || "").trim();
+        const newPass = document.getElementById("cvSettingsNewPass")?.value || "";
+        const confirmPass = document.getElementById("cvSettingsConfirmPass")?.value || "";
+
+        if (cleanDigits(accPhone).length < 7) {
+          alert("Zəhmət olmasa düzgün telefon nömrəsi yazın.");
+          return;
+        }
+
+        let updatedHash = window.currentUser.passwordHash || "";
+        if (newPass || confirmPass) {
+          if (newPass.length < 4) {
+            alert("Yeni şifrə ən azı 4 simvoldan ibarət olmalıdır.");
+            return;
+          }
+          if (newPass !== confirmPass) {
+            alert("Yeni şifrə ilə təsdiq şifrəsi uyğun gəlmir.");
+            return;
+          }
+          updatedHash = makeHash(newPass);
+          if (window.supabaseClient) {
+            try {
+              await window.supabaseClient.auth.updateUser({ password: newPass });
+            } catch {}
+          }
+        }
+
+        window.currentUser = {
+          ...window.currentUser,
+          name: accName,
+          phone: accPhone,
+          email: accEmail || window.currentUser.email || "",
+          salonName: accSalon,
+          passwordHash: updatedHash
+        };
+        saveSessionEverywhere(window.currentUser);
+        if (typeof window.updateHeaderAccountUI === "function") window.updateHeaderAccountUI();
+        alert(newPass ? "Məlumatlar və şifrə yeniləndi!" : "Hesab məlumatları yadda saxlandı!");
+        if (typeof window.renderProfile === "function") window.renderProfile();
+      }, true);
+    }
+  }
+
+  const origRenderProfile = typeof window.renderProfile === "function" ? window.renderProfile : null;
+  if (origRenderProfile) {
+    window.renderProfile = function (...args) {
+      const res = origRenderProfile.apply(this, args);
+      setTimeout(enhanceProfileUI, 0);
+      return res;
+    };
+  }
+
+  const origRenderProfileTab = typeof window.renderProfileTab === "function" ? window.renderProfileTab : null;
+  if (origRenderProfileTab) {
+    window.renderProfileTab = function (...args) {
+      const res = origRenderProfileTab.apply(this, args);
+      setTimeout(enhanceProfileUI, 0);
+      return res;
+    };
+  }
+
+  const savedOnLoad = readSavedSession();
+  if (!window.currentUser && savedOnLoad) {
+    window.currentUser = savedOnLoad;
+    saveSessionEverywhere(window.currentUser);
+    if (typeof window.updateHeaderAccountUI === "function") {
+      window.updateHeaderAccountUI();
+    }
+  }
+})();
+</script>
+<script id="cv-gmail-phone-account-addon">
 (() => {
   const $ = s => document.querySelector(s);
   const ACCOUNTS_KEY = "carvexCustomerAccounts_v1";
