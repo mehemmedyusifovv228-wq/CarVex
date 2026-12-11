@@ -5349,5 +5349,410 @@ initApp();
 })();
 
 </script>
+    <script id="carVexDuzelislerPaketi">
+(() => {
+  const ACCOUNTS_KEY = "carvexCustomerAccounts_v1";
+  const SESSION_KEY = "carvex_session_guard_v1";
+
+  function cleanDigits(v) {
+    return String(v || "").replace(/\D/g, "");
+  }
+
+  function cleanEmail(v) {
+    return String(v || "").trim().toLowerCase();
+  }
+
+  function makeHash(pass) {
+    let h1 = 0x811c9dc5;
+    let h2 = 0x01000193;
+    const s = "carvex_pass_v1::" + String(pass || "");
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      h1 ^= c;
+      h1 = Math.imul(h1, 0x01000193);
+      h2 ^= (c + i);
+      h2 = Math.imul(h2, 0x85ebca6b);
+    }
+    return ("00000000" + (h1 >>> 0).toString(16)).slice(-8) + ("00000000" + (h2 >>> 0).toString(16)).slice(-8);
+  }
+
+  function makeCustomerId(seed) {
+    const str = String(seed || "carvex");
+    const digits = str.replace(/\D/g, "");
+    let sum = 0;
+    for (let i = 0; i < str.length; i++) {
+      sum = (sum * 31 + str.charCodeAt(i)) % 8999;
+    }
+    const tail = digits.length >= 4 ? digits.slice(-4) : String(1000 + (sum % 9000));
+    return `CV-${tail.padStart(4, "0")}-${1000 + sum}`;
+  }
+
+  function getAccounts() {
+    try {
+      const d = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "{}");
+      return d && typeof d === "object" ? d : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function setAccounts(map) {
+    try {
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(map || {}));
+    } catch {}
+  }
+
+  function findAccount(query) {
+    const raw = String(query || "").trim();
+    if (!raw) return null;
+    const low = raw.toLowerCase();
+    const digits = cleanDigits(raw);
+    const accounts = getAccounts();
+
+    for (const [k, acc] of Object.entries(accounts)) {
+      if (!acc || typeof acc !== "object") continue;
+      const accDigits = cleanDigits(acc.phone || k);
+      const accEmail = cleanEmail(acc.email);
+      const accId = String(acc.customerId || "").trim().toLowerCase();
+      if (
+        (accId && accId === low) ||
+        (accEmail && accEmail === low) ||
+        (digits.length >= 6 && accDigits && accDigits === digits) ||
+        String(k).toLowerCase() === low
+      ) {
+        return { key: k, acc };
+      }
+    }
+    return null;
+  }
+
+  function saveSessionEverywhere(user) {
+    if (!user) return;
+    if (!user.customerId) {
+      user.customerId = makeCustomerId(user.id || user.email || user.phone || user.name);
+    }
+    try {
+      localStorage.setItem("carvexUser", JSON.stringify(user));
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ user, savedAt: Date.now() }));
+    } catch {}
+
+    const accounts = getAccounts();
+    const key = cleanDigits(user.phone) || cleanEmail(user.email) || user.customerId || user.id || "user";
+    accounts[key] = {
+      ...(accounts[key] || {}),
+      ...user,
+      phone: user.phone || "",
+      email: user.email || "",
+      salonName: user.salonName !== undefined ? user.salonName : ((accounts[key] || {}).salonName || ""),
+      passwordHash: user.passwordHash || (accounts[key] || {}).passwordHash || ""
+    };
+    setAccounts(accounts);
+  }
+
+  function readSavedSession() {
+    try {
+      const g = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      if (g && g.user && (g.user.id || g.user.phone || g.user.email)) return g.user;
+    } catch {}
+    try {
+      const u = JSON.parse(localStorage.getItem("carvexUser") || "null");
+      if (u && (u.id || u.phone || u.email)) return u;
+    } catch {}
+    return null;
+  }
+
+  window.isListingOwnedByCurrentUser = function (listing) {
+    if (!window.currentUser || !listing) return false;
+
+    const uid = String(window.currentUser.id || "").trim();
+    const oid = String(listing.owner || listing.user_id || "").trim();
+    if (uid && oid && uid === oid) return true;
+
+    const uPhone = cleanDigits(window.currentUser.phone);
+    const lPhone = cleanDigits(listing.phone);
+    if (uPhone.length >= 7 && lPhone.length >= 7 && uPhone === lPhone) return true;
+
+    const uEmail = cleanEmail(window.currentUser.email);
+    const lEmail = cleanEmail(listing.email || listing.sellerEmail);
+    if (uEmail && lEmail && uEmail === lEmail) return true;
+
+    const accounts = getAccounts();
+    const matchedAcc = Object.values(accounts).find(acc => {
+      if (!acc) return false;
+      const sameUser = (uid && acc.id === uid) ||
+        (uEmail && cleanEmail(acc.email) === uEmail) ||
+        (uPhone.length >= 7 && cleanDigits(acc.phone) === uPhone);
+      if (!sameUser) return false;
+      const accPhone = cleanDigits(acc.phone);
+      const accEmail = cleanEmail(acc.email);
+      return (accPhone.length >= 7 && lPhone === accPhone) || (accEmail && lEmail === accEmail);
+    });
+    if (matchedAcc) return true;
+
+    return false;
+  };
+
+  const origSync = typeof window.syncCurrentUserToStorage === "function" ? window.syncCurrentUserToStorage : null;
+  window.syncCurrentUserToStorage = function (userObj) {
+    if (origSync) origSync(userObj);
+    saveSessionEverywhere(userObj);
+  };
+
+  const origInitAuth = typeof window.initAuthSession === "function" ? window.initAuthSession : null;
+  window.initAuthSession = async function () {
+    if (!window.currentUser) {
+      const localUser = readSavedSession();
+      if (localUser) {
+        window.currentUser = localUser;
+        saveSessionEverywhere(window.currentUser);
+      }
+    }
+    if (origInitAuth) {
+      await origInitAuth();
+    }
+    if (!window.currentUser) {
+      const localUser = readSavedSession();
+      if (localUser) {
+        window.currentUser = localUser;
+        saveSessionEverywhere(window.currentUser);
+      }
+    } else {
+      saveSessionEverywhere(window.currentUser);
+    }
+    if (typeof window.updateHeaderAccountUI === "function") {
+      window.updateHeaderAccountUI();
+    }
+  };
+
+  function enhanceProfileUI() {
+    const content = document.getElementById("profileContent");
+    if (!content) return;
+
+    if (!window.currentUser) {
+      const regForm = document.getElementById("registerForm");
+      if (regForm && !regForm.dataset.cvBound) {
+        regForm.dataset.cvBound = "1";
+        regForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+
+          const name = (document.getElementById("regName")?.value || "").trim();
+          const phone = (document.getElementById("regPhone")?.value || "").trim();
+          const email = cleanEmail(document.getElementById("regEmail")?.value);
+          const pass = document.getElementById("regPass")?.value || "";
+          const salonName = (document.getElementById("regSalon")?.value || "").trim();
+
+          if (cleanDigits(phone).length < 7) {
+            alert("Zəhmət olmasa düzgün telefon nömrəsi yazın.");
+            return;
+          }
+          if (pass.length < 4) {
+            alert("Şifrə ən azı 4 simvoldan ibarət olmalıdır.");
+            return;
+          }
+
+          const existing = findAccount(phone) || (email ? findAccount(email) : null);
+          let userId = existing?.acc?.id || (typeof window.generateUUID === "function" ? window.generateUUID() : String(Date.now()));
+
+          if (window.supabaseClient) {
+            try {
+              const authEmail = email || `${cleanDigits(phone)}@carvex.local`;
+              const { data } = await window.supabaseClient.auth.signUp({
+                email: authEmail,
+                password: pass,
+                options: { data: { name, phone, salonName } }
+              });
+              if (data?.user?.id) userId = data.user.id;
+            } catch {}
+          }
+
+          window.currentUser = {
+            id: userId,
+            customerId: existing?.acc?.customerId || makeCustomerId(cleanDigits(phone) || email || name),
+            name,
+            phone,
+            email: email || existing?.acc?.email || "",
+            salonName: salonName || existing?.acc?.salonName || "",
+            provider: "phone_password",
+            passwordHash: makeHash(pass)
+          };
+          saveSessionEverywhere(window.currentUser);
+          if (typeof window.updateHeaderAccountUI === "function") window.updateHeaderAccountUI();
+          alert("Qeydiyyat uğurla tamamlandı!");
+          if (typeof window.renderProfile === "function") window.renderProfile();
+        }, true);
+      }
+
+      const loginForm = document.getElementById("loginForm");
+      if (loginForm && !loginForm.dataset.cvBound) {
+        loginForm.dataset.cvBound = "1";
+        loginForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+
+          const identifier = (document.getElementById("loginId")?.value || "").trim();
+          const pass = document.getElementById("loginPass")?.value || "";
+          if (!identifier || !pass) return;
+
+          const digits = cleanDigits(identifier);
+          const emailNorm = cleanEmail(identifier);
+          const found = findAccount(identifier);
+          const hash = makeHash(pass);
+
+          if (found?.acc) {
+            if (found.acc.passwordHash && found.acc.passwordHash !== hash) {
+              alert("Şifrə yanlışdır.");
+              return;
+            }
+            window.currentUser = {
+              ...found.acc,
+              id: found.acc.id || (typeof window.generateUUID === "function" ? window.generateUUID() : String(Date.now())),
+              customerId: found.acc.customerId || makeCustomerId(digits || emailNorm || identifier),
+              name: found.acc.name || "Müştəri",
+              phone: found.acc.phone || (digits.length >= 7 ? identifier : ""),
+              email: found.acc.email || (emailNorm.includes("@") ? emailNorm : ""),
+              passwordHash: found.acc.passwordHash || hash
+            };
+            saveSessionEverywhere(window.currentUser);
+            if (typeof window.updateHeaderAccountUI === "function") window.updateHeaderAccountUI();
+            if (typeof window.renderProfile === "function") window.renderProfile();
+            return;
+          }
+
+          let signedId = typeof window.generateUUID === "function" ? window.generateUUID() : String(Date.now());
+          const authEmail = emailNorm.includes("@") ? emailNorm : (digits.length >= 7 ? `${digits}@carvex.local` : "");
+
+          if (window.supabaseClient && authEmail) {
+            try {
+              const { data } = await window.supabaseClient.auth.signInWithPassword({
+                email: authEmail,
+                password: pass
+              });
+              if (data?.user?.id) signedId = data.user.id;
+            } catch {}
+          }
+
+          window.currentUser = {
+            id: signedId,
+            customerId: makeCustomerId(digits || authEmail || identifier),
+            name: emailNorm.includes("@") ? emailNorm.split("@")[0] : `Müştəri ${digits.slice(-4) || ""}`,
+            phone: digits.length >= 7 ? identifier : "",
+            email: emailNorm.includes("@") ? emailNorm : "",
+            salonName: "",
+            provider: "phone_password",
+            passwordHash: hash
+          };
+          saveSessionEverywhere(window.currentUser);
+          if (typeof window.updateHeaderAccountUI === "function") window.updateHeaderAccountUI();
+          if (typeof window.renderProfile === "function") window.renderProfile();
+        }, true);
+      }
+      return;
+    }
+
+    const settingsForm = document.getElementById("accountSettingsForm");
+    if (settingsForm && !settingsForm.dataset.cvPassAdded) {
+      settingsForm.dataset.cvPassAdded = "1";
+      const submitBtn = settingsForm.querySelector('button[type="submit"]');
+      const passRow = document.createElement("div");
+      passRow.className = "field full";
+      passRow.style.display = "grid";
+      passRow.style.gridTemplateColumns = "1fr 1fr";
+      passRow.style.gap = "10px";
+      passRow.innerHTML = `
+        <div class="field">
+          <label>Yeni şifrə (istəyə bağlı)</label>
+          <input id="cvSettingsNewPass" type="password" minlength="4" placeholder="Yeni şifrə">
+        </div>
+        <div class="field">
+          <label>Yeni şifrəni təsdiqlə</label>
+          <input id="cvSettingsConfirmPass" type="password" minlength="4" placeholder="Şifrəni təkrar yazın">
+        </div>
+      `;
+      if (submitBtn && submitBtn.parentElement) {
+        submitBtn.parentElement.insertAdjacentElement("beforebegin", passRow);
+      } else {
+        settingsForm.appendChild(passRow);
+      }
+
+      settingsForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        const accName = (document.getElementById("accName")?.value || "").trim();
+        const accPhone = (document.getElementById("accPhone")?.value || "").trim();
+        const accEmail = cleanEmail(document.getElementById("accEmail")?.value);
+        const accSalon = (document.getElementById("accSalon")?.value || "").trim();
+        const newPass = document.getElementById("cvSettingsNewPass")?.value || "";
+        const confirmPass = document.getElementById("cvSettingsConfirmPass")?.value || "";
+
+        if (cleanDigits(accPhone).length < 7) {
+          alert("Zəhmət olmasa düzgün telefon nömrəsi yazın.");
+          return;
+        }
+
+        let updatedHash = window.currentUser.passwordHash || "";
+        if (newPass || confirmPass) {
+          if (newPass.length < 4) {
+            alert("Yeni şifrə ən azı 4 simvoldan ibarət olmalıdır.");
+            return;
+          }
+          if (newPass !== confirmPass) {
+            alert("Yeni şifrə ilə təsdiq şifrəsi uyğun gəlmir.");
+            return;
+          }
+          updatedHash = makeHash(newPass);
+          if (window.supabaseClient) {
+            try {
+              await window.supabaseClient.auth.updateUser({ password: newPass });
+            } catch {}
+          }
+        }
+
+        window.currentUser = {
+          ...window.currentUser,
+          name: accName,
+          phone: accPhone,
+          email: accEmail || window.currentUser.email || "",
+          salonName: accSalon,
+          passwordHash: updatedHash
+        };
+        saveSessionEverywhere(window.currentUser);
+        if (typeof window.updateHeaderAccountUI === "function") window.updateHeaderAccountUI();
+        alert(newPass ? "Məlumatlar və şifrə yeniləndi!" : "Hesab məlumatları yadda saxlandı!");
+        if (typeof window.renderProfile === "function") window.renderProfile();
+      }, true);
+    }
+  }
+
+  const origRenderProfile = typeof window.renderProfile === "function" ? window.renderProfile : null;
+  if (origRenderProfile) {
+    window.renderProfile = function (...args) {
+      const res = origRenderProfile.apply(this, args);
+      setTimeout(enhanceProfileUI, 0);
+      return res;
+    };
+  }
+
+  const origRenderProfileTab = typeof window.renderProfileTab === "function" ? window.renderProfileTab : null;
+  if (origRenderProfileTab) {
+    window.renderProfileTab = function (...args) {
+      const res = origRenderProfileTab.apply(this, args);
+      setTimeout(enhanceProfileUI, 0);
+      return res;
+    };
+  }
+
+  const savedOnLoad = readSavedSession();
+  if (!window.currentUser && savedOnLoad) {
+    window.currentUser = savedOnLoad;
+    saveSessionEverywhere(window.currentUser);
+    if (typeof window.updateHeaderAccountUI === "function") {
+      window.updateHeaderAccountUI();
+    }
+  }
+})();
+</script>
+
 </body>
 </html>
